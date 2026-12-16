@@ -73,6 +73,7 @@
   },
   "units": {
     "meters": "{value} m",
+    "metersEstimated": "≈ {value} m (estimated)",
     "kilometers": "{value} km"
   },
   "visibility": {
@@ -152,8 +153,10 @@
     "unnamed": "Unnamed peak ({id})",
     "card": {
       "altitude": "{value} m",
+      "altitudeEstimated": "≈ {value} m (estimated)",
       "prominence": "Prominence: {value} m",
       "accessibleName": "{name}, {altitude} metres",
+      "accessibleNameEstimated": "{name}, about {altitude} metres (estimated altitude)",
       "distance": "{value} away",
       "unknownCountry": "Unknown location"
     },
@@ -225,6 +228,7 @@
     },
     "canonicalName": "Also known as {name}",
     "metaDescription": "{name}, {altitude} metres. Coordinates, prominence and mountain range.",
+    "metaDescriptionEstimated": "{name}, about {altitude} metres (estimated altitude). Coordinates, prominence and mountain range.",
     "facts": {
       "heading": "Facts",
       "altitude": "Altitude",

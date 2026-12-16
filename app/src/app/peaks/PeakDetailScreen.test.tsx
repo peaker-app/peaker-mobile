@@ -23,6 +23,7 @@ const detail = (
   id: peakId,
   name: "Aneto",
   altitudeMeters: 3404,
+  altitudeSource: "Wikidata",
   prominenceMeters: 2812,
   latitude: 42.6318,
   longitude: 0.6555,
