@@ -145,7 +145,7 @@
     {
       "path": "src/types/api.ts",
       "divergence": "B8a: RegisterAscentRequest gana clientAscentId opcional, la clave de deduplicacion que acepta POST /api/ascents (DESIGN.md §7.3), y UpdateAscentRequest la excluye ademas de peakId. El portal no la envia, asi que no se le anade la linea para no meter un cuarto repositorio en el bloque.",
-      "sourceSha256": "4a82177c5f89bdf35bb6d48ba4a74e2ca4c3f194b1838b053362d8692d08dba1"
+      "sourceSha256": "30f2acb8411e3d29d48311082ce8acdf3312c12a75b3194fda8912d028cd1d7a"
     },
     {
       "path": "src/i18n/config.ts"
@@ -159,27 +159,27 @@
     {
       "path": "messages/en.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "e0b9f855e2c4da52c52a36da0d4f78aa86fd89f9d1d958bb71d62015c553908a"
+      "sourceSha256": "cd2eeb4d7d36ad800441763beb749541d1453b42bd27cede3c3594fdd6f39f96"
     },
     {
       "path": "messages/es.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "e791f6a411bc45816259586a321ad67f4fa1c651e0ddd0705d5ac9c70a7aae0b"
+      "sourceSha256": "56d806432d3073ea3244eefdecc0bb378bfb10475f9714004b52d52531844ff3"
     },
     {
       "path": "messages/zh.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "539813f8a98e3a56c8bdcf849c9c0db92504e6372a6f8e0a9cf2cd32280064cc"
+      "sourceSha256": "81bef8fa52f086986e8ac1f13efd99e6d874d9c15277dd7e673d1d0eb8a3787a"
     },
     {
       "path": "messages/fr.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "f6d042837c3d13430897de64524bd034ddc54a8513e295d5ccaa52ec747c7a87"
+      "sourceSha256": "64b9b38c9afa459bd52279e8ecff6cba1c26cb31cf3d2e6982c3ea9e02190fc3"
     },
     {
       "path": "messages/ar.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "432cd36568cfb3c8e80af7a973ffc9d134dc1c15a8abad246105dfd40c337f9b"
+      "sourceSha256": "67cdfa1188f4f1503a9b3e777320bb50adbb28ee69aa5ca7cc73a5290a3b3dda"
     },
     {
       "path": "scripts/check-messages.mjs"
@@ -379,7 +379,7 @@
     {
       "path": "src/components/features/peaks/NearbyPeaksView.test.tsx",
       "divergence": "Sigue a NearbyPeaksView: el caso del mapa pulsa antes el conmutador, mas dos casos nuevos del propio conmutador. Estabiliza VITE_MAP_ENABLED con vi.stubEnv para no depender del .env, y cubre el caso sin proveedor de teselas: sin conmutador y con la lista fija.",
-      "sourceSha256": "8807f5e3148432dcf2d05acbd2a4ff00f1fcd7240f2671f4fc1d05aa6e61687e"
+      "sourceSha256": "df9a8985a4c0d43040b1afeb6d7cd8c1e78affe64e8fa95c36f494002367ee3b"
     },
     {
       "path": "src/components/features/ascents/AscentCard.tsx"
