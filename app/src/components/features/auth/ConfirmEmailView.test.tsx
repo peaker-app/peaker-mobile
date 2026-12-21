@@ -7,8 +7,17 @@ import { renderWithProviders } from "@/test/renderWithProviders";
 const anonymous: SessionState = { status: "anonymous", session: undefined };
 const sessionState = vi.fn<() => SessionState>(() => anonymous);
 
+const refreshSession = vi.fn().mockResolvedValue(undefined);
+
 vi.mock("@/lib/auth/session", () => ({
   useSessionState: () => sessionState(),
+}));
+
+vi.mock("@/lib/auth/refresh", async () => ({
+  ...(await vi.importActual<typeof import("@/lib/auth/refresh")>(
+    "@/lib/auth/refresh",
+  )),
+  refreshSession: () => refreshSession(),
 }));
 
 const { ConfirmEmailView } = await import("./ConfirmEmailView");
@@ -40,6 +49,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  refreshSession.mockClear();
   sessionState.mockReturnValue(anonymous);
 });
 
@@ -110,6 +120,32 @@ describe("ConfirmEmailView", () => {
       ).toBeInTheDocument(),
     );
     expect(useEmailConfirmation.getState().unconfirmed).toBe(true);
+  });
+
+  it("confirmEmailView_confirmed_rotatesTheSessionSoTheTokenCarriesIt", async () => {
+    stubFetch(confirmResponse(204));
+    renderWithProviders(<ConfirmEmailView token="abc123" />);
+
+    await waitFor(() => expect(refreshSession).toHaveBeenCalledTimes(1));
+  });
+
+  it("confirmEmailView_alreadyConfirmed_rotatesTheSessionToo", async () => {
+    stubFetch(confirmResponse(409, { title: "User.EmailAlreadyConfirmed" }));
+    renderWithProviders(<ConfirmEmailView token="abc123" />);
+
+    await waitFor(() => expect(refreshSession).toHaveBeenCalledTimes(1));
+  });
+
+  it("confirmEmailView_expiredToken_doesNotRotateTheSession", async () => {
+    stubFetch(
+      confirmResponse(400, { title: "EmailConfirmation.InvalidOrExpired" }),
+    );
+    renderWithProviders(<ConfirmEmailView token="abc123" />);
+
+    await waitFor(() =>
+      expect(screen.getByText("Request a new link")).toBeInTheDocument(),
+    );
+    expect(refreshSession).not.toHaveBeenCalled();
   });
 
   it("confirmEmailView_expiredToken_offersToRequestANewLink", async () => {
