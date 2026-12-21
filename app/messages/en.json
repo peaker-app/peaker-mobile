@@ -50,6 +50,7 @@
     "home": "Home",
     "peaks": "Peaks",
     "nearby": "Nearby",
+    "mostClimbed": "Most climbed",
     "dashboard": "My activity",
     "myAscents": "My ascents",
     "collections": "Collections",
@@ -122,7 +123,8 @@
       "title": "Every mountain on Earth, and every summit you reach",
       "subtitle": "Search peaks worldwide and keep a reliable log of your ascents.",
       "searchCta": "Search peaks",
-      "nearbyCta": "See peaks near me"
+      "nearbyCta": "See peaks near me",
+      "mostClimbedCta": "See the most climbed peaks"
     },
     "valueProps": {
       "heading": "Why Peaker",
@@ -158,6 +160,7 @@
       "accessibleName": "{name}, {altitude} metres",
       "accessibleNameEstimated": "{name}, about {altitude} metres (estimated altitude)",
       "distance": "{value} away",
+      "ascents": "{count, plural, one {# ascent} other {# ascents}}",
       "unknownCountry": "Unknown location"
     },
     "search": {
@@ -216,6 +219,12 @@
       "showMap": "Map",
       "showList": "List",
       "radiusInput": "Radius in kilometres"
+    },
+    "mostClimbed": {
+      "title": "Most climbed peaks",
+      "subtitle": "Ranked by the number of public ascents logged on Peaker.",
+      "empty": "There are no public ascents yet.",
+      "emptyHint": "Once climbers log public summits, they will show up here."
     },
     "catalogueEmpty": "The catalogue has no peaks yet.",
     "catalogueEmptyHint": "Data is loaded from Wikidata; come back in a moment."

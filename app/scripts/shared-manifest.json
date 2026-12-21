@@ -35,6 +35,12 @@
       "path": "src/lib/countries.test.ts"
     },
     {
+      "path": "src/lib/peaks/rankedCard.ts"
+    },
+    {
+      "path": "src/lib/peaks/rankedCard.test.ts"
+    },
+    {
       "path": "src/lib/peakName.ts"
     },
     {
@@ -145,7 +151,7 @@
     {
       "path": "src/types/api.ts",
       "divergence": "B8a: RegisterAscentRequest gana clientAscentId opcional, la clave de deduplicacion que acepta POST /api/ascents (DESIGN.md §7.3), y UpdateAscentRequest la excluye ademas de peakId. El portal no la envia, asi que no se le anade la linea para no meter un cuarto repositorio en el bloque.",
-      "sourceSha256": "30f2acb8411e3d29d48311082ce8acdf3312c12a75b3194fda8912d028cd1d7a"
+      "sourceSha256": "c28a62fc8780d500e9e08a700a0161c28c06efa730789d0cc511a65f16e072c0"
     },
     {
       "path": "src/i18n/config.ts"
@@ -159,27 +165,27 @@
     {
       "path": "messages/en.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "2d3e786dc2e642de679bdb490f707da3fad49bf7cd0ea8d066b8ead50954e61a"
+      "sourceSha256": "504da3c9076b50c23e8cd99beb367e6a7603fd94638de33cc5e39b55246e1dc1"
     },
     {
       "path": "messages/es.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "8731a64a643156a7ebcb19e7f72054967dba060c6d424e880ff4a0fa9c05260c"
+      "sourceSha256": "61b5fbcdda06ebc64b902a342f52771b7ed6ddf98253be13ca0cc6b751b2928f"
     },
     {
       "path": "messages/zh.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "d80bd1218a3324533fa8c95a38bceebd81a663f86caa917d55568db34ec44597"
+      "sourceSha256": "0f19c654230db32a567b52973219b717c35e253825146bfe556b2c69682395d1"
     },
     {
       "path": "messages/fr.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "c5cefeea0bd92c8a7604940009324bb18c3545fdaa71f40dbbf821f3bd0a6231"
+      "sourceSha256": "496a82dd5a30de96b961b513c28a1c8abcdc54792b667a79f3b2191a0667bea1"
     },
     {
       "path": "messages/ar.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "caa59cef0316b1cb9fbf77034e0006e79851e9e6ff55a56f0ecc87fc42182b0c"
+      "sourceSha256": "5fb1d70e41fed1b50561881e30bbe37a0d76d3ee1a69681cce3104aec133ad4b"
     },
     {
       "path": "scripts/check-messages.mjs"
@@ -428,10 +434,12 @@
     {
       "path": "src/components/features/ascents/RegisterAscentForm.tsx",
       "divergence": "B8a: llama a submitOrQueue en vez de a submitAscent, para que un alta sin cobertura se encole en vez de perderse, y navega al clientAscentId cuando la respuesta llega encolada. submitAscent.ts sigue byte-identico y la cola lo reutiliza.",
-      "sourceSha256": "b5077a93184bc0e77cfbad6b05423c3f039ae2b847a5be6d6965f003aa1f70b7"
+      "sourceSha256": "a4b1ee9c440363be85c2b2a7391f37d11a24aa350b3db5377307fd17ae0cc3c4"
     },
     {
-      "path": "src/components/features/ascents/RegisterAscentForm.test.tsx"
+      "path": "src/components/features/ascents/RegisterAscentForm.test.tsx",
+      "divergence": "Sigue a RegisterAscentForm (B8a): un caso propio, registerAscent_queuedOffline_keepsTheMarkBecauseNothingReachedTheServer, fija que un alta encolada sin cobertura no apaga la marca de correo sin confirmar, porque el servidor no la ha aceptado todavia. El portal no tiene cola offline y no lo necesita.",
+      "sourceSha256": "ce291d43bfc5aeab6b4f5a7a3b3ded1b76da374655830e4d7ec1df8bc4a652dd"
     },
     {
       "path": "src/components/features/ascents/EditAscentForm.tsx"
@@ -539,7 +547,7 @@
     {
       "path": "src/hooks/useSignOut.ts",
       "divergence": "No hay route handler en movil: fetch('/api/auth/logout') y fetch('/api/auth/logout/all') pasan a signOut() y signOutEverywhere() de lib/auth/session, que revocan contra el gateway y borran el almacen seguro. Navega antes de revocar, por el mismo motivo que la decision 9 de B3.",
-      "sourceSha256": "0d7d67d9fdd0ac71e404581706528cf1973e9b674cf8db4ca07871f40e53a2f2"
+      "sourceSha256": "3c519fa12f4c20c7262556a76b32a7b88812bacda03fad159ed2597b0ae566d7"
     },
     {
       "path": "src/components/features/settings/AccountCards.tsx",
