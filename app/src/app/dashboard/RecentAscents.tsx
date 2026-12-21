@@ -8,6 +8,7 @@ import { usePagedQuery } from "@/hooks/usePagedQuery";
 import { useProblemMessage } from "@/hooks/useProblemToast";
 import { Link } from "@/i18n/navigation";
 import { endpoints } from "@/lib/api/endpoints";
+import { usePeaksByIds } from "@/lib/peaks/peaksByIds";
 import type { AscentSummaryResponse } from "@/types/api";
 
 const recentCount = 5;
@@ -47,6 +48,7 @@ export const RecentAscents = () => {
     endpoints.ascents.root,
     { page: 1, size: recentCount },
   );
+  const peaks = usePeaksByIds(recent.data?.items.map((ascent) => ascent.peakId) ?? []);
 
   if (recent.isError) {
     return (
@@ -77,6 +79,7 @@ export const RecentAscents = () => {
             ascent={ascent}
             href={`/dashboard/ascents/${ascent.id}`}
             showVisibility
+            peakImageUrl={peaks.get(ascent.peakId)?.imageUrl}
           />
         ))}
       </ul>

@@ -62,10 +62,14 @@ const recent = (
 const fetchMock = vi.spyOn(globalThis, "fetch");
 
 const routeTo = (
-  responses: Partial<{ profile: Response; stats: Response; ascents: Response }>,
+  responses: Partial<{ profile: Response; stats: Response; ascents: Response; peaks: Response }>,
 ) => {
   fetchMock.mockImplementation((input) => {
     const url = String(input);
+
+    if (url.includes("/peaks?")) {
+      return Promise.resolve(responses.peaks ?? jsonResponse(recent([])));
+    }
 
     if (url.includes("/profiles/me/stats")) {
       return Promise.resolve(responses.stats ?? jsonResponse(stats));
@@ -158,6 +162,19 @@ describe("DashboardScreen", () => {
     expect(screen.getByRole("link", { name: "See them all" })).toHaveAttribute(
       "href",
       "/dashboard/ascents",
+    );
+  });
+
+  it("dashboardScreen_ascentWithoutPhoto_showsThePeakImageFromTheCatalogue", async () => {
+    routeTo({
+      peaks: jsonResponse({ items: [{ id: ascent.peakId, imageUrl: "https://img/peak.jpg" }] }),
+    });
+
+    const { container } = renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+
+    await screen.findByRole("link", { name: /Aneto/ });
+    await waitFor(() =>
+      expect(container.querySelector('img[src="https://img/peak.jpg"]')).not.toBeNull(),
     );
   });
 

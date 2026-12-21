@@ -20,6 +20,7 @@ import { NewAscentScreen } from "./dashboard/ascents/NewAscentScreen";
 import { CollectionDetailScreen } from "./dashboard/collections/CollectionDetailScreen";
 import { CollectionsScreen } from "./dashboard/collections/CollectionsScreen";
 import { LegalScreen } from "./legal/LegalScreen";
+import { MostClimbedScreen } from "./peaks/MostClimbedScreen";
 import { NearbyPeaksScreen } from "./peaks/NearbyPeaksScreen";
 import { PeakDetailScreen } from "./peaks/PeakDetailScreen";
 import { PeaksScreen } from "./peaks/PeaksScreen";
@@ -36,6 +37,7 @@ const shellRoutes = (
     <Route index element={<IndexRedirect />} />
     <Route path="peaks" element={<PeaksScreen />} />
     <Route path="peaks/nearby" element={<NearbyPeaksScreen />} />
+    <Route path="peaks/most-climbed" element={<MostClimbedScreen />} />
     <Route path="peaks/:id" element={<PeakDetailScreen />} />
     <Route path="ascents/:id" element={<PublicAscentScreen />} />
     <Route path="climbers/:slug" element={<PublicProfileScreen />} />
