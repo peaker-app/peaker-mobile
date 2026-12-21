@@ -17,7 +17,11 @@ const clearTokens = vi.fn().mockResolvedValue(undefined);
 
 let sessionState = {
   status: "authenticated" as const,
-  session: { userId: "u1", email: "ruben@correo.es" },
+  session: {
+    userId: "u1",
+    email: "ruben@correo.es",
+    emailVerified: undefined as boolean | undefined,
+  },
 };
 
 vi.mock("@/i18n/navigation", () => ({
@@ -74,7 +78,7 @@ beforeEach(() => {
   useEmailConfirmation.setState({ unconfirmed: false });
   sessionState = {
     status: "authenticated",
-    session: { userId: "u1", email: "ruben@correo.es" },
+    session: { userId: "u1", email: "ruben@correo.es", emailVerified: undefined },
   };
 });
 
@@ -111,6 +115,34 @@ describe("AccountCards", () => {
 
     expect(
       screen.getByText("You haven't confirmed this address yet."),
+    ).toBeInTheDocument();
+  });
+
+  it("accountCards_confirmedEmail_saysSoAndHidesTheResendLink", () => {
+    sessionState.session.emailVerified = true;
+    render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+
+    expect(screen.getByText("Address confirmed.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Send me the confirmation link" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("accountCards_unconfirmedEmailInTheToken_keepsTheResendLink", () => {
+    sessionState.session.emailVerified = false;
+    render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+
+    expect(
+      screen.getByRole("link", { name: "Send me the confirmation link" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Address confirmed.")).not.toBeInTheDocument();
+  });
+
+  it("accountCards_unknownVerification_keepsTheResendLink", () => {
+    render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+
+    expect(
+      screen.getByRole("link", { name: "Send me the confirmation link" }),
     ).toBeInTheDocument();
   });
 

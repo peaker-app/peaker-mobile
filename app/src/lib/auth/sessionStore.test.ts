@@ -38,6 +38,16 @@ describe("sessionStore", () => {
     });
   });
 
+  it("markAuthenticated_tokenWithEmailVerified_exposesTheVerification", async () => {
+    const { getSessionState, markAuthenticated } = await load();
+
+    markAuthenticated(
+      jwt({ sub: "u-1", email: "ana@peaker.app", email_verified: true }),
+    );
+
+    expect(getSessionState().session?.emailVerified).toBe(true);
+  });
+
   it("markAuthenticated_undecodableToken_fallsBackToAnonymous", async () => {
     const { getSessionState, markAuthenticated } = await load();
 

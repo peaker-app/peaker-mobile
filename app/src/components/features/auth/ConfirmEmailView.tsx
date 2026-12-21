@@ -10,6 +10,7 @@ import { endpoints } from "@/lib/api/endpoints";
 import { hasCode } from "@/lib/api/problem";
 import { dashboardPath } from "@/lib/auth/nextPath";
 import { forgetTokenInUrl } from "@/lib/auth/tokenUrl";
+import { refreshSession as rotateSession } from "@/lib/auth/refresh";
 import { useSessionState } from "@/lib/auth/session";
 import { useEmailConfirmation } from "@/stores/emailConfirmation";
 
@@ -40,6 +41,7 @@ export const ConfirmEmailView = ({ token }: { token?: string }) => {
         });
         clearUnconfirmed();
         setState("success");
+        void rotateSession();
       } catch (error) {
         const confirmedBefore =
           error instanceof ApiError &&
@@ -47,6 +49,7 @@ export const ConfirmEmailView = ({ token }: { token?: string }) => {
 
         if (confirmedBefore) {
           clearUnconfirmed();
+          void rotateSession();
         }
 
         setState(confirmedBefore ? "already" : "error");

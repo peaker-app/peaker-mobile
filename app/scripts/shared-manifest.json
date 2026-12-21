@@ -95,7 +95,7 @@
     {
       "path": "src/lib/auth/accessToken.ts",
       "divergence": "Buffer.from(payload,\"base64url\") no existe en el WebView: atob normalizado + TextDecoder (MOBILE.md §6 B2.3).",
-      "sourceSha256": "6fa24c149e63bb541667baba514c1cc4944798bf37faabd2c5ca12ab1f5df70d"
+      "sourceSha256": "a1e065408d41281312aa19dbd55b1d0df34f07a6cb0327083feeb58e17eaabc9"
     },
     {
       "path": "src/lib/auth/accessToken.test.ts"
@@ -159,27 +159,27 @@
     {
       "path": "messages/en.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "cd2eeb4d7d36ad800441763beb749541d1453b42bd27cede3c3594fdd6f39f96"
+      "sourceSha256": "2d3e786dc2e642de679bdb490f707da3fad49bf7cd0ea8d066b8ead50954e61a"
     },
     {
       "path": "messages/es.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "56d806432d3073ea3244eefdecc0bb378bfb10475f9714004b52d52531844ff3"
+      "sourceSha256": "8731a64a643156a7ebcb19e7f72054967dba060c6d424e880ff4a0fa9c05260c"
     },
     {
       "path": "messages/zh.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "81bef8fa52f086986e8ac1f13efd99e6d874d9c15277dd7e673d1d0eb8a3787a"
+      "sourceSha256": "d80bd1218a3324533fa8c95a38bceebd81a663f86caa917d55568db34ec44597"
     },
     {
       "path": "messages/fr.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "64b9b38c9afa459bd52279e8ecff6cba1c26cb31cf3d2e6982c3ea9e02190fc3"
+      "sourceSha256": "c5cefeea0bd92c8a7604940009324bb18c3545fdaa71f40dbbf821f3bd0a6231"
     },
     {
       "path": "messages/ar.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "67cdfa1188f4f1503a9b3e777320bb50adbb28ee69aa5ca7cc73a5290a3b3dda"
+      "sourceSha256": "caa59cef0316b1cb9fbf77034e0006e79851e9e6ff55a56f0ecc87fc42182b0c"
     },
     {
       "path": "scripts/check-messages.mjs"
@@ -295,13 +295,13 @@
     },
     {
       "path": "src/components/features/auth/ConfirmEmailView.tsx",
-      "divergence": "useSessionState viene del store de sesion (forma {status, session}); HeaderAuthActions es React Query sobre el BFF y no se vendoriza (MOBILE.md §6 B3).",
-      "sourceSha256": "e185cbbeff19e6fb4f1cf7bf36b1ad9a4776cbd285905281695d23d7805f53b3"
+      "divergence": "useSessionState viene del store de sesion (forma {status, session}); HeaderAuthActions es React Query sobre el BFF y no se vendoriza (MOBILE.md §6 B3). Por lo mismo, la rotacion tras confirmar es refreshSession de lib/auth/refresh (importado como rotateSession) en lugar de useRotateSession, y no entra en las dependencias del efecto porque es un import de modulo.",
+      "sourceSha256": "669939f3bc54a3a819dcd7179f129d7366d72fa272c2bf0bcb4d1cbc122bbf8c"
     },
     {
       "path": "src/components/features/auth/ConfirmEmailView.test.tsx",
-      "divergence": "Sigue a ConfirmEmailView: mock del store de sesion y renderWithProviders en lugar del wrapper propio con QueryClient.",
-      "sourceSha256": "c54536b5df79e810288fe67d3ade7936daeccc70155e85177a535a42b472b702"
+      "divergence": "Sigue a ConfirmEmailView: mock del store de sesion y de lib/auth/refresh, y renderWithProviders en lugar del wrapper propio con QueryClient; la rotacion se afirma sobre refreshSession, no sobre un POST a /api/auth/session.",
+      "sourceSha256": "112af25ab81b93178a9d8124f518c39feb2cc9bb7a6b3c04b8087e691f9f550d"
     },
     {
       "path": "src/app/[locale]/(public)/peaks/searchParams.ts"
@@ -544,7 +544,7 @@
     {
       "path": "src/components/features/settings/AccountCards.tsx",
       "divergence": "useSessionState viene del store de sesion (forma {status, session}) en lugar del hook del encabezado del portal, que en movil no existe. El resto es identico: el cierre de sesion vive en hooks/useSignOut.ts, que es donde queda anotada la divergencia de red.",
-      "sourceSha256": "61c06178742367c6d5cd9b0b20d4947b667972de726d086223cf7f1651887a3b"
+      "sourceSha256": "189f38b41dd27f19721b0f6fea9cf7ff232be9e8724bc9c6309a3876ff3ad24d"
     },
     {
       "path": "src/components/features/settings/DeleteAccountDialog.tsx",
@@ -553,8 +553,8 @@
     },
     {
       "path": "src/components/features/settings/accountCards.test.tsx",
-      "divergence": "Sigue a AccountCards y DeleteAccountDialog: mock del store de sesion, de lib/auth/tokenStore y de useLocaleSetting en lugar del stub de fetch sobre el BFF, mas dos casos nuevos (el orden navegar-antes-de-revocar y el conmutador de idioma que B3 habia dejado sin llamador).",
-      "sourceSha256": "4317bd1fb85c99a25ef42608b6baf1d9fb6cf9b5fc925293fddd8c5b7acbd508"
+      "divergence": "Sigue a AccountCards y DeleteAccountDialog: mock del store de sesion, de lib/auth/tokenStore y de useLocaleSetting en lugar del stub de fetch sobre el BFF, mas dos casos nuevos (el orden navegar-antes-de-revocar y el conmutador de idioma que B3 habia dejado sin llamador). Los tres casos de email_verified fijan el estado en el store, no en una respuesta del BFF.",
+      "sourceSha256": "600d0789bcb686d7d41dffb40ade88e8ec12815700fca1dec306a336d044d0de"
     },
     {
       "path": "src/lib/legal/entity.ts",
