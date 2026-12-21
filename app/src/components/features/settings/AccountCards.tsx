@@ -1,6 +1,6 @@
 "use client";
 
-import { TriangleAlertIcon } from "lucide-react";
+import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { Alert, AlertDescription } from "@/components/ui/Alert";
@@ -38,27 +38,36 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
         <p dir="ltr" className="text-start font-medium">
           {session?.email}
         </p>
-        {unconfirmed ? (
-          <p className="text-sm leading-relaxed text-muted-foreground text-start">
-            {t("email.unconfirmed")}
+        {session?.emailVerified ? (
+          <p className="flex items-center gap-2 text-sm leading-relaxed text-start">
+            <CircleCheckIcon aria-hidden className="size-4 text-primary" />
+            {t("email.confirmed")}
           </p>
-        ) : null}
-        <Button asChild variant="outline" size="sm" className="self-start">
-          <Link href="/confirm-email/pending">{t("email.resend")}</Link>
-        </Button>
+        ) : (
+          <>
+            {unconfirmed ? (
+              <p className="text-sm leading-relaxed text-muted-foreground text-start">
+                {t("email.unconfirmed")}
+              </p>
+            ) : null}
+            <Button asChild variant="primary" size="sm" className="self-start">
+              <Link href="/confirm-email/pending">{t("email.resend")}</Link>
+            </Button>
+          </>
+        )}
       </Card>
 
       <Card heading={t("session.heading")}>
         <div className="flex flex-wrap gap-3">
           <Button
-            variant="outline"
+            variant="destructive"
             disabled={pending}
             onClick={() => void signOut()}
           >
             {t("session.signOut")}
           </Button>
           <Button
-            variant="outline"
+            variant="destructive"
             disabled={pending}
             onClick={() => void signOutEverywhere()}
           >
@@ -81,7 +90,7 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
           {t("privacy.body")}
         </p>
         <div className="self-start">
-          <Button asChild variant="outline">
+          <Button asChild variant="primary">
             <a href="/api/export" download>
               {t("privacy.download")}
             </a>

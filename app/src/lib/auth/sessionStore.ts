@@ -4,6 +4,7 @@ import { decodeAccessToken } from "./accessToken";
 export interface Session {
   userId: string;
   email: string;
+  emailVerified?: boolean;
 }
 
 export type SessionStatus = "unknown" | "authenticated" | "anonymous";
@@ -45,7 +46,11 @@ export const markAuthenticated = (accessToken: string): void => {
     claims
       ? {
           status: "authenticated",
-          session: { userId: claims.userId, email: claims.email },
+          session: {
+            userId: claims.userId,
+            email: claims.email,
+            emailVerified: claims.emailVerified,
+          },
         }
       : anonymous,
   );
