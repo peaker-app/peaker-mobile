@@ -12,6 +12,7 @@ const emptyQuery: PeakQuery = {
   region: "",
   minAltitude: "",
   maxAltitude: "",
+  sort: "",
 };
 
 const openSheet = async () => {

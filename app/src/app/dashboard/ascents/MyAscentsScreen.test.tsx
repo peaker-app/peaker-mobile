@@ -122,7 +122,24 @@ describe("MyAscentsScreen", () => {
     expect(screen.getByText("Private")).toBeInTheDocument();
   });
 
-  it("myAscentsScreen_noAscents_offersTheFirstSummit", async () => {
+  it("myAscentsScreen_ascentWithoutPhoto_showsThePeakImageFromTheCatalogue", async () => {
+    fetchMock.mockImplementation((input) =>
+      Promise.resolve(
+        String(input).includes("/peaks?")
+          ? jsonResponse({ items: [{ id: "peak-1", imageUrl: "https://img/aneto.jpg" }] })
+          : jsonResponse(page([ascent()])),
+      ),
+    );
+
+    const { container } = renderWithProviders(<MyAscentsScreen />, { route: "/dashboard/ascents" });
+
+    await waitFor(() =>
+      expect(container.querySelector('img[src="https://img/aneto.jpg"]')).not.toBeNull(),
+    );
+    expect(requestedUrls()).toContain("http://localhost:8080/api/peaks?size=1&ids=peak-1");
+  });
+
+    it("myAscentsScreen_noAscents_offersTheFirstSummit", async () => {
     fetchMock.mockResolvedValue(jsonResponse(page([])));
 
     renderWithProviders(<MyAscentsScreen />, { route: "/dashboard/ascents" });

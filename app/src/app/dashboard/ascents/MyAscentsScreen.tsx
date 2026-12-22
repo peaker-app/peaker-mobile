@@ -9,7 +9,8 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { usePagedQuery } from "@/hooks/usePagedQuery";
 import { Link } from "@/i18n/navigation";
 import { endpoints } from "@/lib/api/endpoints";
-import type { AscentSummaryResponse } from "@/types/api";
+import { usePeaksByIds } from "@/lib/peaks/peaksByIds";
+import type { AscentSummaryResponse, PagedResponse } from "@/types/api";
 import { QueuedAscentsList } from "./QueuedAscentsList";
 
 const pageSize = 20;
@@ -43,6 +44,13 @@ const MyAscentsEmpty = () => {
   );
 };
 
+const MyAscentsPage = ({ ascents }: { ascents: PagedResponse<AscentSummaryResponse> }) => {
+  const peaks = usePeaksByIds(ascents.items.map((ascent) => ascent.peakId));
+  const peakImages = Object.fromEntries([...peaks].map(([id, peak]) => [id, peak.imageUrl]));
+
+  return <MyAscentsList ascents={ascents} peakImages={peakImages} />;
+};
+
 const MyAscentsResults = ({ results }: { results: AscentPageQuery }) => {
   if (results.isError) {
     return (
@@ -61,7 +69,7 @@ const MyAscentsResults = ({ results }: { results: AscentPageQuery }) => {
   return results.data.items.length === 0 ? (
     <MyAscentsEmpty />
   ) : (
-    <MyAscentsList ascents={results.data} />
+    <MyAscentsPage ascents={results.data} />
   );
 };
 
