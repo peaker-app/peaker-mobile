@@ -165,27 +165,27 @@
     {
       "path": "messages/en.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "e2da53c148e53678696c91c2640f750495d8b386c5fbad81a0c20c81257ba900"
+      "sourceSha256": "89ba34be56fbd6171f39cffa877f24a87071626b5601c39d88ebf758266fd0cc"
     },
     {
       "path": "messages/es.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "257be95987805d1d20c2b1a668a9871e58c5483b92308ca5fbb7f36f60376f46"
+      "sourceSha256": "0eac474c00851bc77f2d514ed9bf7127cb13b4233ff19bb58f14b902ec22186d"
     },
     {
       "path": "messages/zh.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "34139eafd12549a5b063790b7e864b3ccb0647b33b78dd32ae95aafe3d14f4bf"
+      "sourceSha256": "4db59b5979c567749ec49a9eeb3f2cab2cb40c3f337cc46a8069c65cf8ca649b"
     },
     {
       "path": "messages/fr.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "298f2bdd4c3d8a0aff02d382236ea2d3eb19b76409812d5ec0187de6c1eccafd"
+      "sourceSha256": "13a98950cb18fb3491ceefaa93a8f847f49e35085f35ed58fc59c1696c1215e5"
     },
     {
       "path": "messages/ar.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura.",
-      "sourceSha256": "0472a505b516f86a3420ac45dc5b2c1ecf1f71d508b3c625a6645107b4010211"
+      "sourceSha256": "2895436c9bad07437dabfb8ad3e9b8b84b7ff31cc80dcfb3922d02c2b0619215"
     },
     {
       "path": "scripts/check-messages.mjs"
@@ -335,6 +335,12 @@
     },
     {
       "path": "src/components/features/peaks/PeakPagination.tsx"
+    },
+    {
+      "path": "src/components/features/peaks/PeakSortSelect.tsx"
+    },
+    {
+      "path": "src/components/features/peaks/PeakSortSelect.test.tsx"
     },
     {
       "path": "src/components/features/peaks/PeakFactsList.tsx"

@@ -99,7 +99,19 @@ describe("PeaksScreen", () => {
     );
   });
 
-  it("peaksScreen_loading_showsOneSkeletonPerExpectedResult", () => {
+  it("peaksScreen_chosenSort_travelsWithTheFilters", async () => {
+    renderWithProviders(<PeaksScreen />, {
+      route: "/peaks?country=ES&sort=altitude-desc",
+    });
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(requestedUrls()[0]).toBe(
+      "http://localhost:8080/api/peaks?country=ES&sort=altitude-desc&page=1&size=24",
+    );
+    expect(screen.getByRole("combobox", { name: "Sort by" })).toHaveTextContent("Highest first");
+  });
+
+    it("peaksScreen_loading_showsOneSkeletonPerExpectedResult", () => {
     renderWithProviders(<PeaksScreen />, { route: "/peaks" });
 
     expect(screen.getAllByRole("listitem")).toHaveLength(24);

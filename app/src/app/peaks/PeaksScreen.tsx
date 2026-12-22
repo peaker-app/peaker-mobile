@@ -6,6 +6,7 @@ import {
 } from "@/app/[locale]/(public)/peaks/searchParams";
 import { PeakFiltersSheet } from "@/components/features/peaks/PeakFiltersSheet";
 import { PeakSearchInput } from "@/components/features/peaks/PeakSearchInput";
+import { PeakSortSelect } from "@/components/features/peaks/PeakSortSelect";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { usePagedQuery } from "@/hooks/usePagedQuery";
@@ -34,6 +35,7 @@ export const PeaksScreen = () => {
         region: query.region,
         minAltitude: query.minAltitude,
         maxAltitude: query.maxAltitude,
+        sort: query.sort,
       },
     },
   );
@@ -54,6 +56,7 @@ export const PeaksScreen = () => {
           <Link href="/peaks/most-climbed">{nav("mostClimbed")}</Link>
         </Button>
       </div>
+      <PeakSortSelect query={query} />
       <PeakResults query={query} results={results} />
     </main>
   );
