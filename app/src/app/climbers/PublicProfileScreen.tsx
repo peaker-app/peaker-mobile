@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { useTranslations } from "use-intl";
 import { NotFoundScreen } from "@/app/NotFoundScreen";
 import { ErrorState } from "@/components/feedback/ErrorState";
+import { ProfileBadges } from "@/components/features/challenges/ProfileBadges";
 import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { ProfileAscentTabs } from "@/components/features/profile/ProfileAscentTabs";
 import { ProfileHeader } from "@/components/features/profile/ProfileHeader";
@@ -85,6 +86,7 @@ const OpenProfileSections = ({ profile, stats, slug }: { profile: PublicProfileR
   return (
     <>
       <StatsGrid stats={stats} note={statsT("publicOnly")} />
+      <ProfileBadges userId={profile.userId} />
       <section className="flex flex-col gap-4">
         <h2 className="text-lg leading-relaxed font-semibold text-start">{t("ascentsHeading")}</h2>
         <ProfileAscentTabs userId={profile.userId} ascents={<PublicAscentsList userId={profile.userId} slug={slug} />} />

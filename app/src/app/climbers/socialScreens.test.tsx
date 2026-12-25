@@ -78,7 +78,9 @@ const fetchMock = vi.spyOn(globalThis, "fetch");
 const serve = (routes: [string, () => Response][]) =>
   fetchMock.mockImplementation((input) => {
     const url = String(input);
-    const match = routes.find(([fragment]) => url.includes(fragment));
+    const match = [...routes, ["/badges", () => jsonResponse([])] as [string, () => Response]].find(([fragment]) =>
+      url.includes(fragment),
+    );
 
     return Promise.resolve(match ? match[1]() : jsonResponse(paged([])));
   });

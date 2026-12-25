@@ -1,4 +1,4 @@
-import { InboxIcon, UsersIcon } from "lucide-react";
+import { InboxIcon, TrophyIcon, UsersIcon } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +12,12 @@ export const SocialShortcuts = () => {
         <Link href="/climbers">
           <UsersIcon aria-hidden className="size-4" />
           {nav("climbers")}
+        </Link>
+      </Button>
+      <Button asChild variant="outline" className="gap-2">
+        <Link href="/dashboard/challenges">
+          <TrophyIcon aria-hidden className="size-4" />
+          {nav("challenges")}
         </Link>
       </Button>
       <Button asChild variant="outline" className="gap-2">
