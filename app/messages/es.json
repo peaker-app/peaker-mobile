@@ -1710,5 +1710,21 @@
       "discard": "Descartar esta ascensión",
       "photosPending": "{count, plural, one {# foto pendiente de subir} other {# fotos pendientes de subir}}"
     }
+  },
+  "push": {
+    "channel": "Actividad",
+    "enabled": "Las notificaciones están activadas en este móvil.",
+    "disabled": "Este móvil ya no recibirá notificaciones.",
+    "blocked": "Las notificaciones de Peaker están desactivadas en los ajustes de tu móvil. Actívalas allí para recibirlas.",
+    "openSettings": "Abrir los ajustes",
+    "card": {
+      "title": "Entérate aunque no tengas la app abierta",
+      "description": "Te avisaremos en el móvil cuando te sigan, te den kudos, comenten tus ascensiones o haya novedades en tus clubes. Puedes desactivarlo cuando quieras en Cuenta.",
+      "activate": "Activar"
+    },
+    "switch": {
+      "label": "Notificaciones en el móvil",
+      "help": "Recibe en este móvil los mismos avisos que llegan a tu bandeja. El texto de los comentarios nunca aparece en la notificación."
+    }
   }
 }

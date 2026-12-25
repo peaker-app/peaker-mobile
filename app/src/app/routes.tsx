@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router";
+import { usePushNotifications } from "./push/usePushNotifications";
 import { useAppUrlOpen } from "./useAppUrlOpen";
 import { IndexRedirect } from "./IndexRedirect";
 import { NotFoundScreen } from "./NotFoundScreen";
@@ -108,6 +109,7 @@ const authRoutes = (
 
 export const AppRoutes = () => {
   useAppUrlOpen();
+  usePushNotifications();
 
   return (
     <Routes>

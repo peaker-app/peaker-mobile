@@ -2,6 +2,7 @@ import { ApiError, readProblem } from "@/lib/api/client";
 import { correlationHeader, newCorrelationId } from "@/lib/api/correlation";
 import { endpoints } from "@/lib/api/endpoints";
 import { gatewayUrl } from "@/lib/api/gateway";
+import { releasePushDevice } from "@/lib/push/devices";
 import type { AuthTokensResponse, LoginRequest } from "@/types/api";
 import { refreshSession } from "./refresh";
 import {
@@ -50,6 +51,8 @@ const revoke = (refreshToken: string, accessToken: string): Promise<Response> =>
   });
 
 export const signOut = async (): Promise<void> => {
+  await releasePushDevice();
+
   const refreshToken = await readRefreshToken();
   const accessToken = getAccessToken();
 
@@ -67,6 +70,8 @@ const revokeEverySession = (accessToken: string): Promise<Response> =>
   });
 
 export const signOutEverywhere = async (): Promise<void> => {
+  await releasePushDevice();
+
   const accessToken = getAccessToken();
 
   if (accessToken) {

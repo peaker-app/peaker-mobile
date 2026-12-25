@@ -1710,5 +1710,21 @@
       "discard": "Abandonner cette ascension",
       "photosPending": "{count, plural, one {# photo en attente d'envoi} other {# photos en attente d'envoi}}"
     }
+  },
+  "push": {
+    "channel": "Activité",
+    "enabled": "Les notifications sont activées sur ce téléphone.",
+    "disabled": "Ce téléphone ne recevra plus de notifications.",
+    "blocked": "Les notifications de Peaker sont désactivées dans les réglages de votre téléphone. Activez-les pour les recevoir.",
+    "openSettings": "Ouvrir les réglages",
+    "card": {
+      "title": "Soyez au courant même lorsque l'application est fermée",
+      "description": "Nous vous préviendrons sur votre téléphone lorsqu'on vous suit, qu'on vous donne un bravo, qu'on commente vos ascensions ou qu'il y a du nouveau dans vos clubs. Vous pouvez désactiver cette option à tout moment dans Compte.",
+      "activate": "Activer"
+    },
+    "switch": {
+      "label": "Notifications sur le téléphone",
+      "help": "Recevez sur ce téléphone les mêmes avis que dans votre boîte de réception. Le texte des commentaires n'apparaît jamais dans la notification."
+    }
   }
 }
