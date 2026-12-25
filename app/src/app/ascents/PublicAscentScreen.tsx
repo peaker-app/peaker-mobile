@@ -7,6 +7,7 @@ import { ConditionsSummary } from "@/components/features/ascents/ConditionsSumma
 import { PhotoGallery } from "@/components/features/ascents/PhotoGallery";
 import { CommentThread } from "@/components/features/comments/CommentThread";
 import { CompanionTags } from "@/components/features/companions/CompanionTags";
+import { ReportButton } from "@/components/features/moderation/ReportButton";
 import { KudosButton } from "@/components/features/social/KudosButton";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Button } from "@/components/ui/Button";
@@ -74,17 +75,17 @@ const OwnerActions = ({ ascent }: { ascent: AscentResponse }) => {
   );
 };
 
-const PublicAscentKudos = ({ ascent, viewerId }: { ascent: AscentResponse; viewerId?: string }) => {
+const PublicAscentActions = ({ ascent, viewerId }: { ascent: AscentResponse; viewerId?: string }) => {
+  const report = useTranslations("moderation.report");
   const { data: kudos } = useKudoSummary(ascent.id);
+  const mode = kudoModeFor(ascent.userId, viewerId);
 
-  return kudos ? (
-    <KudosButton
-      ascentId={ascent.id}
-      initial={kudos}
-      mode={kudoModeFor(ascent.userId, viewerId)}
-      signInNext={`/ascents/${ascent.id}`}
-    />
-  ) : null;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      {kudos ? <KudosButton ascentId={ascent.id} initial={kudos} mode={mode} signInNext={`/ascents/${ascent.id}`} /> : null}
+      {mode === "member" ? <ReportButton target={{ type: "Ascent", id: ascent.id }} label={report("ascentTrigger")} /> : null}
+    </div>
+  );
 };
 
 const PublicAscent = ({ ascent }: { ascent: AscentResponse }) => {
@@ -107,8 +108,12 @@ const PublicAscent = ({ ascent }: { ascent: AscentResponse }) => {
         <OwnerActions ascent={ascent} />
       </header>
 
-      <PhotoGallery photos={ascent.photos} peakName={ascent.peakName} />
-      <PublicAscentKudos ascent={ascent} viewerId={session?.userId} />
+      <PhotoGallery
+        photos={ascent.photos}
+        peakName={ascent.peakName}
+        reportableAscentId={kudoModeFor(ascent.userId, session?.userId) === "member" ? ascent.id : undefined}
+      />
+      <PublicAscentActions ascent={ascent} viewerId={session?.userId} />
       <CompanionTags ascentId={ascent.id} companionIds={ascent.companionIds} viewerId={session?.userId} />
       <AscentNotes ascent={ascent} />
       <ConditionsSummary conditions={ascent.conditions} />

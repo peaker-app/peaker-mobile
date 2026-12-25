@@ -25,6 +25,7 @@ import { NewAscentScreen } from "./dashboard/ascents/NewAscentScreen";
 import { CollectionDetailScreen } from "./dashboard/collections/CollectionDetailScreen";
 import { CollectionsScreen } from "./dashboard/collections/CollectionsScreen";
 import { LegalScreen } from "./legal/LegalScreen";
+import { NoticeScreen } from "./legal/NoticeScreen";
 import { MostClimbedScreen } from "./peaks/MostClimbedScreen";
 import { NearbyPeaksScreen } from "./peaks/NearbyPeaksScreen";
 import { PeakDetailScreen } from "./peaks/PeakDetailScreen";
@@ -47,6 +48,7 @@ const shellRoutes = (
     <Route path="legal/privacy" element={<LegalScreen id="privacy" />} />
     <Route path="legal/cookies" element={<LegalScreen id="cookies" />} />
     <Route path="legal/terms" element={<LegalScreen id="terms" />} />
+    <Route path="legal/report" element={<NoticeScreen />} />
     <Route element={<RequireSession />}>
       <Route path="dashboard" element={<DashboardScreen />} />
       <Route path="dashboard/ascents" element={<MyAscentsScreen />} />
