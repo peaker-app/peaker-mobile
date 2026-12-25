@@ -44,6 +44,7 @@ const ascent = (
   ascentDate: "2026-07-20",
   visibility: "Public",
   thumbnailUrl: null,
+  companionIds: [],
   ...overrides,
 });
 

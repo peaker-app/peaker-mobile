@@ -22,6 +22,7 @@ const renderGuard = (route: string) =>
       <Route element={<RequireAnonymous />}>
         <Route path="/login" element={<p>sign in form</p>} />
       </Route>
+      <Route path="/" element={<DestinationProbe />} />
       <Route path="/dashboard" element={<DestinationProbe />} />
       <Route path="/dashboard/collections" element={<DestinationProbe />} />
     </Routes>,
@@ -54,12 +55,12 @@ describe("RequireAnonymous", () => {
     expect(screen.getByText("sign in form")).toBeInTheDocument();
   });
 
-  it("requireAnonymous_authenticated_divertsToTheDashboard", () => {
+  it("requireAnonymous_authenticated_divertsHome", () => {
     sessionState.mockReturnValue(authenticated);
 
     renderGuard("/login");
 
-    expect(screen.getByTestId("destination")).toHaveTextContent("/dashboard");
+    expect(screen.getByTestId("destination")).toHaveTextContent(/^\/$/);
   });
 
   it("requireAnonymous_authenticatedWithSafeNext_honoursTheDestination", () => {
@@ -77,6 +78,6 @@ describe("RequireAnonymous", () => {
 
     renderGuard("/login?next=https%3A%2F%2Fevil.example");
 
-    expect(screen.getByTestId("destination")).toHaveTextContent("/dashboard");
+    expect(screen.getByTestId("destination")).toHaveTextContent(/^\/$/);
   });
 });

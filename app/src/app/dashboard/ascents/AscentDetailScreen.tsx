@@ -7,6 +7,7 @@ import { ErrorState } from "@/components/feedback/ErrorState";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoManager } from "@/components/features/ascents/PhotoManager";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
+import { CompanionTags } from "@/components/features/companions/CompanionTags";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -100,6 +101,7 @@ const AscentDetail = ({
         peakName={ascent.peakName}
       />
 
+      <CompanionTags ascentId={ascent.id} companionIds={ascent.companionIds} />
       <AscentNotes ascent={ascent} />
       <ConditionsSummary conditions={ascent.conditions} />
 

@@ -26,6 +26,7 @@ const ascent: AscentResponse = {
   conditions: { snow: "Patchy", wind: "Moderate", trail: "Good" },
   visibility: "Private",
   photos: [],
+  companionIds: [],
 };
 
 const fetchMock = vi.spyOn(globalThis, "fetch");

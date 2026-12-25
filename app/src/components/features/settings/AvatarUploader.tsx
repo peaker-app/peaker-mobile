@@ -8,19 +8,21 @@ import { Button } from "@/components/ui/Button";
 import { picker } from "@/lib/native/camera";
 import { maxAvatarMegabytes } from "@/lib/profile/avatar";
 import { AvatarPreview } from "./AvatarPreview";
-import { useAvatarActions } from "./useAvatarActions";
+import { profileAvatarTarget, useAvatarActions, type AvatarTarget } from "./useAvatarActions";
 
 export interface AvatarUploaderProps {
   avatarUrl: string | null;
   displayName: string;
+  target?: AvatarTarget;
 }
 
 export const AvatarUploader = ({
   avatarUrl,
   displayName,
+  target = profileAvatarTarget,
 }: AvatarUploaderProps) => {
-  const t = useTranslations("settings.profile.avatar");
-  const { upload, remove, busy, failure } = useAvatarActions();
+  const t = useTranslations(target.namespace);
+  const { upload, remove, busy, failure } = useAvatarActions(target);
   const [confirming, setConfirming] = useState(false);
   const [pickerFailure, setPickerFailure] = useState<string | undefined>(
     undefined,

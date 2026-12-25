@@ -40,6 +40,7 @@ const ascent = (overrides: Partial<AscentResponse> = {}): AscentResponse => ({
   conditions: { snow: "Patchy", wind: "Moderate", trail: "Good" },
   visibility: "Public",
   photos: [],
+  companionIds: [],
   ...overrides,
 });
 
