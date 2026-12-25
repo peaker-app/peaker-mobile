@@ -7,6 +7,8 @@ import { RequireSession } from "./RequireSession";
 import { TabShell } from "./TabShell";
 import { AccountScreen } from "./account/AccountScreen";
 import { PublicAscentScreen } from "./ascents/PublicAscentScreen";
+import { ClimbersScreen } from "./climbers/ClimbersScreen";
+import { FollowListScreen } from "./climbers/FollowListScreen";
 import { PublicProfileScreen } from "./climbers/PublicProfileScreen";
 import { AuthLayout } from "./auth/AuthLayout";
 import { ConfirmEmailScreen } from "./auth/ConfirmEmailScreen";
@@ -14,6 +16,8 @@ import { LoginScreen } from "./auth/LoginScreen";
 import { RegisterScreen } from "./auth/RegisterScreen";
 import { ResendConfirmationScreen } from "./auth/ResendConfirmationScreen";
 import { DashboardScreen } from "./dashboard/DashboardScreen";
+import { RequestsScreen } from "./dashboard/requests/RequestsScreen";
+import { BlockedScreen } from "./dashboard/settings/BlockedScreen";
 import { AscentDetailScreen } from "./dashboard/ascents/AscentDetailScreen";
 import { EditAscentScreen } from "./dashboard/ascents/EditAscentScreen";
 import { MyAscentsScreen } from "./dashboard/ascents/MyAscentsScreen";
@@ -35,7 +39,10 @@ const shellRoutes = (
     <Route path="peaks/most-climbed" element={<MostClimbedScreen />} />
     <Route path="peaks/:id" element={<PeakDetailScreen />} />
     <Route path="ascents/:id" element={<PublicAscentScreen />} />
+    <Route path="climbers" element={<ClimbersScreen />} />
     <Route path="climbers/:slug" element={<PublicProfileScreen />} />
+    <Route path="climbers/:slug/followers" element={<FollowListScreen tab="followers" />} />
+    <Route path="climbers/:slug/following" element={<FollowListScreen tab="following" />} />
     <Route path="legal/notice" element={<LegalScreen id="notice" />} />
     <Route path="legal/privacy" element={<LegalScreen id="privacy" />} />
     <Route path="legal/cookies" element={<LegalScreen id="cookies" />} />
@@ -59,6 +66,8 @@ const shellRoutes = (
         element={<ProfileSettingsScreen />}
       />
       <Route path="dashboard/settings/account" element={<AccountScreen />} />
+      <Route path="dashboard/settings/blocked" element={<BlockedScreen />} />
+      <Route path="dashboard/requests" element={<RequestsScreen />} />
     </Route>
   </Route>
 );

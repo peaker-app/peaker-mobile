@@ -5,7 +5,7 @@
     "src/components/forms": "Los tests de forms/ son propios de movil: el portal no los tiene, asi que no se vendorizan.",
     "src/components/features/auth": "ConfirmTokenForm y PasswordField.test.tsx son propios de movil y no existen en el portal: no se vendorizan. SignOutButton fue propio de B3 y B6 lo borro: AccountCards trae su propio boton de cierre de sesion.",
     "src/components/features/settings": "AvatarUploader.test.tsx es propio de movil: el portal no tiene test para ese componente y B6 lo divergio al picker nativo, asi que la divergencia no puede quedarse sin red (MOBILE.md §6 B4 decision 3).",
-    "src/components/layout": "Solo se vendoriza Breadcrumb.tsx. LocaleSwitcher.tsx es codigo propio de movil en la misma ruta: el del portal cambia el prefijo de locale de la URL con router.replace({pathname, query}, {locale}) y en movil el idioma es estado de aplicacion, gobernado por useLocaleSetting. Compartir la ruta es lo que permite que el import de AccountCards no diverja (MOBILE.md §3.1).",
+    "src/components/layout": "Solo se vendoriza Breadcrumb.tsx. LocaleSwitcher.tsx es codigo propio de movil en la misma ruta: el del portal cambia el prefijo de locale de la URL con router.replace({pathname, query}, {locale}) y en movil el idioma es estado de aplicacion, gobernado por useLocaleSetting. Compartir la ruta es lo que permite que el import de AccountCards no diverja (MOBILE.md §3.1). HeaderAuthActions.ts tambien es propio de movil (B10): el del portal consulta GET /api/auth/session del BFF, que en movil no existe; este expone el mismo useSessionState con la forma SessionStateResponse sobre lib/auth/session, para que FollowedClimbers y FollowSuggestions entren byte-identicos.",
     "src/lib/seo.ts": "No se vendoriza: el del portal exporta helpers de Metadata de Next. Movil escribe una implementacion propia con solo siteUrl() sobre import.meta.env.VITE_SITE_URL, que es lo que deja SlugForm byte-identico (MOBILE.md §3.1.1 fila 4).",
     "src/app/[locale]/(public)/peaks/searchParams.ts": "Se copia en la ruta literal del portal, con corchetes y parentesis, aunque en movil no exista enrutado por ficheros: es lo que permite que PeakFilters y PeakPagination conserven su import byte-identico y que este script compare el mismo path en los dos repos.",
     "src/components/features/peaks": "PeakActions.test.tsx, PeakPagination.test.tsx, PeakMap.test.tsx, PeakFiltersSheet.tsx y MapListSwitcher.tsx son propios de movil y no existen en el portal: no se vendorizan. FeaturedPeaks.tsx tampoco, porque es un Server Component async de SC-01, excluida de paridad.",
@@ -13,7 +13,8 @@
     "src/components/features/collections": "Los doce ficheros entran byte-identicos: sus unicos imports de Next son next-intl y @/i18n/navigation, ya resueltos por los alias de §3.1.1. Las dos page.tsx del portal son Server Components y su equivalente movil vive en src/app/dashboard/collections/ (MOBILE.md §6 B6).",
     "src/components/features/dashboard": "Solo se vendoriza UnconfirmedEmailBanner.tsx. DashboardGreeting, DashboardStats y RecentAscents son Server Components async y su equivalente movil vive en src/app/dashboard/. dashboard.test.tsx los prueba con serverFetch y next-intl/server, asi que tampoco se vendoriza: el banner lleva test propio de movil.",
     "src/components/features/legal": "LegalScreen.tsx es propio de movil (envoltorio de ruta) y no se vendoriza: en el portal su equivalente son las cuatro page.tsx del grupo (legal), que son Server Components.",
-    "messages/legal": "Los cinco JSON de textos legales entran byte-identicos: son datos, no codigo, y la version espanola es la autentica en ambos targets. Nombran al proveedor de teselas con el marcador {mapProvider}, que LegalDocument resuelve con mapProviderName(): el destinatario del RGPD art. 13.1.e es configuracion, no texto."
+    "messages/legal": "Los cinco JSON de textos legales entran byte-identicos: son datos, no codigo, y la version espanola es la autentica en ambos targets. Nombran al proveedor de teselas con el marcador {mapProvider}, que LegalDocument resuelve con mapProviderName(): el destinatario del RGPD art. 13.1.e es configuracion, no texto.",
+    "src/app/climbers": "Pantallas propias de movil (B10): ClimbersScreen, FollowListScreen y PublicProfileScreen sustituyen a las page.tsx del portal y a FollowListPage, que es un Server Component, y climberQueries.ts sustituye a lib/social/{climberProfile,followList}.ts, que usan serverFetch."
   },
   "files": [
     {
@@ -680,6 +681,105 @@
     },
     {
       "path": "src/lib/moderation/moderation.test.ts"
+    },
+    {
+      "path": "src/lib/social/followedClimbers.ts"
+    },
+    {
+      "path": "src/lib/social/suggestions.ts"
+    },
+    {
+      "path": "src/lib/social/suggestions.test.ts"
+    },
+    {
+      "path": "src/components/features/social/BlockedProfileNotice.tsx"
+    },
+    {
+      "path": "src/components/features/social/BlockedUserRow.tsx"
+    },
+    {
+      "path": "src/components/features/social/BlockedUsersPage.tsx"
+    },
+    {
+      "path": "src/components/features/social/ClimberList.tsx"
+    },
+    {
+      "path": "src/components/features/social/ClimberSearch.tsx"
+    },
+    {
+      "path": "src/components/features/social/ClimberSearchResults.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowButton.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowCounts.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowListPagination.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowListRowAction.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowRequestRow.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowRequestsPage.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowSignInLink.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowSuggestions.tsx"
+    },
+    {
+      "path": "src/components/features/social/FollowSuggestions.test.tsx"
+    },
+    {
+      "path": "src/components/features/social/ProfileActionsMenu.tsx"
+    },
+    {
+      "path": "src/components/features/social/ProfileCard.tsx"
+    },
+    {
+      "path": "src/components/features/social/useFollowRequestActions.ts"
+    },
+    {
+      "path": "src/components/features/social/useRowRemoval.ts"
+    },
+    {
+      "path": "src/components/features/social/social.test.tsx"
+    },
+    {
+      "path": "src/components/features/social/blocking.test.tsx"
+    },
+    {
+      "path": "src/components/features/peaks/FollowedClimbers.tsx"
+    },
+    {
+      "path": "src/components/features/peaks/FollowedClimbers.test.tsx"
+    },
+    {
+      "path": "src/components/features/peaks/FollowedClimbersDialog.tsx"
+    },
+    {
+      "path": "src/components/features/profile/ProfileAscentTabs.tsx"
+    },
+    {
+      "path": "src/components/features/profile/TaggedAscentsList.tsx"
+    },
+    {
+      "path": "src/components/features/profile/TaggedAscentsList.test.tsx"
+    },
+    {
+      "path": "src/components/features/moderation/HiddenContentBanner.tsx"
+    },
+    {
+      "path": "src/components/ui/Tabs.tsx"
+    },
+    {
+      "path": "src/components/ui/Popover.tsx"
     }
   ]
 }
