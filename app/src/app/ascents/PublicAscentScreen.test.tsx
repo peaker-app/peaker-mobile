@@ -171,6 +171,24 @@ describe("PublicAscentScreen", () => {
     expect(screen.queryByRole("link", { name: "Edit" })).toBeNull();
   });
 
+  it("publicAscentScreen_otherMember_canReportTheAscentAndGetsKudos", async () => {
+    markAuthenticated(jwt({ sub: "someone-else", email: "other@peaker.app" }));
+
+    renderWithProviders(<PublicAscentScreen />, { route: "/ascents/a-1" });
+
+    expect(await screen.findByRole("button", { name: "Report ascent" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /kudo/i, pressed: false })).toBeInTheDocument();
+  });
+
+  it("publicAscentScreen_ownerOrAnonymous_cannotReportIt", async () => {
+    markAuthenticated(jwt({ sub: "u-1", email: "ana@peaker.app" }));
+
+    renderWithProviders(<PublicAscentScreen />, { route: "/ascents/a-1" });
+
+    await screen.findByRole("heading", { level: 1, name: "Aneto" });
+    expect(screen.queryByRole("button", { name: "Report ascent" })).toBeNull();
+  });
+
   it("publicAscentScreen_owner_getsTheEditAction", async () => {
     markAuthenticated(jwt({ sub: "u-1", email: "ana@peaker.app" }));
 

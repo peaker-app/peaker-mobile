@@ -825,6 +825,9 @@
     },
     {
       "path": "src/components/features/social/kudos.test.tsx"
+    },
+    {
+      "path": "src/components/features/moderation/NoticeForm.tsx"
     }
   ]
 }

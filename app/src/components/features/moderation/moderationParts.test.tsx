@@ -29,6 +29,9 @@ vi.mock("sonner", () => ({
 }));
 
 const { ReportButton } = await import("./ReportButton");
+const { NoticeForm } = await import("./NoticeForm");
+const { HiddenContentBanner } = await import("./HiddenContentBanner");
+const { HiddenBadge } = await import("./HiddenBadge");
 
 const Wrapper = ({ children }: { children: ReactNode }) => (
   <IntlWrapper>
@@ -107,5 +110,92 @@ describe("ReportDialog", () => {
     expect(await within(dialog).findByRole("alert")).toHaveTextContent(
       "That content no longer exists or you can no longer see it.",
     );
+  });
+});
+
+describe("NoticeForm", () => {
+  const fillNotice = async () => {
+    await userEvent.type(screen.getByLabelText("Full name"), "Lucía Gil");
+    await userEvent.type(screen.getByLabelText("Email"), "lucia@correo.es");
+    await userEvent.type(screen.getByLabelText("Address of the content"), "https://peaker.es/en/ascents/a1");
+    await userEvent.click(screen.getByRole("radio", { name: "Intellectual property infringement" }));
+    await userEvent.type(screen.getByLabelText("Why you think it's illegal"), "The photo is mine.");
+    await userEvent.click(screen.getByRole("checkbox"));
+  };
+
+  it("noticeForm_empty_marksEveryRequiredFieldWithoutSending", async () => {
+    render(<NoticeForm />, { wrapper: Wrapper });
+
+    await userEvent.click(screen.getByRole("button", { name: "Send notice" }));
+
+    expect(await screen.findByText("To send the notice you need to tick this declaration.")).toBeInTheDocument();
+    expect(screen.getByText("Choose a reason.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Full name")).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("Address of the content")).toHaveAttribute("aria-describedby", expect.stringContaining("error"));
+    expect(screen.getByRole("checkbox")).not.toBeChecked();
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it("noticeForm_accepted_showsTheAcknowledgementWithTheReferenceAndFocusesIt", async () => {
+    apiFetch.mockResolvedValue({ reference: "0193f2c4-aaaa-7bbb-8ccc-123456789abc" });
+    render(<NoticeForm />, { wrapper: Wrapper });
+
+    await fillNotice();
+    await userEvent.click(screen.getByRole("button", { name: "Send notice" }));
+
+    const status = await screen.findByRole("status");
+    expect(status).toHaveTextContent("We've received your notice");
+    expect(status).toHaveTextContent("0193f2c4-aaaa-7bbb-8ccc-123456789abc");
+    expect(status).toHaveFocus();
+    expect(apiFetch).toHaveBeenCalledWith("social/notices", {
+      method: "POST",
+      body: JSON.stringify({
+        name: "Lucía Gil",
+        email: "lucia@correo.es",
+        contentUrl: "https://peaker.es/en/ascents/a1",
+        reason: "IntellectualProperty",
+        explanation: "The photo is mine.",
+        goodFaith: true,
+        locale: "en",
+      }),
+    });
+  });
+
+  it("noticeForm_serverRejectsAField_marksThatField", async () => {
+    apiFetch.mockRejectedValue(problem(400, undefined, { contentUrl: ["Indica la dirección web del contenido."] }));
+    render(<NoticeForm />, { wrapper: Wrapper });
+
+    await fillNotice();
+    await userEvent.click(screen.getByRole("button", { name: "Send notice" }));
+
+    expect(await screen.findByText("Enter the full address, starting with https://.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Address of the content")).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("noticeForm_rateLimited_explainsItInline", async () => {
+    apiFetch.mockRejectedValue(problem(429));
+    render(<NoticeForm />, { wrapper: Wrapper });
+
+    await fillNotice();
+    await userEvent.click(screen.getByRole("button", { name: "Send notice" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Too many notices have been sent from this connection. Try again in an hour.",
+    );
+  });
+});
+
+describe("hidden content markers", () => {
+  it("hiddenContentBanner_ascent_explainsItAndLinksToTheReasons", () => {
+    render(<HiddenContentBanner kind="ascent" />, { wrapper: IntlWrapper });
+
+    expect(screen.getByRole("status")).toHaveTextContent("This ascent is hidden");
+    expect(screen.getByRole("link", { name: "See the reasons" })).toHaveAttribute("href", "/dashboard/notifications");
+  });
+
+  it("hiddenBadge_saysItWasHiddenByModeration", () => {
+    render(<HiddenBadge />, { wrapper: IntlWrapper });
+
+    expect(screen.getByText("Hidden by moderation")).toBeInTheDocument();
   });
 });
