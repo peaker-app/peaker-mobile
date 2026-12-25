@@ -14,7 +14,9 @@
     "src/components/features/dashboard": "Solo se vendoriza UnconfirmedEmailBanner.tsx. DashboardGreeting, DashboardStats y RecentAscents son Server Components async y su equivalente movil vive en src/app/dashboard/. dashboard.test.tsx los prueba con serverFetch y next-intl/server, asi que tampoco se vendoriza: el banner lleva test propio de movil.",
     "src/components/features/legal": "LegalScreen.tsx es propio de movil (envoltorio de ruta) y no se vendoriza: en el portal su equivalente son las cuatro page.tsx del grupo (legal), que son Server Components.",
     "messages/legal": "Los cinco JSON de textos legales entran byte-identicos: son datos, no codigo, y la version espanola es la autentica en ambos targets. Nombran al proveedor de teselas con el marcador {mapProvider}, que LegalDocument resuelve con mapProviderName(): el destinatario del RGPD art. 13.1.e es configuracion, no texto.",
-    "src/app/climbers": "Pantallas propias de movil (B10): ClimbersScreen, FollowListScreen y PublicProfileScreen sustituyen a las page.tsx del portal y a FollowListPage, que es un Server Component, y climberQueries.ts sustituye a lib/social/{climberProfile,followList}.ts, que usan serverFetch."
+    "src/app/climbers": "Pantallas propias de movil (B10): ClimbersScreen, FollowListScreen y PublicProfileScreen sustituyen a las page.tsx del portal y a FollowListPage, que es un Server Component, y climberQueries.ts sustituye a lib/social/{climberProfile,followList}.ts, que usan serverFetch.",
+    "src/components/features/challenges": "challengesParts.test.tsx es propio de movil (B13): repite sin cambios los apartados de challenges.test.tsx del portal que aplican a la app (ChallengesPage, ChallengeActions, ProfileBadges). El del portal prueba tambien la administracion de retos, que nunca entra en la app (SC-43), asi que no se podra vendorizar entero; B14 y B15 le suman ClubChallenges y BadgeNotificationCard.",
+    "src/components/features/moderation": "moderationParts.test.tsx es propio de movil (B12): repite sin cambios los apartados de moderation.test.tsx del portal de denuncia, aviso y marcas de contenido oculto. Se borra en B15, cuando NotificationsPage permita vendorizar el test entero."
   },
   "files": [
     {
@@ -828,6 +830,36 @@
     },
     {
       "path": "src/components/features/moderation/NoticeForm.tsx"
+    },
+    {
+      "path": "src/lib/challenges/challenges.ts"
+    },
+    {
+      "path": "src/lib/challenges/challenges.test.ts"
+    },
+    {
+      "path": "src/lib/challenges/useChallengeTitle.ts"
+    },
+    {
+      "path": "src/components/features/challenges/BadgeMark.tsx"
+    },
+    {
+      "path": "src/components/features/challenges/ChallengeActions.tsx"
+    },
+    {
+      "path": "src/components/features/challenges/ChallengeCard.tsx"
+    },
+    {
+      "path": "src/components/features/challenges/ChallengeProgressBar.tsx"
+    },
+    {
+      "path": "src/components/features/challenges/ChallengesPage.tsx"
+    },
+    {
+      "path": "src/components/features/challenges/ProfileBadges.tsx"
+    },
+    {
+      "path": "src/components/features/challenges/useChallengeParticipation.ts"
     }
   ]
 }

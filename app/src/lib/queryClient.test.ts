@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ownerScopes, queryClient } from "./queryClient";
+import { ownerDependentKeys, ownerScopes, queryClient } from "./queryClient";
 
 const retryDelay = () => {
   const { retryDelay: delay } = queryClient.getDefaultOptions().queries ?? {};
@@ -25,6 +25,11 @@ describe("queryClient", () => {
 
     expect(delay(3, new Error("boom"))).toBe(8000);
     expect(delay(10, new Error("boom"))).toBe(8000);
+  });
+
+  it("challenges_dependOnOwnAscents_soTheyAreNeverServedAsFresh", () => {
+    expect(ownerDependentKeys).toContainEqual(["social", "challenges"]);
+    expect(queryClient.getQueryDefaults(["social", "challenges"]).staleTime).toBe(0);
   });
 
   it("mutations_withoutNetwork_failInsteadOfWaitingPaused", () => {

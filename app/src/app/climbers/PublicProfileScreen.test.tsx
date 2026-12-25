@@ -60,6 +60,10 @@ const routeTo = (responses: { profile?: Response; ascents?: Response } = {}) => 
   fetchMock.mockImplementation((input) => {
     const url = String(input);
 
+    if (url.includes("/badges")) {
+      return Promise.resolve(jsonResponse([]));
+    }
+
     if (url.includes("/profiles/by-slug/")) {
       return Promise.resolve((responses.profile ?? jsonResponse(profile)).clone());
     }
