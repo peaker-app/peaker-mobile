@@ -1460,7 +1460,10 @@
       "confirmRemoveBody": "Le club affichera ses initiales à la place.",
       "confirmRemoveAction": "Retirer l'image",
       "removed": "Image retirée.",
-      "uploaded": "Image mise à jour."
+      "uploaded": "Image mise à jour.",
+      "takePhoto": "Prendre une photo",
+      "chooseFromGallery": "Choisir dans la galerie",
+      "pickerDenied": "Nous n'avons pas pu ouvrir l'appareil photo ni la galerie. Vérifiez les autorisations de l'application."
     },
     "manage": {
       "title": "Membres et demandes",

@@ -8,6 +8,12 @@ import { TabShell } from "./TabShell";
 import { AccountScreen } from "./account/AccountScreen";
 import { PublicAscentScreen } from "./ascents/PublicAscentScreen";
 import { ClimbersScreen } from "./climbers/ClimbersScreen";
+import { ClubScreen } from "./clubs/ClubScreen";
+import { ClubsScreen } from "./clubs/ClubsScreen";
+import { ClubMembersScreen } from "./dashboard/clubs/ClubMembersScreen";
+import { EditClubScreen } from "./dashboard/clubs/EditClubScreen";
+import { MyClubsScreen } from "./dashboard/clubs/MyClubsScreen";
+import { NewClubScreen } from "./dashboard/clubs/NewClubScreen";
 import { FollowListScreen } from "./climbers/FollowListScreen";
 import { PublicProfileScreen } from "./climbers/PublicProfileScreen";
 import { AuthLayout } from "./auth/AuthLayout";
@@ -42,6 +48,8 @@ const shellRoutes = (
     <Route path="peaks/:id" element={<PeakDetailScreen />} />
     <Route path="ascents/:id" element={<PublicAscentScreen />} />
     <Route path="climbers" element={<ClimbersScreen />} />
+    <Route path="clubs" element={<ClubsScreen />} />
+    <Route path="clubs/:slug" element={<ClubScreen />} />
     <Route path="climbers/:slug" element={<PublicProfileScreen />} />
     <Route path="climbers/:slug/followers" element={<FollowListScreen tab="followers" />} />
     <Route path="climbers/:slug/following" element={<FollowListScreen tab="following" />} />
@@ -72,6 +80,10 @@ const shellRoutes = (
       <Route path="dashboard/settings/blocked" element={<BlockedScreen />} />
       <Route path="dashboard/requests" element={<RequestsScreen />} />
       <Route path="dashboard/challenges" element={<ChallengesScreen />} />
+      <Route path="dashboard/clubs" element={<MyClubsScreen />} />
+      <Route path="dashboard/clubs/new" element={<NewClubScreen />} />
+      <Route path="dashboard/clubs/:slug/edit" element={<EditClubScreen />} />
+      <Route path="dashboard/clubs/:slug/members" element={<ClubMembersScreen />} />
     </Route>
   </Route>
 );

@@ -1460,7 +1460,10 @@
       "confirmRemoveBody": "俱乐部将改为显示名称首字母。",
       "confirmRemoveAction": "移除图片",
       "removed": "图片已移除。",
-      "uploaded": "图片已更新。"
+      "uploaded": "图片已更新。",
+      "takePhoto": "拍照",
+      "chooseFromGallery": "从相册选择",
+      "pickerDenied": "无法打开相机或相册。请检查应用权限。"
     },
     "manage": {
       "title": "成员与申请",

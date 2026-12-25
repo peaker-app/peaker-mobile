@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { IntlWrapper } from "@/test/IntlWrapper";
 import type { Locale } from "@/i18n/config";
-import type { ChallengeInfo, ChallengeResponse } from "@/types/api";
+import type { ChallengeInfo, ChallengeResponse, ClubChallengeResponse } from "@/types/api";
 
 const apiFetch = vi.fn();
 
@@ -26,6 +26,7 @@ vi.mock("@/lib/api/client", async () => {
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 const { ChallengesPage } = await import("./ChallengesPage");
+const { ClubChallenges } = await import("./ClubChallenges");
 const { ProfileBadges } = await import("./ProfileBadges");
 const { ApiError } = await import("@/lib/api/client");
 
@@ -145,6 +146,46 @@ describe("ChallengeActions", () => {
     const { container } = render(<ChallengeActions challengeId="c1" joined={false} open={false} />, { wrapper: Wrapper });
 
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("ClubChallenges", () => {
+  const clubChallenges: ClubChallengeResponse[] = [{ challenge: info(), members: 3, completed: 1 }];
+
+  it("clubChallenges_showsTheCountsAndTheMembersWithTheirProgress", async () => {
+    serve({
+      "social/clubs/club-1/challenges/c1/members": {
+        items: [
+          { userId: "ana", progress: 5, badgeEarnedAtUtc: "2027-01-10T10:00:00Z" },
+          { userId: null, progress: 2, badgeEarnedAtUtc: null },
+        ],
+        page: 1,
+        size: 20,
+        totalCount: 2,
+        totalPages: 1,
+      },
+      "social/clubs/club-1/challenges": clubChallenges,
+      "social/challenges": [{ challenge: info(), participants: 3, me: null }],
+      "profiles/cards": [{ userId: "ana", displayName: "Ana Peña", slug: "ana", avatarUrl: null, visibility: "Public" }],
+    });
+    render(<ClubChallenges clubId="club-1" canJoin />, { wrapper: Wrapper });
+
+    expect(await screen.findByText("3 members taking part · 1 completed it")).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Join" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show members" }));
+
+    expect(await screen.findByText("Ana Peña")).toBeInTheDocument();
+    expect(screen.getByText("Peaker account")).toBeInTheDocument();
+    expect(screen.getAllByRole("progressbar")).toHaveLength(2);
+    expect(screen.getByText(/Badge earned on/)).toBeInTheDocument();
+  });
+
+  it("clubChallenges_withoutMembership_offersNoJoin", async () => {
+    serve({ "social/clubs/club-1/challenges": clubChallenges, "social/challenges": [{ challenge: info(), participants: 3, me: null }] });
+    render(<ClubChallenges clubId="club-1" canJoin={false} />, { wrapper: Wrapper });
+
+    expect(await screen.findByText("3 members taking part · 1 completed it")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Join" })).toBeNull();
   });
 });
 
