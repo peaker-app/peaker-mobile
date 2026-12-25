@@ -8,6 +8,9 @@ import {
 } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { NavLink } from "react-router";
+import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
+import { useSessionState } from "@/lib/auth/session";
+import { badgeCount } from "@/lib/social/followRequests";
 import { cn } from "@/lib/cn";
 
 interface Tab {
@@ -29,6 +32,24 @@ const tabClass = (isActive: boolean): string =>
     isActive ? "text-primary" : "text-muted-foreground",
   );
 
+const UnreadBadge = () => {
+  const t = useTranslations("nav");
+  const { status } = useSessionState();
+  const unread = useUnreadNotifications(status === "authenticated");
+
+  return unread > 0 ? (
+    <>
+      <span
+        aria-hidden
+        className="absolute -top-1 -end-2 min-w-5 rounded-full bg-primary px-1 text-center text-xs leading-5 font-medium text-primary-foreground tabular-nums"
+      >
+        {badgeCount(unread)}
+      </span>
+      <span className="sr-only">{t("unreadNotifications", { count: unread })}</span>
+    </>
+  ) : null;
+};
+
 export const TabBar = () => {
   const t = useTranslations("nav");
 
@@ -39,7 +60,10 @@ export const TabBar = () => {
     >
       {tabs.slice(0, 2).map(({ href, labelKey, Icon }) => (
         <NavLink key={href} to={href} end className={({ isActive }) => tabClass(isActive)}>
-          <Icon aria-hidden className="size-5" />
+          <span className="relative">
+            <Icon aria-hidden className="size-5" />
+            {href === "/dashboard" ? <UnreadBadge /> : null}
+          </span>
           {t(labelKey)}
         </NavLink>
       ))}

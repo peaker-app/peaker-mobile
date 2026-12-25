@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/lib/api/client";
 import { IntlWrapper } from "@/test/IntlWrapper";
+import type { CursorPage, ModerationDecisionPayload, NotificationResponse } from "@/types/api";
 
 const apiFetch = vi.fn();
 const toastSuccess = vi.fn();
@@ -30,6 +31,7 @@ vi.mock("sonner", () => ({
 
 const { ReportButton } = await import("./ReportButton");
 const { NoticeForm } = await import("./NoticeForm");
+const { NotificationsPage } = await import("./NotificationsPage");
 const { HiddenContentBanner } = await import("./HiddenContentBanner");
 const { HiddenBadge } = await import("./HiddenBadge");
 
@@ -182,6 +184,87 @@ describe("NoticeForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Too many notices have been sent from this connection. Try again in an hour.",
     );
+  });
+});
+
+const decision: ModerationDecisionPayload = {
+  targetType: "Ascent",
+  targetId: "a1",
+  ascentId: null,
+  action: "Hide",
+  reason: "HateSpeech",
+  statement: "Las notas de ruta incluyen insultos.",
+  origin: "ExternalNotice",
+  decidedAtUtc: "2026-12-23T10:00:00Z",
+};
+
+const page = (items: NotificationResponse[], nextCursor: string | null = null): CursorPage<NotificationResponse> => ({
+  items,
+  nextCursor,
+});
+
+const notification = (id: string, payload: ModerationDecisionPayload = decision): NotificationResponse => ({
+  id,
+  type: "ModerationDecision",
+  actorId: null,
+  subjectType: payload.targetType,
+  subjectId: payload.targetId,
+  payload,
+  createdAtUtc: payload.decidedAtUtc,
+  readAtUtc: null,
+});
+
+describe("NotificationsPage", () => {
+  it("notificationsPage_decision_showsTheMeasureReasonStatementOriginAndHowToRespond", async () => {
+    apiFetch.mockResolvedValue(page([notification("n1")]));
+    render(<NotificationsPage contactEmail="hola@peaker.es" />, { wrapper: Wrapper });
+
+    const card = await screen.findByRole("article");
+    expect(within(card).getByRole("heading", { name: "We've hidden one of your ascents" })).toBeInTheDocument();
+    expect(within(card).getByText("Hate speech")).toBeInTheDocument();
+    expect(within(card).getByText("Las notas de ruta incluyen insultos.")).toBeInTheDocument();
+    expect(within(card).getByText("A notice from a third party")).toBeInTheDocument();
+    expect(within(card).getByRole("link", { name: "View the ascent" })).toHaveAttribute("href", "/dashboard/ascents/a1");
+    expect(within(card).getByRole("link", { name: "hola@peaker.es" })).toHaveAttribute("href", "mailto:hola@peaker.es");
+    expect(apiFetch).toHaveBeenCalledWith("social/notifications?size=20", undefined);
+  });
+
+  it("notificationsPage_hiddenComment_linksToTheThread", async () => {
+    const hiddenComment: ModerationDecisionPayload = { ...decision, targetType: "Comment", targetId: "c1", ascentId: "a3" };
+    apiFetch.mockResolvedValue(page([notification("n1", hiddenComment)]));
+    render(<NotificationsPage contactEmail="hola@peaker.es" />, { wrapper: Wrapper });
+
+    expect(await screen.findByRole("heading", { name: "We've hidden one of your comments" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View the comment" })).toHaveAttribute("href", "/ascents/a3#comments");
+  });
+
+  it("notificationsPage_nothingYet_showsTheEmptyState", async () => {
+    apiFetch.mockResolvedValue(page([]));
+    render(<NotificationsPage contactEmail="hola@peaker.es" />, { wrapper: Wrapper });
+
+    expect(await screen.findByText("You have no notifications")).toBeInTheDocument();
+  });
+
+  it("notificationsPage_loadMore_appendsTheNextPageAndAnnouncesIt", async () => {
+    const restored: ModerationDecisionPayload = { ...decision, action: "Restore", targetType: "Profile", targetId: "u1" };
+    apiFetch
+      .mockResolvedValueOnce(page([notification("n1")], "next"))
+      .mockResolvedValueOnce(page([notification("n2", restored)]));
+    render(<NotificationsPage contactEmail="hola@peaker.es" />, { wrapper: Wrapper });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Load more" }));
+
+    expect(await screen.findByRole("heading", { name: "We've restored your profile" })).toBeInTheDocument();
+    expect(screen.getByText("1 more notification")).toBeInTheDocument();
+    expect(apiFetch).toHaveBeenLastCalledWith("social/notifications?size=20&cursor=next", undefined);
+    await waitFor(() => expect(document.getElementById("notification-n2")).toHaveFocus());
+  });
+
+  it("notificationsPage_failure_offersToRetry", async () => {
+    apiFetch.mockRejectedValue(problem(403));
+    render(<NotificationsPage contactEmail="hola@peaker.es" />, { wrapper: Wrapper });
+
+    expect(await screen.findByRole("button", { name: /Retry|Try again/ })).toBeInTheDocument();
   });
 });
 

@@ -1,6 +1,7 @@
 import { useTranslations } from "use-intl";
 import { UnconfirmedEmailBanner } from "@/components/features/dashboard/UnconfirmedEmailBanner";
 import { FeedPage } from "@/components/features/feed/FeedPage";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { DashboardGreeting } from "./DashboardGreeting";
 import { DashboardStats } from "./DashboardStats";
@@ -13,7 +14,10 @@ export const DashboardScreen = () => {
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-6">
-      <DashboardGreeting />
+      <div className="flex items-start justify-between gap-3">
+        <DashboardGreeting />
+        <NotificationBell />
+      </div>
       <UnconfirmedEmailBanner />
       <SocialShortcuts />
       <Tabs defaultValue="feed">

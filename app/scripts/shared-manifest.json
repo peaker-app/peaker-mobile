@@ -5,7 +5,7 @@
     "src/components/forms": "Los tests de forms/ son propios de movil: el portal no los tiene, asi que no se vendorizan.",
     "src/components/features/auth": "ConfirmTokenForm y PasswordField.test.tsx son propios de movil y no existen en el portal: no se vendorizan. SignOutButton fue propio de B3 y B6 lo borro: AccountCards trae su propio boton de cierre de sesion.",
     "src/components/features/settings": "AvatarUploader.test.tsx es propio de movil: el portal no tiene test para ese componente y B6 lo divergio al picker nativo, asi que la divergencia no puede quedarse sin red (MOBILE.md §6 B4 decision 3).",
-    "src/components/layout": "Solo se vendoriza Breadcrumb.tsx. LocaleSwitcher.tsx es codigo propio de movil en la misma ruta: el del portal cambia el prefijo de locale de la URL con router.replace({pathname, query}, {locale}) y en movil el idioma es estado de aplicacion, gobernado por useLocaleSetting. Compartir la ruta es lo que permite que el import de AccountCards no diverja (MOBILE.md §3.1). HeaderAuthActions.ts tambien es propio de movil (B10): el del portal consulta GET /api/auth/session del BFF, que en movil no existe; este expone el mismo useSessionState con la forma SessionStateResponse sobre lib/auth/session, para que FollowedClimbers y FollowSuggestions entren byte-identicos.",
+    "src/components/layout": "Se vendorizan Breadcrumb.tsx y, desde B15, NotificationBell.tsx, que es de cliente y en movil va en Inicio. LocaleSwitcher.tsx es codigo propio de movil en la misma ruta: el del portal cambia el prefijo de locale de la URL con router.replace({pathname, query}, {locale}) y en movil el idioma es estado de aplicacion, gobernado por useLocaleSetting. Compartir la ruta es lo que permite que el import de AccountCards no diverja (MOBILE.md §3.1). HeaderAuthActions.ts tambien es propio de movil (B10): el del portal consulta GET /api/auth/session del BFF, que en movil no existe; este expone el mismo useSessionState con la forma SessionStateResponse sobre lib/auth/session, para que FollowedClimbers y FollowSuggestions entren byte-identicos.",
     "src/lib/seo.ts": "No se vendoriza: el del portal exporta helpers de Metadata de Next. Movil escribe una implementacion propia con solo siteUrl() sobre import.meta.env.VITE_SITE_URL, que es lo que deja SlugForm byte-identico (MOBILE.md §3.1.1 fila 4).",
     "src/app/[locale]/(public)/peaks/searchParams.ts": "Se copia en la ruta literal del portal, con corchetes y parentesis, aunque en movil no exista enrutado por ficheros: es lo que permite que PeakFilters y PeakPagination conserven su import byte-identico y que este script compare el mismo path en los dos repos.",
     "src/components/features/peaks": "PeakActions.test.tsx, PeakPagination.test.tsx, PeakMap.test.tsx, PeakFiltersSheet.tsx y MapListSwitcher.tsx son propios de movil y no existen en el portal: no se vendorizan. FeaturedPeaks.tsx tampoco, porque es un Server Component async de SC-01, excluida de paridad.",
@@ -15,8 +15,8 @@
     "src/components/features/legal": "LegalScreen.tsx es propio de movil (envoltorio de ruta) y no se vendoriza: en el portal su equivalente son las cuatro page.tsx del grupo (legal), que son Server Components.",
     "messages/legal": "Los cinco JSON de textos legales entran byte-identicos: son datos, no codigo, y la version espanola es la autentica en ambos targets. Nombran al proveedor de teselas con el marcador {mapProvider}, que LegalDocument resuelve con mapProviderName(): el destinatario del RGPD art. 13.1.e es configuracion, no texto.",
     "src/app/climbers": "Pantallas propias de movil (B10): ClimbersScreen, FollowListScreen y PublicProfileScreen sustituyen a las page.tsx del portal y a FollowListPage, que es un Server Component, y climberQueries.ts sustituye a lib/social/{climberProfile,followList}.ts, que usan serverFetch.",
-    "src/components/features/challenges": "challengesParts.test.tsx es propio de movil (B13): repite sin cambios los apartados de challenges.test.tsx del portal que aplican a la app (ChallengesPage, ChallengeActions, ProfileBadges). El del portal prueba tambien la administracion de retos, que nunca entra en la app (SC-43), asi que no se podra vendorizar entero; B14 y B15 le suman ClubChallenges y BadgeNotificationCard.",
-    "src/components/features/moderation": "moderationParts.test.tsx es propio de movil (B12): repite sin cambios los apartados de moderation.test.tsx del portal de denuncia, aviso y marcas de contenido oculto. Se borra en B15, cuando NotificationsPage permita vendorizar el test entero.",
+    "src/components/features/challenges": "challengesParts.test.tsx es propio de movil (B13): repite sin cambios los apartados de challenges.test.tsx del portal que aplican a la app (ChallengesPage, ChallengeActions, ProfileBadges). El del portal prueba tambien la administracion de retos, que nunca entra en la app (SC-43), asi que no se podra vendorizar entero; B14 le sumo ClubChallenges y B15, BadgeNotificationCard.",
+    "src/components/features/moderation": "moderation.test.tsx entra entero desde B15; el moderationParts.test.tsx provisional de B12 se borro.",
     "src/app/clubs": "Pantallas propias de movil (B14): ClubsScreen, ClubScreen y ClubLoader sustituyen a las page.tsx del portal, y clubQueries.ts a lib/clubs/{clubPage,managedClub}.ts, que usan serverFetch, Metadata y notFound de Next."
   },
   "files": [
@@ -942,6 +942,36 @@
     },
     {
       "path": "src/components/features/challenges/ClubChallengeMembers.tsx"
+    },
+    {
+      "path": "src/components/features/moderation/NotificationsPage.tsx"
+    },
+    {
+      "path": "src/components/features/moderation/ModerationDecisionCard.tsx"
+    },
+    {
+      "path": "src/components/features/moderation/moderation.test.tsx"
+    },
+    {
+      "path": "src/components/features/notifications/BadgeNotificationCard.tsx"
+    },
+    {
+      "path": "src/components/features/notifications/SocialNotificationCard.tsx"
+    },
+    {
+      "path": "src/components/features/notifications/notifications.test.tsx"
+    },
+    {
+      "path": "src/lib/notifications/inbox.ts"
+    },
+    {
+      "path": "src/lib/notifications/inbox.test.ts"
+    },
+    {
+      "path": "src/hooks/useUnreadNotifications.ts"
+    },
+    {
+      "path": "src/components/layout/NotificationBell.tsx"
     }
   ]
 }

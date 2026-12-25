@@ -23,6 +23,7 @@ import { RegisterScreen } from "./auth/RegisterScreen";
 import { ResendConfirmationScreen } from "./auth/ResendConfirmationScreen";
 import { DashboardScreen } from "./dashboard/DashboardScreen";
 import { ChallengesScreen } from "./dashboard/challenges/ChallengesScreen";
+import { NotificationsScreen } from "./dashboard/notifications/NotificationsScreen";
 import { RequestsScreen } from "./dashboard/requests/RequestsScreen";
 import { BlockedScreen } from "./dashboard/settings/BlockedScreen";
 import { AscentDetailScreen } from "./dashboard/ascents/AscentDetailScreen";
@@ -80,6 +81,7 @@ const shellRoutes = (
       <Route path="dashboard/settings/blocked" element={<BlockedScreen />} />
       <Route path="dashboard/requests" element={<RequestsScreen />} />
       <Route path="dashboard/challenges" element={<ChallengesScreen />} />
+      <Route path="dashboard/notifications" element={<NotificationsScreen />} />
       <Route path="dashboard/clubs" element={<MyClubsScreen />} />
       <Route path="dashboard/clubs/new" element={<NewClubScreen />} />
       <Route path="dashboard/clubs/:slug/edit" element={<EditClubScreen />} />

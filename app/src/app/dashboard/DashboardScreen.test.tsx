@@ -69,6 +69,10 @@ const routeTo = (
   fetchMock.mockImplementation((input) => {
     const url = String(input);
 
+    if (url.includes("/notifications/unread-count")) {
+      return Promise.resolve(jsonResponse({ count: 0 }));
+    }
+
     if (url.includes("/social/feed")) {
       return Promise.resolve(jsonResponse({ items: [], nextCursor: null }));
     }
