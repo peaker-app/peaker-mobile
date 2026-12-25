@@ -22,6 +22,7 @@ const profile: PublicProfileResponse = {
   bio: "Pirineos y poco más.",
   avatarUrl: null,
   countryCode: "ES",
+  visibility: "Public",
   stats: {
     totalAscents: 7,
     distinctPeaks: 5,
@@ -40,6 +41,7 @@ const ascent: AscentSummaryResponse = {
   ascentDate: "2026-07-20",
   visibility: "Public",
   thumbnailUrl: null,
+  companionIds: [],
 };
 
 const paged = (

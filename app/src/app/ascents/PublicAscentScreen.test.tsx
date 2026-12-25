@@ -29,6 +29,7 @@ const ascent = (overrides: Partial<AscentResponse> = {}): AscentResponse => ({
   conditions: { snow: "Patchy", wind: "Moderate", trail: "Good" },
   visibility: "Public",
   photos: [],
+  companionIds: [],
   ...overrides,
 });
 
@@ -39,6 +40,7 @@ const author: PublicProfileResponse = {
   bio: null,
   avatarUrl: null,
   countryCode: "ES",
+  visibility: "Public",
   stats: {
     totalAscents: 1,
     distinctPeaks: 1,

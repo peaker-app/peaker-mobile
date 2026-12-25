@@ -111,6 +111,7 @@ describe("App", () => {
           conditions: { snow: null, wind: null, trail: null },
           visibility: "Public",
           photos: [],
+          companionIds: [],
         }),
         { status: 200, headers: { "Content-Type": "application/json" } },
       ),

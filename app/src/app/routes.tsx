@@ -1,5 +1,6 @@
-import { Navigate, Route, Routes, useLocation } from "react-router";
+import { Route, Routes } from "react-router";
 import { useAppUrlOpen } from "./useAppUrlOpen";
+import { IndexRedirect } from "./IndexRedirect";
 import { NotFoundScreen } from "./NotFoundScreen";
 import { RequireAnonymous } from "./RequireAnonymous";
 import { RequireSession } from "./RequireSession";
@@ -25,12 +26,6 @@ import { NearbyPeaksScreen } from "./peaks/NearbyPeaksScreen";
 import { PeakDetailScreen } from "./peaks/PeakDetailScreen";
 import { PeaksScreen } from "./peaks/PeaksScreen";
 import { ProfileSettingsScreen } from "./dashboard/settings/ProfileSettingsScreen";
-
-const IndexRedirect = () => {
-  const { search } = useLocation();
-
-  return <Navigate to={`/peaks${search}`} replace />;
-};
 
 const shellRoutes = (
   <Route element={<TabShell />}>

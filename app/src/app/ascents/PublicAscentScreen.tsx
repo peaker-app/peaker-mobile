@@ -5,6 +5,7 @@ import { NotFoundScreen } from "@/app/NotFoundScreen";
 import { ErrorState } from "@/components/feedback/ErrorState";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoGallery } from "@/components/features/ascents/PhotoGallery";
+import { CompanionTags } from "@/components/features/companions/CompanionTags";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -71,6 +72,7 @@ const OwnerActions = ({ ascent }: { ascent: AscentResponse }) => {
 
 const PublicAscent = ({ ascent }: { ascent: AscentResponse }) => {
   const t = useTranslations("ascents.public");
+  const { session } = useSessionState();
 
   return (
     <div className="flex flex-col gap-6">
@@ -89,6 +91,7 @@ const PublicAscent = ({ ascent }: { ascent: AscentResponse }) => {
       </header>
 
       <PhotoGallery photos={ascent.photos} peakName={ascent.peakName} />
+      <CompanionTags ascentId={ascent.id} companionIds={ascent.companionIds} viewerId={session?.userId} />
       <AscentNotes ascent={ascent} />
       <ConditionsSummary conditions={ascent.conditions} />
 

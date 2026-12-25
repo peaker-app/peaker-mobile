@@ -47,6 +47,7 @@
   },
   "nav": {
     "label": "Main navigation",
+    "feed": "Feed",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "home": "Home",
@@ -57,11 +58,21 @@
     "myAscents": "My ascents",
     "collections": "Collections",
     "profile": "Profile",
+    "publicProfile": "Public profile",
     "account": "Account",
+    "blocked": "Blocked",
     "signIn": "Sign in",
     "signUp": "Create account",
     "signOut": "Sign out",
-    "accountMenu": "Account menu"
+    "accountMenu": "Account menu",
+    "climbers": "Climbers",
+    "requests": "Requests",
+    "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}",
+    "notifications": "Notifications",
+    "clubs": "Clubs",
+    "unreadNotifications": "{count, plural, one {# unread notification} other {# unread notifications}}",
+    "challenges": "Challenges",
+    "adminChallenges": "Admin · Challenges"
   },
   "footer": {
     "tagline": "Search the world's mountains and log your ascents.",
@@ -71,7 +82,8 @@
       "notice": "Legal notice",
       "privacy": "Privacy",
       "cookies": "Cookies",
-      "terms": "Terms of use"
+      "terms": "Terms of use",
+      "report": "Report illegal content"
     }
   },
   "units": {
@@ -82,8 +94,10 @@
   "visibility": {
     "label": "Visibility",
     "Public": "Public",
+    "FollowersOnly": "Followers only",
     "Private": "Private",
-    "publicHint": "Anyone can see it on your public profile.",
+    "publicHint": "Anyone can see it on your public profile. If your profile is private, only your followers.",
+    "followersOnlyHint": "Only your accepted followers, even if your profile is public.",
     "privateHint": "Only you can see it."
   },
   "conditions": {
@@ -139,7 +153,13 @@
     },
     "featured": {
       "heading": "Featured peaks",
-      "seeAll": "See the whole catalogue"
+      "seeAll": "See the whole catalogue",
+      "nearbyHeading": "Featured peaks in your area",
+      "useMyArea": "Show peaks in my area",
+      "locating": "Finding your location…",
+      "locationUnavailable": "We couldn't get your location, so we're keeping this selection.",
+      "nearbyEmpty": "There are no peaks near you, so we're keeping this selection.",
+      "nearbyFailed": "We couldn't load the peaks in your area. Please try again later."
     },
     "cta": {
       "heading": "Ready for your next summit?",
@@ -164,6 +184,11 @@
       "distance": "{value} away",
       "ascents": "{count, plural, one {# ascent} other {# ascents}}",
       "unknownCountry": "Unknown location"
+    },
+    "link": {
+      "heading": "The peak",
+      "action": "See the peak page",
+      "accessibleName": "See the page for {name}"
     },
     "search": {
       "label": "Search peaks",
@@ -213,7 +238,6 @@
       "useMyLocation": "Use my location",
       "locating": "Locating…",
       "permissionDenied": "We couldn't get your location. Enter the coordinates by hand.",
-      "servicesDisabled": "Location services are off. Turn them on in your device settings, or enter the coordinates by hand.",
       "unsupported": "This browser can't share your location. Enter the coordinates by hand.",
       "located": "Location set.",
       "latitude": "Latitude",
@@ -228,7 +252,8 @@
       "listHeading": "Closest peaks",
       "showMap": "Map",
       "showList": "List",
-      "radiusInput": "Radius in kilometres"
+      "radiusInput": "Radius in kilometres",
+      "servicesDisabled": "Location services are off. Turn them on in your device settings, or enter the coordinates by hand."
     },
     "mostClimbed": {
       "title": "Most climbed peaks",
@@ -265,6 +290,16 @@
       "addToCollection": "Add to a collection",
       "addToCollectionHint": "You'll need an account to save peaks into collections."
     },
+    "followedClimbers": {
+      "heading": "People you follow",
+      "summary": "{count, plural, one {# person you follow has climbed this peak} other {# people you follow have climbed this peak}}",
+      "seeWho": "See who",
+      "empty": "Nobody you follow has climbed this peak yet.",
+      "dialogTitle": "People you follow who have climbed {peak}",
+      "dialogDescription": "Only ascents you can see on their own page count.",
+      "more": "See more",
+      "close": "Close"
+    },
     "alternativeNames": {
       "heading": "Other names",
       "official": "Official"
@@ -275,11 +310,24 @@
       "metaDescription": "{name}'s public ascents on Peaker.",
       "ascentsHeading": "Public ascents",
       "empty": "This climber has no public ascents yet.",
-      "ascentsUnavailable": "We couldn't load the ascents right now."
+      "ascentsUnavailable": "We couldn't load the ascents right now.",
+      "ascentsHidden": "This profile's ascents aren't visible.",
+      "taggedBy": "Logged by {name}",
+      "taggedEmpty": "Not tagged in any ascent you can see yet.",
+      "tabs": {
+        "label": "Profile ascents",
+        "ascents": "Ascents",
+        "tagged": "Tagged in"
+      }
     },
     "header": {
       "avatarAlt": "{name}'s avatar",
-      "noBio": "This climber hasn't written a bio yet."
+      "noBio": "This climber hasn't written a bio yet.",
+      "private": "Private profile"
+    },
+    "closed": {
+      "title": "This profile is private",
+      "description": "Only approved followers can see their ascents, bio and stats."
     }
   },
   "ascents": {
@@ -365,7 +413,15 @@
     },
     "notes": {
       "routeHeading": "Route notes",
-      "companionsHeading": "Companions"
+      "companionsHeading": "Other companions"
+    },
+    "companions": {
+      "heading": "With",
+      "summary": "{others, plural, =0 {with {first}} one {with {first} and # more} other {with {first} and # more}}",
+      "removeMe": "Remove me from this ascent",
+      "confirmTitle": "Remove yourself from this ascent?",
+      "confirmBody": "You'll no longer appear in it. Whoever logged it won't be notified and can tag you again.",
+      "removed": "You no longer appear in this ascent."
     }
   },
   "collections": {
@@ -455,10 +511,10 @@
       "submitting": "Creating account…",
       "haveAccount": "Already have an account?",
       "signIn": "Sign in",
-      "emailTaken": "That email address is already registered.",
       "emailTakenAction": "Sign in instead",
       "rateLimited": "Too many attempts. Wait a few minutes before trying again.",
-      "acceptTerms": "I confirm that I am at least 14 years old and I accept the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>."
+      "acceptTerms": "I confirm that I am at least 14 years old and I accept the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>.",
+      "emailTaken": "That email address is already registered."
     },
     "login": {
       "title": "Sign in",
@@ -469,7 +525,9 @@
       "signUp": "Create one",
       "registered": "Account created. Check your inbox for the confirmation link — it may take a moment to arrive.",
       "failed": "Those credentials aren't valid.",
-      "rateLimited": "Too many attempts. Wait a minute before trying again."
+      "rateLimited": "Too many attempts. Wait a minute before trying again.",
+      "forgotPassword": "Forgot your password?",
+      "reset": "Your password has been changed. Sign in with the new one."
     },
     "confirmEmail": {
       "title": "Confirming your email",
@@ -504,6 +562,28 @@
       "alreadyConfirmed": "Your email is already confirmed.",
       "goToDashboard": "Go to my activity",
       "enterToken": "I already have the link: enter it"
+    },
+    "forgotPassword": {
+      "title": "Recover your password",
+      "subtitle": "Enter your email address and we will send you a link to choose a new password.",
+      "submit": "Send me the link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your inbox",
+      "sentBody": "If that email address has an account, we have sent a link to choose a new password. It expires in one hour and can only be used once.",
+      "backToLogin": "Back to sign in",
+      "rateLimited": "Too many attempts. Wait a minute before trying again."
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "subtitle": "This link works once and expires one hour after it was sent.",
+      "newPassword": "New password",
+      "submit": "Change my password",
+      "submitting": "Changing…",
+      "invalidToken": "This link isn't valid, has already been used, or has expired. Request a new one.",
+      "missingTokenTitle": "This link has no token",
+      "missingToken": "Open the most recent email we sent you.",
+      "requestNew": "Request a new link",
+      "rateLimited": "Too many attempts. Wait a minute before trying again."
     }
   },
   "dashboard": {
@@ -576,7 +656,7 @@
       "pickerDenied": "We couldn't open the camera or your gallery. Check the app permissions."
     },
     "companions": {
-      "label": "Companions",
+      "label": "Other companions (no account)",
       "placeholder": "Ana, Luis…",
       "counter": "{count} of {max} characters"
     },
@@ -598,8 +678,6 @@
     "submitting": "Saving…",
     "cancel": "Cancel",
     "unsavedChanges": "You have unsaved changes.",
-    "leaveTitle": "Leave without saving?",
-    "leaveConfirm": "Discard changes",
     "emailNotConfirmed": {
       "title": "Confirm your email before logging an ascent",
       "body": "We've kept everything you typed. Confirm your address and try again.",
@@ -609,7 +687,22 @@
     "catalogueUnavailable": {
       "title": "The peak catalogue isn't responding",
       "retry": "Try again"
-    }
+    },
+    "tagged": {
+      "label": "Companions on Peaker",
+      "help": "Search by name or username. They'll get a notice and can remove themselves at any time.",
+      "privateDisabled": "Private ascents can't have tags. Change the visibility to tag your companions.",
+      "placeholder": "Search climbers…",
+      "counter": "{count} of {max} companions",
+      "full": "You've reached the maximum of {max} companions.",
+      "remove": "Remove {name}",
+      "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
+      "empty": "No one matches “{query}”.",
+      "minLength": "Type at least {min} characters.",
+      "selectedLabel": "Tagged companions"
+    },
+    "leaveTitle": "Leave without saving?",
+    "leaveConfirm": "Discard changes"
   },
   "errors": {
     "unknown": "Something went wrong. Please try again.",
@@ -663,7 +756,9 @@
     "EmailConfirmation": {
       "InvalidOrExpired": "This link isn't valid, has already been used, or has expired.",
       "ResendTooSoon": "You asked for a link very recently. Wait a couple of minutes before trying again.",
-      "DeliveryFailed": "We couldn't send the email. Try again in a moment."
+      "DeliveryFailed": "We couldn't send the email. Try again in a moment.",
+      "RecipientQuotaExceeded": "Too many emails have been sent to that address. Try again later.",
+      "GlobalQuotaExceeded": "We cannot send emails right now. Try again later."
     },
     "Profile": {
       "DisplayNameEmpty": "Enter a display name.",
@@ -676,7 +771,9 @@
       "AvatarFormatNotSupported": "Only JPEG, PNG and WebP images are supported.",
       "AvatarUploadFailed": "We couldn't save the image. Try again later.",
       "NotFound": "We couldn't find this profile.",
-      "AlreadyExists": "This profile already exists."
+      "AlreadyExists": "This profile already exists.",
+      "SearchQueryInvalid": "Searches must be between 2 and 60 characters.",
+      "CardsTooManyIds": "Too many profiles in a single request."
     },
     "Peak": {
       "NotFound": "We couldn't find this peak.",
@@ -703,7 +800,11 @@
       "ProfileNotVisible": "We couldn't find this ascent.",
       "PhotoUploadFailed": "We couldn't save the image. Try again.",
       "PeakCatalogUnavailable": "The peak catalogue isn't responding. Try again in a moment.",
-      "ProfileDirectoryUnavailable": "The profile service isn't responding. Try again in a moment."
+      "ProfileDirectoryUnavailable": "The profile service isn't responding. Try again in a moment.",
+      "SummaryTooManyIds": "You can request at most 100 ascents at once.",
+      "TooManyCompanions": "You can tag at most 10 companions.",
+      "CompanionsRequirePublicAudience": "Private ascents can't have tags.",
+      "RelationshipDirectoryUnavailable": "We couldn't check your companions right now. Try again in a moment."
     },
     "Collection": {
       "NameRequired": "Enter a name for the collection.",
@@ -726,6 +827,88 @@
     "Pagination": {
       "PageOutOfRange": "That page doesn't exist.",
       "SizeOutOfRange": "The page size must be between 1 and 100."
+    },
+    "Social": {
+      "UserNotFound": "This climber doesn't exist or is no longer available.",
+      "AccountDeleted": "Your account has been deleted.",
+      "AscentNotFound": "This ascent doesn't exist or is no longer available."
+    },
+    "Follow": {
+      "SelfFollow": "You can't follow your own profile.",
+      "AlreadyExists": "You already follow this climber or have already asked to.",
+      "PendingLimitReached": "You have too many pending requests. Wait for answers or cancel some.",
+      "NotFound": "You no longer follow this climber.",
+      "RequestNotFound": "This request no longer exists."
+    },
+    "Block": {
+      "Self": "You can't block yourself.",
+      "AlreadyExists": "You've already blocked this climber.",
+      "NotFound": "You no longer have this climber blocked."
+    },
+    "Kudo": {
+      "OwnAscent": "You can't give kudos to yourself."
+    },
+    "Feed": {
+      "CursorInvalid": "The feed couldn't continue. We've reloaded it from the start.",
+      "SizeOutOfRange": "The feed allows between 1 and 50 entries per page."
+    },
+    "Report": {
+      "DetailsTooLong": "The details can't be longer than 1000 characters.",
+      "OwnContent": "You can't report your own content.",
+      "TargetNotFound": "That content no longer exists or you can no longer see it.",
+      "AlreadyFiled": "You've already reported this content.",
+      "RateLimited": "You've sent a lot of reports in a short time. Try again in a while."
+    },
+    "Notification": {
+      "CursorInvalid": "The list has changed. Load it again from the start.",
+      "SizeOutOfRange": "The page size isn't valid."
+    },
+    "Comment": {
+      "BodyEmpty": "The comment can't be empty.",
+      "BodyTooLong": "The comment can't be longer than 1000 characters.",
+      "NotFound": "That comment no longer exists or you can't change it.",
+      "Hidden": "A comment hidden by moderation can't be edited.",
+      "RateLimited": "You've written a lot of comments in a short time. Wait a minute."
+    },
+    "Club": {
+      "NameInvalid": "The club name must be between 3 and 60 characters.",
+      "SlugInvalid": "The address only allows lowercase letters, numbers and hyphens, between 3 and 80 characters.",
+      "DescriptionTooLong": "The description can't be longer than 500 characters.",
+      "PrivateRequiresRequest": "A private club can only be joined by request or invitation.",
+      "RoleInvalid": "The role can only be admin or member.",
+      "NotFound": "That club doesn't exist or you can't manage it.",
+      "MemberNotFound": "You can't do that with that member.",
+      "RequestNotFound": "That request is no longer pending.",
+      "InvitationNotFound": "That invitation is no longer pending.",
+      "NameTaken": "There's already a club with that name.",
+      "SlugTaken": "There's already a club with that address.",
+      "OwnedLimitReached": "You've reached the maximum of 10 clubs created.",
+      "AlreadyMember": "You're already a member or have a pending request or invitation.",
+      "OwnerCannotLeave": "Transfer ownership before leaving the club.",
+      "JoinNotAllowed": "You can't join this club.",
+      "AvatarTooLarge": "The image can't be larger than 5 MB.",
+      "AvatarFormatNotSupported": "Only JPEG, PNG and WebP images are supported.",
+      "AvatarUploadFailed": "The image couldn't be saved. Try again later."
+    },
+    "Suggestion": {
+      "OwnProfile": "You can't dismiss yourself.",
+      "SizeOutOfRange": "The number of suggestions isn't valid."
+    },
+    "Challenge": {
+      "MonthInvalid": "The challenge month must be between 1 and 12.",
+      "KindInvalid": "Choose a valid challenge type.",
+      "MonthInPast": "Challenges can only be published for the current month or a future one.",
+      "TargetOutOfRange": "The goal must be between 1 and 100.",
+      "AltitudeRequired": "A minimum altitude only goes with peaks-above-an-altitude challenges.",
+      "AltitudeOutOfRange": "The minimum altitude must be between 500 and 8849 m.",
+      "MonthFull": "That month already has 10 published challenges.",
+      "AlreadyStarted": "The goal can only change before the challenge month starts.",
+      "AlreadyJoined": "You've already joined this challenge.",
+      "NotFound": "This challenge is no longer available."
+    },
+    "Ranking": {
+      "MetricInvalid": "Choose a valid ranking metric.",
+      "PeriodInvalid": "Choose a valid ranking period."
     }
   },
   "settings": {
@@ -759,7 +942,7 @@
         "country": "Country",
         "countryPlaceholder": "No country",
         "visibility": "Profile visibility",
-        "visibilityHelp": "A private profile returns a not-found page to any visitor, and your public ascents stop being visible.",
+        "visibilityHelp": "A private profile still appears in search with your name and avatar, but only your approved followers see your ascents, bio and stats. When you make it public, pending requests are accepted automatically.",
         "confirmPrivateTitle": "Make your profile private?",
         "confirmPrivateBody": "Anyone opening your public address will get a not-found page, and your public ascents will stop being visible. You can undo this whenever you want.",
         "confirmPrivateAction": "Make it private",
@@ -774,6 +957,13 @@
         "help": "Lowercase letters, digits and hyphens, up to {max} characters.",
         "save": "Save address",
         "saved": "Address saved."
+      },
+      "suggestions": {
+        "heading": "Suggestions",
+        "label": "Suggest me to other climbers",
+        "help": "You appear in “Who to follow” for people who have climbed the same peaks as you or are from your country. Only your public ascents and your profile's country count; if your profile is private, the reason isn't shown. Turning it off doesn't change the suggestions you see.",
+        "enabled": "You'll appear in suggestions again.",
+        "disabled": "You'll no longer appear in other climbers' suggestions."
       }
     },
     "account": {
@@ -808,9 +998,693 @@
         "confirmPrompt": "Type {name} to confirm.",
         "confirmLabel": "Confirmation",
         "confirmAction": "Close my account",
-        "deleted": "Your account is closed. Thanks for climbing with us.",
-        "passwordPrompt": "Enter your password to confirm."
+        "passwordPrompt": "Enter your password to confirm.",
+        "deleted": "Your account is closed. Thanks for climbing with us."
+      },
+      "privacy": {
+        "heading": "Your data",
+        "body": "Download everything Peaker holds about you: your account, your profile, your collections and every ascent with its photos.",
+        "download": "Download my data"
       }
+    }
+  },
+  "social": {
+    "card": {
+      "private": "Private profile",
+      "unavailable": "Climber unavailable"
+    },
+    "climberMeta": "{count, plural, one {# ascent} other {# ascents}} · latest {date}",
+    "counts": {
+      "label": "Followers and following",
+      "followers": "{count, plural, one {# follower} other {# followers}}",
+      "following": "{count, plural, other {# following}}"
+    },
+    "follow": {
+      "state": {
+        "follow": "Follow",
+        "request": "Request to follow",
+        "requested": "Requested",
+        "following": "Following"
+      },
+      "followsYou": "Follows you",
+      "confirm": {
+        "unfollow": {
+          "title": "Unfollow {name}?",
+          "description": "If their profile is private, you'll need to request again to see their content.",
+          "action": "Unfollow"
+        },
+        "cancel": {
+          "title": "Cancel your request to {name}?",
+          "description": "The request will disappear from their inbox.",
+          "action": "Cancel request"
+        }
+      }
+    },
+    "search": {
+      "title": "Climbers",
+      "intro": "Find other climbers by name or by their profile address.",
+      "label": "Search climbers",
+      "placeholder": "Name or profile address",
+      "help": "Type at least 2 characters.",
+      "results": "{count, plural, =0 {No results} one {# climber} other {# climbers}}",
+      "empty": "No one matches “{query}”",
+      "emptyHint": "Try a different spelling or their profile address."
+    },
+    "lists": {
+      "tabsLabel": "Followers and following",
+      "tabs": {
+        "followers": "Followers",
+        "following": "Following"
+      },
+      "back": "Back to {name}'s profile",
+      "heading": {
+        "followers": "{name}'s followers",
+        "following": "Climbers {name} follows"
+      },
+      "empty": {
+        "followers": "No followers yet.",
+        "following": "Not following anyone yet."
+      },
+      "cardsUnavailable": "We couldn't load the names in this list.",
+      "removeFollower": {
+        "action": "Remove",
+        "accessibleName": "Remove {name} from your followers",
+        "title": "Remove {name} from your followers?",
+        "description": "They'll stop following you without being notified. If your profile is public, they can follow you again."
+      },
+      "unfollow": {
+        "action": "Unfollow",
+        "accessibleName": "Unfollow {name}",
+        "title": "Unfollow {name}?",
+        "description": "If their profile is private, you'll need to request again to see their content."
+      }
+    },
+    "requests": {
+      "title": "Follow requests",
+      "intro": "People who request to follow you can't see your ascents or bio until you accept.",
+      "tabsLabel": "Requests",
+      "tabs": {
+        "received": "Received",
+        "sent": "Sent"
+      },
+      "accept": "Accept",
+      "reject": "Decline",
+      "cancel": "Cancel request",
+      "acceptLabel": "Accept {name}'s request",
+      "rejectLabel": "Decline {name}'s request",
+      "cancelLabel": "Cancel your request to {name}",
+      "cancelConfirm": {
+        "title": "Cancel your request to {name}?",
+        "description": "It will disappear from their inbox. You can request again whenever you like."
+      },
+      "empty": {
+        "received": {
+          "title": "You have no pending requests",
+          "description": "Requests only arrive if your profile is private: a public profile is followed directly."
+        },
+        "sent": {
+          "title": "You have no sent requests",
+          "description": "When you request to follow a private profile, the request stays here until they answer."
+        }
+      },
+      "cardsUnavailable": "We couldn't load the names of these requests."
+    },
+    "actions": {
+      "trigger": "More actions for {name}",
+      "block": {
+        "menuItem": "Block",
+        "title": "Block {name}?",
+        "description": "You'll both stop following each other, and while signed in neither of you will be able to see the other's profile or lists. They won't be notified. You can undo this in Blocked.",
+        "action": "Block",
+        "done": "You've blocked {name}."
+      },
+      "removeFollower": {
+        "menuItem": "Remove follower",
+        "title": "Remove {name} from your followers?",
+        "description": "They'll stop following you without being notified. If your profile is public, they can follow you again.",
+        "action": "Remove",
+        "done": "{name} no longer follows you."
+      },
+      "report": {
+        "menuItem": "Report"
+      }
+    },
+    "blocked": {
+      "title": "Blocked",
+      "intro": "People on this list can't follow you or see your profile while signed in, and you can't see theirs. They aren't notified.",
+      "since": "Blocked {when}",
+      "unblock": "Unblock",
+      "unblockLabel": "Unblock {name}",
+      "confirm": {
+        "title": "Unblock {name}?",
+        "description": "You'll be able to see each other's profiles again. Any follow between you isn't restored: you'll need to follow each other again."
+      },
+      "unblocked": "You've unblocked {name}.",
+      "empty": {
+        "title": "You haven't blocked anyone",
+        "description": "You can block a climber from the “More actions” menu on their profile."
+      },
+      "cardsUnavailable": "We couldn't load the names in this list."
+    },
+    "kudos": {
+      "action": "Kudos",
+      "toggleLabel": "Give kudos to this ascent",
+      "signIn": "Sign in to give kudos to this ascent",
+      "ownHint": "You can't give kudos to yourself",
+      "count": "{count, plural, =0 {No kudos} one {# kudo} other {# kudos}}",
+      "listTitle": "Who gave kudos",
+      "listDescription": "Climbers who gave kudos to this ascent, newest first.",
+      "empty": "Nobody has given kudos to this ascent yet.",
+      "hiddenAccount": "Peaker account"
+    },
+    "blockedProfile": {
+      "title": "You've blocked this account",
+      "description": "You don't see {name}'s activity and {name} can't see yours.",
+      "unblock": "Unblock",
+      "unblocked": "You've unblocked {name}."
+    },
+    "suggestions": {
+      "heading": "Who to follow",
+      "peaks": "{count, plural, one {# peak in common} other {# peaks in common}}",
+      "zone": "From your area",
+      "peaksAndZone": "{count, plural, one {# peak in common · From your area} other {# peaks in common · From your area}}",
+      "dismiss": "Not interested",
+      "dismissLabel": "Not interested: {name}",
+      "exhausted": "No more suggestions for now."
+    }
+  },
+  "feed": {
+    "title": "Feed",
+    "intro": "Ascents by the people you follow, newest first.",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "loaded": "{count, plural, =0 {No new entries} one {# new entry} other {# new entries}}",
+    "item": {
+      "title": "{name} climbed {peak}",
+      "thumbnailAlt": "Photo of {name}'s ascent of {peak}",
+      "comments": "{count, plural, =0 {Comment} one {# comment} other {# comments}}"
+    },
+    "empty": {
+      "title": "Your feed is empty",
+      "description": "Follow other climbers to see their ascents here.",
+      "action": "Find climbers"
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "Spam": "Spam or unwanted advertising",
+      "Harassment": "Harassment or bullying",
+      "HateSpeech": "Hate speech",
+      "Violence": "Violence or threats",
+      "SexualContent": "Sexual content",
+      "IllegalContent": "Other illegal content",
+      "IntellectualProperty": "Intellectual property infringement",
+      "PersonalData": "Personal data published without permission",
+      "Other": "Something else"
+    },
+    "report": {
+      "ascentTrigger": "Report ascent",
+      "photoTrigger": "Report photo",
+      "title": {
+        "Ascent": "Report this ascent",
+        "Photo": "Report this photo",
+        "Profile": "Report this profile",
+        "Comment": "Report this comment",
+        "Club": "Report this club"
+      },
+      "description": "We'll review it within 72 hours. The person you report won't know who reported them.",
+      "reasonLabel": "Reason",
+      "reasonRequired": "Choose a reason.",
+      "detailsLabel": "Details (optional)",
+      "detailsHelp": "Anything that helps us assess it. {count} of {max} characters.",
+      "submit": "Send report",
+      "submitting": "Sending…",
+      "close": "Close",
+      "done": "Report sent. Thanks for letting us know.",
+      "alreadyFiled": "You'd already reported this content. We're reviewing it.",
+      "rateLimited": "You've sent a lot of reports in a short time. Try again in a while.",
+      "commentTrigger": "Report",
+      "clubTrigger": "Report club"
+    },
+    "notice": {
+      "title": "Report illegal content",
+      "intro": "If you think something published on Peaker is illegal, tell us with this form. You don't need an account.",
+      "deadline": "We assess every notice within 72 hours and, if we confirm the content is unlawful, we remove it straight away. We'll write to the email address you give us to confirm we've received it and to tell you our decision.",
+      "dataUse": "We use your name and email only to handle the notice. We keep them for six months after it's resolved and never show them to whoever published the content. More information in the <privacy>privacy policy</privacy>.",
+      "fields": {
+        "name": "Full name",
+        "email": "Email",
+        "contentUrl": "Address of the content",
+        "contentUrlHelp": "Copy the full address of the Peaker page where the content is.",
+        "explanation": "Why you think it's illegal",
+        "explanationHelp": "Explain it in as much detail as you can. Up to {max} characters.",
+        "goodFaith": "I declare that the information in this notice is accurate and complete, and that I'm sending it in good faith."
+      },
+      "errors": {
+        "required": "This field is required.",
+        "tooLong": "It can't be longer than {max} characters.",
+        "invalid": "Check this field.",
+        "email": {
+          "invalid": "Enter a valid email address."
+        },
+        "contentUrl": {
+          "invalid": "Enter the full address, starting with https://."
+        },
+        "reason": {
+          "required": "Choose a reason."
+        },
+        "goodFaith": {
+          "required": "To send the notice you need to tick this declaration."
+        }
+      },
+      "submit": "Send notice",
+      "submitting": "Sending…",
+      "rateLimited": "Too many notices have been sent from this connection. Try again in an hour.",
+      "received": {
+        "title": "We've received your notice",
+        "body": "We've sent you an acknowledgement by email. We'll assess it within 72 hours and tell you our decision.",
+        "reference": "Reference number:"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "This is where we tell you who follows you or wants to, about kudos and comments on your ascents, about your clubs and about moderation decisions on your content.",
+      "emptyTitle": "You have no notifications",
+      "emptyDescription": "When someone follows you, values your ascents or invites you to a club, you'll see it here.",
+      "loadMore": "Load more",
+      "loadingMore": "Loading…",
+      "loaded": "{count, plural, =0 {No more notifications} one {# more notification} other {# more notifications}}"
+    },
+    "decision": {
+      "title": {
+        "Hide": {
+          "Ascent": "We've hidden one of your ascents",
+          "Photo": "We've hidden one of your photos",
+          "Profile": "We've hidden your profile",
+          "Comment": "We've hidden one of your comments",
+          "Club": "We've hidden one of your clubs"
+        },
+        "Restore": {
+          "Ascent": "We've restored one of your ascents",
+          "Photo": "We've restored one of your photos",
+          "Profile": "We've restored your profile",
+          "Comment": "We've restored one of your comments",
+          "Club": "We've restored one of your clubs"
+        }
+      },
+      "reason": "Reason",
+      "statement": "Explanation",
+      "origin": "Origin",
+      "origins": {
+        "OwnInitiative": "Peaker's own review",
+        "UserReport": "A report from another user",
+        "ExternalNotice": "A notice from a third party"
+      },
+      "view": {
+        "Ascent": "View the ascent",
+        "Photo": "View the photo's ascent",
+        "Profile": "View your profile",
+        "Comment": "View the comment",
+        "Club": "View my clubs"
+      },
+      "respond": "If you disagree, you can reply by writing to <email>{address}</email>, without prejudice to going to court."
+    },
+    "hiddenBanner": {
+      "ascent": {
+        "title": "This ascent is hidden",
+        "description": "We've hidden it following a moderation decision. Only you can see it."
+      },
+      "profile": {
+        "title": "Your profile is hidden",
+        "description": "We've hidden it following a moderation decision. Nobody else can see it or find it."
+      },
+      "action": "See the reasons",
+      "club": {
+        "title": "This club is hidden",
+        "description": "We've hidden it following a moderation decision. Only you, as owner, can see it."
+      }
+    },
+    "hiddenBadge": "Hidden by moderation"
+  },
+  "comments": {
+    "thread": {
+      "heading": "{count, plural, =0 {Comments} one {# comment} other {# comments}}",
+      "empty": "No comments yet.",
+      "loadMore": "See more comments",
+      "loadingMore": "Loading…",
+      "signIn": "Sign in to comment",
+      "added": "Comment posted.",
+      "saved": "Comment saved.",
+      "deleted": "Comment deleted."
+    },
+    "form": {
+      "label": "Write a comment",
+      "submit": "Post",
+      "sending": "Sending…",
+      "counter": "{count} of {max} characters",
+      "errors": {
+        "empty": "Write something before posting.",
+        "tooLong": "The comment can't be longer than {max} characters.",
+        "rateLimited": "You've written a lot of comments in a short time. Wait a minute and try again."
+      }
+    },
+    "item": {
+      "edited": "edited",
+      "edit": "Edit",
+      "editLabel": "Edit your comment",
+      "save": "Save",
+      "delete": "Delete",
+      "deleteTitle": "Delete this comment?",
+      "deleteDescription": "It will be deleted for good. This can't be undone."
+    }
+  },
+  "clubs": {
+    "roles": {
+      "Owner": "Owner",
+      "Admin": "Admin",
+      "Member": "Member"
+    },
+    "card": {
+      "members": "{count, plural, one {# member} other {# members}}",
+      "private": "Private",
+      "policy": {
+        "Open": "Open",
+        "Request": "By request"
+      }
+    },
+    "search": {
+      "title": "Clubs",
+      "intro": "Find mountain clubs by name, or create your own.",
+      "label": "Search clubs",
+      "placeholder": "Club name",
+      "create": "Create club",
+      "results": "{count, plural, =0 {No results} one {# club} other {# clubs}}",
+      "topHeading": "Public clubs with the most members",
+      "empty": "No club matches “{query}”",
+      "emptyTop": "There are no public clubs yet",
+      "emptyHint": "Try another spelling or create your own."
+    },
+    "join": {
+      "signIn": "Sign in to join",
+      "join": "Join",
+      "request": "Request to join",
+      "accept": "Accept invitation",
+      "withdraw": "Withdraw request",
+      "leave": "Leave",
+      "requested": "Request awaiting approval.",
+      "ownerHint": "You're the owner. To leave the club, first transfer ownership from member management.",
+      "refused": "You can't join this club.",
+      "requestSent": "Request sent to {name}.",
+      "done": {
+        "join": "You've joined {name}.",
+        "accept": "You've joined {name}.",
+        "withdraw": "You've withdrawn your request.",
+        "leave": "You've left {name}."
+      }
+    },
+    "members": {
+      "unknown": "Peaker account",
+      "empty": "This club has no visible members yet.",
+      "loadMore": "See more members"
+    },
+    "detail": {
+      "avatarAlt": "Image of {name}",
+      "manage": "Manage members",
+      "edit": "Edit club",
+      "cardOnlyTitle": "Private club",
+      "cardOnlyDescription": "Only its members see the description and the member list. Request to join to be part of it.",
+      "metaDescription": "{name}, a mountain club on Peaker."
+    },
+    "form": {
+      "createTitle": "Create club",
+      "editTitle": "Edit club",
+      "name": "Name",
+      "nameHelp": "Between 3 and {max} characters. It has to be unique.",
+      "slug": "Address",
+      "slugHelp": "Optional: if you leave it empty it's created from the name. It will be /clubs/{slug}.",
+      "slugEditHelp": "If you change it, old links will stop working. Now: /clubs/{slug}.",
+      "description": "Description",
+      "descriptionHelp": "{count} of {max} characters.",
+      "visibility": "Visibility",
+      "visibilityPublic": "Public: anyone sees the description and the members",
+      "visibilityPrivate": "Private: only members see them",
+      "joinPolicy": "How to join",
+      "joinOpen": "Open: anyone joins straight away",
+      "joinRequest": "By request: an admin approves each one",
+      "privateRequiresRequest": "A private club can only be joined by request or invitation.",
+      "saving": "Saving…",
+      "submitCreate": "Create club",
+      "submitEdit": "Save changes",
+      "created": "Club created.",
+      "saved": "Changes saved."
+    },
+    "delete": {
+      "heading": "Delete the club",
+      "description": "The club and all its memberships are deleted. This can't be undone.",
+      "action": "Delete the club",
+      "confirmTitle": "Delete {name}?",
+      "confirmBody": "The club and its memberships will be gone for good.",
+      "typeName": "Type “{name}” to confirm",
+      "deleted": "{name} has been deleted."
+    },
+    "avatar": {
+      "heading": "Club image",
+      "change": "Change the image",
+      "remove": "Remove the image",
+      "help": "JPEG, PNG or WebP, up to {size} MB.",
+      "alt": "Image of {name}",
+      "empty": "No image yet",
+      "tooLarge": "The image can't be larger than {size} MB.",
+      "unsupported": "Only JPEG, PNG and WebP images are supported.",
+      "confirmRemoveTitle": "Remove the club image?",
+      "confirmRemoveBody": "The club will show its initials instead.",
+      "confirmRemoveAction": "Remove the image",
+      "removed": "Image removed.",
+      "uploaded": "Image updated."
+    },
+    "manage": {
+      "title": "Members and requests",
+      "membersHeading": "Members",
+      "requestsHeading": "Requests",
+      "inviteHeading": "Invite",
+      "inviteLabel": "Search climbers by name",
+      "noRequests": "There are no pending requests.",
+      "action": {
+        "makeAdmin": "Make admin",
+        "removeAdmin": "Remove admin",
+        "transfer": "Transfer ownership",
+        "expel": "Remove",
+        "accept": "Accept",
+        "reject": "Reject",
+        "invite": "Invite",
+        "invited": "Invited"
+      },
+      "label": {
+        "makeAdmin": "Make {name} an admin",
+        "removeAdmin": "Remove {name} as admin",
+        "transfer": "Transfer ownership to {name}",
+        "expel": "Remove {name} from the club",
+        "accept": "Accept {name}'s request",
+        "reject": "Reject {name}'s request",
+        "invite": "Invite {name}"
+      },
+      "done": {
+        "makeAdmin": "{name} is now an admin.",
+        "removeAdmin": "{name} is no longer an admin.",
+        "transfer": "{name} is now the owner. You're an admin.",
+        "expel": "{name} is no longer a member.",
+        "invite": "Invitation sent to {name}."
+      },
+      "confirm": {
+        "transfer": {
+          "title": "Transfer ownership to {name}?",
+          "body": "{name} will become the owner and you'll stay as an admin. Only the new owner can give it back."
+        },
+        "expel": {
+          "title": "Remove {name} from the club?",
+          "body": "They'll stop being a member of the club. They can request to join again."
+        }
+      }
+    },
+    "mine": {
+      "title": "My clubs",
+      "intro": "The clubs you belong to, your pending requests and your invitations.",
+      "create": "Create club",
+      "invitationsHeading": "Invitations",
+      "accept": "Accept",
+      "decline": "Decline",
+      "acceptLabel": "Accept the invitation from {name}",
+      "declineLabel": "Decline the invitation from {name}",
+      "done": {
+        "accept": "You've joined {name}.",
+        "decline": "You've declined the invitation from {name}."
+      },
+      "emptyTitle": "You don't belong to any club",
+      "emptyDescription": "Find one or create your own.",
+      "explore": "Find clubs",
+      "pendingHeading": "Pending requests",
+      "pending": "Pending"
+    },
+    "tabs": {
+      "label": "Club content",
+      "peaks": "Peaks",
+      "members": "Members",
+      "activity": "Activity",
+      "challenges": "Challenges",
+      "ranking": "Ranking"
+    },
+    "stats": {
+      "peaks": "{count, plural, one {# peak} other {# peaks}}",
+      "ascents": "{count, plural, one {# ascent} other {# ascents}}"
+    },
+    "peaks": {
+      "caption": "Peaks climbed by the club's members",
+      "peak": "Peak",
+      "altitude": "Altitude",
+      "members": "Members",
+      "ascents": "Ascents",
+      "onlyPublic": "Only current members' public ascents count.",
+      "empty": "Members haven't logged any public ascents yet",
+      "who": "See who",
+      "whoLabel": "See who has climbed {peak}",
+      "dialogTitle": "Who has climbed {peak}",
+      "unnamed": "{count, plural, one {And # more member we can't show you.} other {And # more members we can't show you.}}",
+      "moreClimbers": "See more",
+      "close": "Close"
+    },
+    "activity": {
+      "empty": "There's no activity you can see",
+      "emptyHint": "Members' ascents show up here, each with the visibility its author chose."
+    },
+    "ranking": {
+      "caption": "Club members ranked by {metric}",
+      "metricLabel": "Metric",
+      "periodLabel": "Period",
+      "metrics": {
+        "DistinctPeaks": "Distinct peaks",
+        "Ascents": "Ascents",
+        "AltitudeMeters": "Accumulated metres"
+      },
+      "periods": {
+        "Year": "This year",
+        "AllTime": "All time"
+      },
+      "position": "Position",
+      "climber": "Climber",
+      "onlyPublic": "Only public ascents of current members count. Accumulated metres add up the summit altitude of each ascent.",
+      "empty": "Nobody has scored in this period yet",
+      "me": {
+        "ranked": "You are in position {position} with {value}.",
+        "unranked": "You have not scored in this period yet.",
+        "hidden": "You do not appear in this ranking. Your figure: {value}."
+      },
+      "toggle": {
+        "label": "Appear in the ranking",
+        "help": "If you turn it off, you disappear from this club's ranking, but your ascents still count towards its peaks.",
+        "enabled": "You appear in the ranking again",
+        "disabled": "You no longer appear in the ranking"
+      }
+    }
+  },
+  "notifications": {
+    "bell": "{count, plural, =0 {Notifications} one {Notifications, # unread} other {Notifications, # unread}}",
+    "unread": "unread",
+    "markAll": "Mark all as read",
+    "markedAll": "All notifications are read.",
+    "item": {
+      "FollowRequested": "{name} wants to follow you",
+      "NewFollower": "{name} started following you",
+      "FollowAccepted": "{name} accepted your follow request",
+      "KudoReceived": "{name} gave kudos to your ascent of {peak}",
+      "CommentReceived": "{name} commented on your ascent of {peak}",
+      "ClubJoinRequested": "{name} wants to join {club}",
+      "ClubInvitation": "{name} invited you to join {club}",
+      "CompanionTagged": "{name} tagged you in their ascent of {peak}",
+      "ChallengeCompleted": "You earned the badge: {title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, one {Climb # summit in {month}} other {Climb # summits in {month}}}",
+      "DistinctPeaks": "{target, plural, one {Climb # different peak in {month}} other {Climb # different peaks in {month}}}",
+      "PeaksAboveAltitude": "{target, plural, one {Climb # peak of {altitude} m or higher in {month}} other {Climb # peaks of {altitude} m or higher in {month}}}",
+      "NewPeaks": "{target, plural, one {Climb # peak that's new to you in {month}} other {Climb # peaks that are new to you in {month}}}"
+    },
+    "page": {
+      "heading": "Challenges",
+      "note": "Your public ascents of the month count from the day you join. Complete it and you keep the badge forever.",
+      "current": "This month",
+      "upcoming": "Next month",
+      "emptyCurrent": "There are no challenges this month.",
+      "emptyUpcoming": "There are no challenges for next month yet.",
+      "unavailable": "We couldn't load the challenges right now."
+    },
+    "card": {
+      "dates": "{start} to {end}",
+      "participants": "{count, plural, =0 {Nobody has joined yet} one {# taking part} other {# taking part}}",
+      "progress": "{progress} of {target}",
+      "progressLabel": "Progress",
+      "earned": "Badge earned on {date}",
+      "join": "Join",
+      "leave": "Leave challenge",
+      "leaveTitle": "Leave the challenge?",
+      "leaveBody": "You'll no longer appear in it and your progress will be lost. If you already have the badge, you keep it.",
+      "joined": "You've joined the challenge.",
+      "left": "You've left the challenge.",
+      "notAvailable": "This challenge is no longer available."
+    },
+    "admin": {
+      "heading": "Challenge admin",
+      "intro": "Publish each month's challenges. The title is generated in all five languages from the type, goal and month.",
+      "form": {
+        "legend": "Publish a challenge",
+        "month": "Month",
+        "monthHelp": "The challenge covers the whole calendar month. Current or future months only.",
+        "kind": "Challenge type",
+        "kinds": {
+          "Ascents": "Number of summits",
+          "DistinctPeaks": "Different peaks",
+          "PeaksAboveAltitude": "Peaks above an altitude",
+          "NewPeaks": "Peaks new to each climber"
+        },
+        "target": "Goal (1–100)",
+        "altitude": "Minimum altitude in metres (500–8849)",
+        "preview": "It will be published as: “{title}”",
+        "submit": "Publish challenge",
+        "published": "Challenge published.",
+        "failed": "We couldn't save the challenge. Try again."
+      },
+      "list": {
+        "heading": "Published challenges",
+        "empty": "There are no challenges yet.",
+        "unavailable": "We couldn't load the challenges right now.",
+        "counts": "{participants, plural, one {# taking part} other {# taking part}} · {badges, plural, one {# badge} other {# badges}}",
+        "status": {
+          "Published": "Published",
+          "Withdrawn": "Withdrawn"
+        },
+        "edit": "Edit goal",
+        "editTitle": "Edit the goal",
+        "editSubmit": "Save",
+        "amended": "Goal updated.",
+        "withdraw": "Withdraw",
+        "withdrawTitle": "Withdraw this challenge?",
+        "withdrawBody": "It will disappear from the list and from clubs and won't award more badges. Badges already earned are kept.",
+        "withdrawn": "Challenge withdrawn."
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {No members taking part} one {# member taking part} other {# members taking part}} · {completed, plural, =0 {nobody has completed it yet} one {# completed it} other {# completed it}}",
+      "showMembers": "Show members",
+      "hideMembers": "Hide members",
+      "membersEmpty": "No member you can see has joined.",
+      "empty": "There are no challenges this month.",
+      "unavailable": "We couldn't load the club's challenges right now."
+    },
+    "badges": {
+      "heading": "Badges",
+      "empty": "No badges yet.",
+      "earnedOn": "Earned on {date}"
     }
   },
   "offline": {
