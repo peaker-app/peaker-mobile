@@ -1,4 +1,5 @@
 import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { jsonResponse } from "@/test/authHarness";
 import { renderWithProviders } from "@/test/renderWithProviders";
@@ -68,6 +69,10 @@ const routeTo = (
   fetchMock.mockImplementation((input) => {
     const url = String(input);
 
+    if (url.includes("/social/feed")) {
+      return Promise.resolve(jsonResponse({ items: [], nextCursor: null }));
+    }
+
     if (url.includes("/peaks?")) {
       return Promise.resolve(responses.peaks ?? jsonResponse(recent([])));
     }
@@ -93,7 +98,21 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+const renderActivity = async () => {
+  const rendered = renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+  await userEvent.click(screen.getByRole("tab", { name: "My activity" }));
+
+  return rendered;
+};
+
 describe("DashboardScreen", () => {
+  it("dashboardScreen_opensOnTheFeed", async () => {
+    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+
+    expect(screen.getByRole("tab", { name: "Feed" })).toHaveAttribute("aria-selected", "true");
+    expect(await screen.findByText(/people you follow/i)).toBeInTheDocument();
+  });
+
   it("dashboardScreen_profileLoaded_greetsByName", async () => {
     renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
 
@@ -113,7 +132,7 @@ describe("DashboardScreen", () => {
   });
 
   it("dashboardScreen_statsLoaded_showsTheFiguresAndTheConsistencyNote", async () => {
-    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+    await renderActivity();
 
     expect(await screen.findByText("12")).toBeInTheDocument();
     expect(screen.getByText("Updated in a few seconds.")).toBeInTheDocument();
@@ -122,7 +141,7 @@ describe("DashboardScreen", () => {
   it("dashboardScreen_statsNotFound_announcesTheProfileIsBeingPrepared", async () => {
     routeTo({ stats: jsonResponse({ title: "Profile.NotFound" }, 404) });
 
-    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+    await renderActivity();
 
     expect(
       await screen.findByText("Preparing your profile…"),
@@ -133,7 +152,7 @@ describe("DashboardScreen", () => {
   it("dashboardScreen_failingStats_doNotHideTheAscents", async () => {
     routeTo({ stats: jsonResponse({ title: "Boom" }, 500) });
 
-    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+    await renderActivity();
 
     expect(await screen.findByText("Latest ascents")).toBeInTheDocument();
     expect(
@@ -144,7 +163,7 @@ describe("DashboardScreen", () => {
   it("dashboardScreen_noAscents_offersTheFirstSummit", async () => {
     routeTo({ ascents: jsonResponse(recent([])) });
 
-    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+    await renderActivity();
 
     expect(
       await screen.findByText("You haven't logged a summit yet"),
@@ -155,7 +174,7 @@ describe("DashboardScreen", () => {
   });
 
   it("dashboardScreen_withAscents_linksEachOneToItsDetail", async () => {
-    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+    await renderActivity();
 
     expect(
       await screen.findByRole("link", { name: /Aneto/ }),
@@ -171,7 +190,7 @@ describe("DashboardScreen", () => {
       peaks: jsonResponse({ items: [{ id: ascent.peakId, imageUrl: "https://img/peak.jpg" }] }),
     });
 
-    const { container } = renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+    const { container } = await renderActivity();
 
     await screen.findByRole("link", { name: /Aneto/ });
     await waitFor(() =>
@@ -180,7 +199,7 @@ describe("DashboardScreen", () => {
   });
 
   it("dashboardScreen_confirmedEmail_hidesTheBanner", async () => {
-    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+    await renderActivity();
 
     await screen.findByText("Latest ascents");
 

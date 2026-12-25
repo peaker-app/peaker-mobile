@@ -27,6 +27,10 @@ describe("queryClient", () => {
     expect(delay(10, new Error("boom"))).toBe(8000);
   });
 
+  it("mutations_withoutNetwork_failInsteadOfWaitingPaused", () => {
+    expect(queryClient.getDefaultOptions().mutations?.networkMode).toBe("always");
+  });
+
   it("mutations_byDefault_doNotRetry", () => {
     expect(queryClient.getDefaultOptions().mutations?.retry).toBe(false);
   });

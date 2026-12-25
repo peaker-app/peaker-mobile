@@ -780,6 +780,51 @@
     },
     {
       "path": "src/components/ui/Popover.tsx"
+    },
+    {
+      "path": "src/lib/feed/feedPage.ts"
+    },
+    {
+      "path": "src/lib/feed/feedPage.test.ts"
+    },
+    {
+      "path": "src/lib/comments/comments.ts"
+    },
+    {
+      "path": "src/lib/comments/comments.test.ts"
+    },
+    {
+      "path": "src/components/features/feed/CursorFeed.tsx"
+    },
+    {
+      "path": "src/components/features/feed/FeedItem.tsx"
+    },
+    {
+      "path": "src/components/features/feed/FeedPage.tsx"
+    },
+    {
+      "path": "src/components/features/feed/feed.test.tsx"
+    },
+    {
+      "path": "src/components/features/comments/CommentForm.tsx"
+    },
+    {
+      "path": "src/components/features/comments/CommentItem.tsx"
+    },
+    {
+      "path": "src/components/features/comments/CommentThread.tsx"
+    },
+    {
+      "path": "src/components/features/comments/comments.test.tsx"
+    },
+    {
+      "path": "src/components/features/social/KudosButton.tsx"
+    },
+    {
+      "path": "src/components/features/social/KudosListDialog.tsx"
+    },
+    {
+      "path": "src/components/features/social/kudos.test.tsx"
     }
   ]
 }

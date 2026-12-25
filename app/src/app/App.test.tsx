@@ -97,9 +97,21 @@ describe("App", () => {
   });
 
   it("app_publicAscentRoute_doesNotRequireASession", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(
-        JSON.stringify({
+    const json = (body: unknown) =>
+      new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = String(input);
+
+      if (url.includes("/comments")) {
+        return Promise.resolve(json({ items: [], page: 1, size: 20, totalCount: 0, totalPages: 0 }));
+      }
+
+      if (url.includes("/kudos")) {
+        return Promise.resolve(json({ count: 0, hasKudoed: false, users: { items: [], page: 1, size: 1, totalCount: 0, totalPages: 0 } }));
+      }
+
+      return Promise.resolve(
+        json({
           id: "a-1",
           userId: "u-1",
           peakId: "peak-1",
@@ -113,9 +125,8 @@ describe("App", () => {
           photos: [],
           companionIds: [],
         }),
-        { status: 200, headers: { "Content-Type": "application/json" } },
-      ),
-    );
+      );
+    });
     goTo("/ascents/a-1");
 
     render(<App />);
