@@ -1710,5 +1710,21 @@
       "discard": "Discard this ascent",
       "photosPending": "{count, plural, one {# photo waiting to be uploaded} other {# photos waiting to be uploaded}}"
     }
+  },
+  "push": {
+    "channel": "Activity",
+    "enabled": "Notifications are on for this phone.",
+    "disabled": "This phone will no longer receive notifications.",
+    "blocked": "Peaker notifications are turned off in your phone settings. Turn them on there to receive them.",
+    "openSettings": "Open settings",
+    "card": {
+      "title": "Find out even when the app is closed",
+      "description": "We'll notify you on your phone when someone follows you, gives you kudos, comments on your ascents or there is news in your clubs. You can turn this off at any time in Account.",
+      "activate": "Turn on"
+    },
+    "switch": {
+      "label": "Phone notifications",
+      "help": "Get the same notices on this phone that arrive in your inbox. The text of comments never appears in the notification."
+    }
   }
 }

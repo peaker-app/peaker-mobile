@@ -6,6 +6,7 @@ import { startOfflineSync } from "@/lib/offline/connectivity";
 import { useOfflineQueue } from "@/lib/offline/queue";
 import { useEmailConfirmation } from "@/stores/emailConfirmation";
 import { usePreferences } from "@/stores/preferences";
+import { usePushPreference } from "@/stores/pushPreference";
 import "@/styles/globals.css";
 
 const container = document.getElementById("root");
@@ -16,6 +17,7 @@ if (!container) {
 
 connectAppFocus();
 void usePreferences.hydrate();
+void usePushPreference.hydrate();
 void useEmailConfirmation.hydrate();
 void useOfflineQueue.hydrate().then(startOfflineSync);
 

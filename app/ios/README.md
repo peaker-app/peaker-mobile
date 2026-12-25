@@ -32,3 +32,15 @@ traducido. Mientras tanto sale en inglés en todos los idiomas, que es degradado
 
 Está declarado en `Info.plist` con los cinco idiomas. Es lo que hace que la App Store liste la
 aplicación como localizada y que `Device.getLanguageCode()` devuelva el idioma esperado.
+
+## Notificaciones push: sin configurar
+
+`@capacitor/push-notifications` está instalado, pero en iOS la app no ofrece activarlas:
+`isPushAvailable()` solo devuelve `true` en Android. Esperan a la cuenta de Apple Developer. Entonces
+hará falta:
+
+1. La capacidad *Push Notifications* en el target y una clave de APNs subida al proyecto de Firebase.
+2. El SDK de Firebase Messaging en iOS, para que el token sea de FCM y no de APNs, y los dos métodos de
+   `AppDelegate.swift` que pide el plugin.
+3. Enviar `Ios` como plataforma desde `src/lib/push/devices.ts` (`social-service` ya la admite) y abrir
+   `isPushAvailable()` a iOS.

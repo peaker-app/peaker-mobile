@@ -1,4 +1,5 @@
 import { useTranslations } from "use-intl";
+import { PushSwitch } from "@/app/push/PushSwitch";
 import { AccountCards } from "@/components/features/settings/AccountCards";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
@@ -33,6 +34,8 @@ export const AccountScreen = () => {
           <Link href="/dashboard/settings/blocked">{nav("blocked")}</Link>
         </Button>
       </div>
+
+      <PushSwitch />
 
       <AccountCards displayName={data?.displayName ?? ""} />
 
