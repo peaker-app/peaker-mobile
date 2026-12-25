@@ -15,6 +15,7 @@ export const AccountScreen = () => {
   const t = useTranslations("settings.account");
   const profile = useTranslations("settings.profile");
   const footer = useTranslations("footer");
+  const nav = useTranslations("nav");
   const { data } = useOwnProfile();
 
   return (
@@ -23,9 +24,14 @@ export const AccountScreen = () => {
         {t("title")}
       </h1>
 
-      <Button asChild variant="outline" className="self-start">
-        <Link href="/dashboard/settings/profile">{profile("title")}</Link>
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button asChild variant="outline">
+          <Link href="/dashboard/settings/profile">{profile("title")}</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/dashboard/settings/blocked">{nav("blocked")}</Link>
+        </Button>
+      </div>
 
       <AccountCards displayName={data?.displayName ?? ""} />
 

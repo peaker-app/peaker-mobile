@@ -18,7 +18,7 @@ interface StoragePersister {
   removeClient: () => Promise<void>;
 }
 
-const { cacheMaxAge, persistOptions, queryCacheKey } = await import(
+const { cacheMaxAge, persistOptions, queryCacheKey, shouldPersistQuery, survivesJson } = await import(
   "./persister"
 );
 
@@ -29,6 +29,23 @@ beforeEach(() => {
   preferencesGet.mockResolvedValue({ value: null });
   preferencesSet.mockResolvedValue(undefined);
   preferencesRemove.mockResolvedValue(undefined);
+});
+
+const successfulQuery = (data: unknown) =>
+  ({ state: { status: "success", data } }) as unknown as Parameters<typeof shouldPersistQuery>[0];
+
+describe("shouldPersistQuery", () => {
+  it("survivesJson_mapsAndSetsDoNot", () => {
+    expect(survivesJson(new Map([["u-1", { userId: "u-1" }]]))).toBe(false);
+    expect(survivesJson(new Set(["u-1"]))).toBe(false);
+    expect(survivesJson({ items: [] })).toBe(true);
+  });
+
+  it("shouldPersistQuery_profileCardsMap_staysOutOfTheCache", () => {
+    expect(shouldPersistQuery(successfulQuery(new Map()))).toBe(false);
+    expect(shouldPersistQuery(successfulQuery({ items: [] }))).toBe(true);
+    expect(persistOptions.dehydrateOptions?.shouldDehydrateQuery).toBe(shouldPersistQuery);
+  });
 });
 
 describe("persistOptions", () => {
