@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/app/App";
+import { connectAppFocus } from "@/lib/native/appFocus";
 import { startOfflineSync } from "@/lib/offline/connectivity";
 import { useOfflineQueue } from "@/lib/offline/queue";
 import { useEmailConfirmation } from "@/stores/emailConfirmation";
@@ -13,6 +14,7 @@ if (!container) {
   throw new Error("Missing #root container in index.html");
 }
 
+connectAppFocus();
 void usePreferences.hydrate();
 void useEmailConfirmation.hydrate();
 void useOfflineQueue.hydrate().then(startOfflineSync);

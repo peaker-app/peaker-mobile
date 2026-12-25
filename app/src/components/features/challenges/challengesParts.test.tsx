@@ -149,6 +149,33 @@ describe("ChallengeActions", () => {
   });
 });
 
+describe("BadgeNotificationCard", () => {
+  it("badgeNotificationCard_namesTheBadgeAndLinksToTheChallenges", async () => {
+    const { BadgeNotificationCard } = await import("@/components/features/notifications/BadgeNotificationCard");
+    const onOpen = vi.fn();
+    render(
+      <BadgeNotificationCard
+        entry={{
+          kind: "badge",
+          id: "n1",
+          challengeId: "c1",
+          challenge: { kind: "NewPeaks", target: 1, minAltitudeMeters: null, year: 2027, month: 1 },
+          createdAtUtc: "2027-01-20T10:00:00Z",
+          readAtUtc: null,
+        }}
+        onOpen={onOpen}
+      />,
+      { wrapper: Wrapper },
+    );
+
+    const link = screen.getByRole("link", { name: "You earned the badge: Climb 1 peak that's new to you in January 2027" });
+    expect(link).toHaveAttribute("href", "/dashboard/challenges");
+    expect(screen.getByText("unread")).toBeInTheDocument();
+    await userEvent.click(link);
+    expect(onOpen).toHaveBeenCalled();
+  });
+});
+
 describe("ClubChallenges", () => {
   const clubChallenges: ClubChallengeResponse[] = [{ challenge: info(), members: 3, completed: 1 }];
 
