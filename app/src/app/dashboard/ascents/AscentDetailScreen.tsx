@@ -7,7 +7,10 @@ import { ErrorState } from "@/components/feedback/ErrorState";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoManager } from "@/components/features/ascents/PhotoManager";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
+import { CommentThread } from "@/components/features/comments/CommentThread";
 import { CompanionTags } from "@/components/features/companions/CompanionTags";
+import { KudosButton } from "@/components/features/social/KudosButton";
+import { useKudoSummary } from "@/app/ascents/kudoQueries";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -65,6 +68,12 @@ const AscentActions = ({ ascent }: { ascent: AscentResponse }) => {
   );
 };
 
+const OwnKudos = ({ ascentId }: { ascentId: string }) => {
+  const { data: kudos } = useKudoSummary(ascentId);
+
+  return kudos ? <KudosButton ascentId={ascentId} initial={kudos} mode="own" /> : null;
+};
+
 const AscentDetail = ({
   ascent,
   pendingPhotos,
@@ -93,6 +102,8 @@ const AscentDetail = ({
         <AscentActions ascent={ascent} />
       </header>
 
+      <OwnKudos ascentId={ascent.id} />
+
       {pendingPhotos > 0 ? <PendingPhotosAlert count={pendingPhotos} /> : null}
 
       <PhotoManager
@@ -112,6 +123,8 @@ const AscentDetail = ({
       >
         {ascent.peakName}
       </Link>
+
+      <CommentThread ascentId={ascent.id} mode="member" />
     </div>
   );
 };

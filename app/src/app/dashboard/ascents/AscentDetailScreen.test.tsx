@@ -46,9 +46,20 @@ const ascent = (overrides: Partial<AscentResponse> = {}): AscentResponse => ({
 
 const fetchMock = vi.spyOn(globalThis, "fetch");
 
+const socialResponse = (url: string): Response | undefined => {
+  if (url.includes("/comments")) {
+    return jsonResponse({ items: [], page: 1, size: 20, totalCount: 0, totalPages: 0 });
+  }
+
+  return url.includes("/kudos") ? jsonResponse({ count: 2, hasKudoed: false, users: { items: [], page: 1, size: 1, totalCount: 2, totalPages: 2 } }) : undefined;
+};
+
+const serveAscent = (response: Response) =>
+  fetchMock.mockImplementation((input) => Promise.resolve(socialResponse(String(input)) ?? response.clone()));
+
 beforeEach(() => {
   search = "";
-  fetchMock.mockResolvedValue(jsonResponse(ascent()));
+  serveAscent(jsonResponse(ascent()));
 });
 
 afterEach(() => {
@@ -89,7 +100,7 @@ describe("AscentDetailScreen", () => {
   });
 
   it("ascentDetailScreen_privateAscent_hasNoPublicPageToOffer", async () => {
-    fetchMock.mockResolvedValue(jsonResponse(ascent({ visibility: "Private" })));
+    serveAscent(jsonResponse(ascent({ visibility: "Private" })));
 
     renderWithProviders(<AscentDetailScreen />, {
       route: "/dashboard/ascents/a-1",
@@ -149,7 +160,7 @@ describe("AscentDetailScreen", () => {
   });
 
   it("ascentDetailScreen_notFound_showsTheNotFoundScreen", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ title: "Ascent.NotFound" }, 404));
+    serveAscent(jsonResponse({ title: "Ascent.NotFound" }, 404));
 
     renderWithProviders(<AscentDetailScreen />, {
       route: "/dashboard/ascents/a-1",
@@ -159,7 +170,7 @@ describe("AscentDetailScreen", () => {
   });
 
   it("ascentDetailScreen_notOwned_isAnErrorWithoutRetry", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ title: "Ascent.NotOwned" }, 403));
+    serveAscent(jsonResponse({ title: "Ascent.NotOwned" }, 403));
 
     renderWithProviders(<AscentDetailScreen />, {
       route: "/dashboard/ascents/a-1",

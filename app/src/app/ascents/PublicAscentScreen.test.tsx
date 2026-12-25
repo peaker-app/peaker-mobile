@@ -53,12 +53,27 @@ const author: PublicProfileResponse = {
 
 const fetchMock = vi.spyOn(globalThis, "fetch");
 
+const socialResponse = (url: string): Response | undefined => {
+  if (url.includes("/comments")) {
+    return jsonResponse({ items: [], page: 1, size: 20, totalCount: 0, totalPages: 0 });
+  }
+
+  return url.includes("/kudos") ? jsonResponse({ count: 2, hasKudoed: false, users: { items: [], page: 1, size: 1, totalCount: 2, totalPages: 2 } }) : undefined;
+};
+
 const routeTo = (responses: Partial<{ ascent: Response; author: Response }>) => {
-  fetchMock.mockImplementation((input) =>
-    String(input).includes("/profiles/")
+  fetchMock.mockImplementation((input) => {
+    const url = String(input);
+    const fromSocial = socialResponse(url);
+
+    if (fromSocial) {
+      return Promise.resolve(fromSocial);
+    }
+
+    return url.includes("/profiles/")
       ? Promise.resolve(responses.author ?? jsonResponse(author))
-      : Promise.resolve(responses.ascent ?? jsonResponse(ascent())),
-  );
+      : Promise.resolve(responses.ascent ?? jsonResponse(ascent()));
+  });
 };
 
 beforeEach(() => {

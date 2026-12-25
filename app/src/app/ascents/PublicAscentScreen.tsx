@@ -5,7 +5,9 @@ import { NotFoundScreen } from "@/app/NotFoundScreen";
 import { ErrorState } from "@/components/feedback/ErrorState";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoGallery } from "@/components/features/ascents/PhotoGallery";
+import { CommentThread } from "@/components/features/comments/CommentThread";
 import { CompanionTags } from "@/components/features/companions/CompanionTags";
+import { KudosButton } from "@/components/features/social/KudosButton";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -16,6 +18,8 @@ import { ApiError, apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { isRetryable } from "@/lib/api/problem";
 import { useSessionState } from "@/lib/auth/sessionStore";
+import { kudoModeFor } from "@/lib/social/kudos";
+import { useKudoSummary } from "./kudoQueries";
 import type { AscentResponse, PublicProfileResponse } from "@/types/api";
 import { AscentHeadline } from "./AscentHeadline";
 import { AscentNotes } from "./AscentNotes";
@@ -70,6 +74,19 @@ const OwnerActions = ({ ascent }: { ascent: AscentResponse }) => {
   );
 };
 
+const PublicAscentKudos = ({ ascent, viewerId }: { ascent: AscentResponse; viewerId?: string }) => {
+  const { data: kudos } = useKudoSummary(ascent.id);
+
+  return kudos ? (
+    <KudosButton
+      ascentId={ascent.id}
+      initial={kudos}
+      mode={kudoModeFor(ascent.userId, viewerId)}
+      signInNext={`/ascents/${ascent.id}`}
+    />
+  ) : null;
+};
+
 const PublicAscent = ({ ascent }: { ascent: AscentResponse }) => {
   const t = useTranslations("ascents.public");
   const { session } = useSessionState();
@@ -91,6 +108,7 @@ const PublicAscent = ({ ascent }: { ascent: AscentResponse }) => {
       </header>
 
       <PhotoGallery photos={ascent.photos} peakName={ascent.peakName} />
+      <PublicAscentKudos ascent={ascent} viewerId={session?.userId} />
       <CompanionTags ascentId={ascent.id} companionIds={ascent.companionIds} viewerId={session?.userId} />
       <AscentNotes ascent={ascent} />
       <ConditionsSummary conditions={ascent.conditions} />
@@ -101,6 +119,11 @@ const PublicAscent = ({ ascent }: { ascent: AscentResponse }) => {
       >
         {t("viewPeak")}
       </Link>
+      <CommentThread
+        ascentId={ascent.id}
+        mode={session ? "member" : "anonymous"}
+        signInNext={`/ascents/${ascent.id}`}
+      />
     </div>
   );
 };
