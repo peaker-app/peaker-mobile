@@ -32,7 +32,7 @@ const fetchMock = vi.spyOn(globalThis, "fetch");
 
 beforeEach(() => {
   fetchMock.mockResolvedValue(
-    new Response(new Blob(["binary"], { type: "image/jpeg" })),
+    new Response("binary", { headers: { "Content-Type": "image/jpeg" } }),
   );
 });
 
@@ -119,7 +119,7 @@ describe("createNativePicker", () => {
   });
 
   it("nativePicker_missingFormat_fallsBackToJpeg", async () => {
-    fetchMock.mockResolvedValue(new Response(new Blob(["binary"])));
+    fetchMock.mockResolvedValue(new Response("binary"));
     const plugin = nativeCamera({
       takePhoto: vi.fn().mockResolvedValue({ webPath }),
     });
