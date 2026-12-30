@@ -17,10 +17,11 @@
 | Foto de perfil | Si subes una | Cloudinary, y su enlace en el servicio de cuentas |
 | Ascensiones: montaña, fecha, acompañantes, notas de vía y condiciones | Al registrar una cumbre | Servicio de ascensiones |
 | Fotos de una ascensión | Si las adjuntas | Cloudinary, y sus enlaces en el servicio de ascensiones |
+| Identificador del dispositivo para notificaciones, plataforma e idioma | Solo si activas las notificaciones en el móvil | Servicio social, y Google (Firebase Cloud Messaging) para entregarlas |
 | Coordenadas de tu posición | Solo al pulsar «Usar mi ubicación» | **No se guardan**: viajan en la consulta de picos cercanos y se descartan |
 
-No hay analítica, ni publicidad, ni rastreadores de terceros. La aplicación no lleva ningún SDK de
-medición, y eso se puede comprobar en el `package.json` del repositorio.
+No hay analítica, ni publicidad, ni rastreadores de terceros. La aplicación lleva Firebase Cloud
+Messaging, solo para entregar notificaciones, y ningún SDK de medición, y eso se puede comprobar en el `package.json` del repositorio.
 
 ## 2. Respuestas para los formularios de las tiendas
 
@@ -29,6 +30,8 @@ respuestas que corresponden a la tabla anterior:
 
 - **Se recogen y se vinculan a tu identidad**: correo, nombre de usuario, contenido del perfil y
   ascensiones con sus fotos.
+- **También vinculado, y opcional**: el identificador del dispositivo para notificaciones, solo si las
+  activas. Finalidad: funciones de la aplicación. En Play es «ID de dispositivo u otros».
 - **Se recoge pero no se vincula**: nada.
 - **Se usa para seguimiento entre aplicaciones**: nada.
 - **Ubicación**: se usa, **no se recoge** —no se almacena en ningún servidor ni se asocia a tu
@@ -44,7 +47,10 @@ respuestas que corresponden a la tabla anterior:
 - **Ubicación**: para listar las cumbres cercanas. Se pide al pulsar «Usar mi ubicación», y si la
   deniegas puedes escribir las coordenadas a mano: la pantalla sigue siendo utilizable.
 
-Ninguno de los tres se pide al arrancar, y los tres se pueden revocar desde los ajustes del sistema
+- **Notificaciones** (Android 13 o posterior): para avisarte en el móvil de lo que llega a tu bandeja.
+  Se pide al pulsar «Activar» en la bandeja o al encender el interruptor de Cuenta.
+
+Ninguno de los cuatro se pide al arrancar, y los cuatro se pueden revocar desde los ajustes del sistema
 sin que la aplicación deje de funcionar en lo demás.
 
 ## 4. Qué se guarda en el teléfono
@@ -59,6 +65,8 @@ cifrar, porque no son secretos.
 ## 5. Terceros
 
 - **Cloudinary** aloja las imágenes que subes.
+- **Google (Firebase Cloud Messaging)** entrega las notificaciones si las activas. Recibe el
+  identificador del dispositivo y el texto del aviso, que nunca incluye el de un comentario.
 - **El proveedor de teselas del mapa** recibe, al abrir un mapa, las peticiones de las teselas
   visibles. Eso revela la zona que estás mirando, no tu identidad.
 

@@ -1,4 +1,5 @@
 import { useTranslations } from "use-intl";
+import { PushSwitch } from "@/app/push/PushSwitch";
 import { AccountCards } from "@/components/features/settings/AccountCards";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
@@ -9,12 +10,14 @@ const legalLinks = [
   { href: "/legal/privacy", key: "privacy" },
   { href: "/legal/cookies", key: "cookies" },
   { href: "/legal/terms", key: "terms" },
+  { href: "/legal/report", key: "report" },
 ] as const;
 
 export const AccountScreen = () => {
   const t = useTranslations("settings.account");
   const profile = useTranslations("settings.profile");
   const footer = useTranslations("footer");
+  const nav = useTranslations("nav");
   const { data } = useOwnProfile();
 
   return (
@@ -23,9 +26,16 @@ export const AccountScreen = () => {
         {t("title")}
       </h1>
 
-      <Button asChild variant="outline" className="self-start">
-        <Link href="/dashboard/settings/profile">{profile("title")}</Link>
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button asChild variant="outline">
+          <Link href="/dashboard/settings/profile">{profile("title")}</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/dashboard/settings/blocked">{nav("blocked")}</Link>
+        </Button>
+      </div>
+
+      <PushSwitch />
 
       <AccountCards displayName={data?.displayName ?? ""} />
 

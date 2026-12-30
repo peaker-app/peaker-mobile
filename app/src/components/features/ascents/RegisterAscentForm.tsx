@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import { hasCode } from "@/lib/api/problem";
+import { companionIdsToSend } from "@/lib/ascents/companions";
 import type { SubmitProgressState } from "@/lib/ascents/submitAscent";
 import {
   submitOrQueue,
@@ -35,14 +36,18 @@ const fieldOf: [string, keyof FieldErrors][] = [
   ["Ascent.DateInFuture", "ascentDate"],
   ["Ascent.DateTooOld", "ascentDate"],
   ["Ascent.CompanionsTooLong", "companions"],
+  ["Ascent.TooManyCompanions", "taggedCompanions"],
+  ["Ascent.CompanionsRequirePublicAudience", "taggedCompanions"],
   ["Ascent.RouteNotesTooLong", "routeNotes"],
   ["Ascent.PeakNotFound", "peak"],
 ];
 
 export const RegisterAscentForm = ({
   preselectedPeak,
+  ownerId,
 }: {
   preselectedPeak?: SelectedPeak;
+  ownerId?: string;
 }) => {
   const t = useTranslations("ascentForm");
   const errors = useTranslations("errors");
@@ -87,6 +92,11 @@ export const RegisterAscentForm = ({
       return;
     }
 
+    if (hasCode(problem, "Ascent.RelationshipDirectoryUnavailable")) {
+      setFormError({ title: errors("Ascent.RelationshipDirectoryUnavailable"), body: "", retry });
+      return;
+    }
+
     const match = fieldOf.find(([code]) => hasCode(problem, code));
 
     if (match) {
@@ -122,6 +132,7 @@ export const RegisterAscentForm = ({
           wind: values.conditions.wind,
           trail: values.conditions.trail,
           visibility: values.visibility,
+          companionIds: companionIdsToSend(values.visibility, values.taggedCompanions),
         },
         photos: values.photos,
         onProgress: setProgress,
@@ -151,6 +162,7 @@ export const RegisterAscentForm = ({
       submitting={submitting}
       onSubmit={(values) => void save(values)}
       cancelHref="/dashboard/ascents"
+      ownerId={ownerId}
     />
   );
 };

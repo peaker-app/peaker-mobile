@@ -29,6 +29,7 @@ const ascent = (overrides: Partial<AscentResponse> = {}): AscentResponse => ({
   conditions: { snow: "Patchy", wind: "Moderate", trail: "Good" },
   visibility: "Public",
   photos: [],
+  companionIds: [],
   ...overrides,
 });
 
@@ -39,6 +40,7 @@ const author: PublicProfileResponse = {
   bio: null,
   avatarUrl: null,
   countryCode: "ES",
+  visibility: "Public",
   stats: {
     totalAscents: 1,
     distinctPeaks: 1,
@@ -51,12 +53,27 @@ const author: PublicProfileResponse = {
 
 const fetchMock = vi.spyOn(globalThis, "fetch");
 
+const socialResponse = (url: string): Response | undefined => {
+  if (url.includes("/comments")) {
+    return jsonResponse({ items: [], page: 1, size: 20, totalCount: 0, totalPages: 0 });
+  }
+
+  return url.includes("/kudos") ? jsonResponse({ count: 2, hasKudoed: false, users: { items: [], page: 1, size: 1, totalCount: 2, totalPages: 2 } }) : undefined;
+};
+
 const routeTo = (responses: Partial<{ ascent: Response; author: Response }>) => {
-  fetchMock.mockImplementation((input) =>
-    String(input).includes("/profiles/")
+  fetchMock.mockImplementation((input) => {
+    const url = String(input);
+    const fromSocial = socialResponse(url);
+
+    if (fromSocial) {
+      return Promise.resolve(fromSocial);
+    }
+
+    return url.includes("/profiles/")
       ? Promise.resolve(responses.author ?? jsonResponse(author))
-      : Promise.resolve(responses.ascent ?? jsonResponse(ascent())),
-  );
+      : Promise.resolve(responses.ascent ?? jsonResponse(ascent()));
+  });
 };
 
 beforeEach(() => {
@@ -152,6 +169,24 @@ describe("PublicAscentScreen", () => {
 
     await screen.findByRole("heading", { level: 1, name: "Aneto" });
     expect(screen.queryByRole("link", { name: "Edit" })).toBeNull();
+  });
+
+  it("publicAscentScreen_otherMember_canReportTheAscentAndGetsKudos", async () => {
+    markAuthenticated(jwt({ sub: "someone-else", email: "other@peaker.app" }));
+
+    renderWithProviders(<PublicAscentScreen />, { route: "/ascents/a-1" });
+
+    expect(await screen.findByRole("button", { name: "Report ascent" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /kudo/i, pressed: false })).toBeInTheDocument();
+  });
+
+  it("publicAscentScreen_ownerOrAnonymous_cannotReportIt", async () => {
+    markAuthenticated(jwt({ sub: "u-1", email: "ana@peaker.app" }));
+
+    renderWithProviders(<PublicAscentScreen />, { route: "/ascents/a-1" });
+
+    await screen.findByRole("heading", { level: 1, name: "Aneto" });
+    expect(screen.queryByRole("button", { name: "Report ascent" })).toBeNull();
   });
 
   it("publicAscentScreen_owner_getsTheEditAction", async () => {

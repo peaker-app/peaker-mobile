@@ -6,6 +6,7 @@ import { NotFoundScreen } from "@/app/NotFoundScreen";
 import { ErrorState } from "@/components/feedback/ErrorState";
 import { PeakActions } from "@/components/features/peaks/PeakActions";
 import { PhotoCredit } from "@/components/features/peaks/PhotoCredit";
+import { FollowedClimbers } from "@/components/features/peaks/FollowedClimbers";
 import { PeakFactsList } from "@/components/features/peaks/PeakFactsList";
 import { PeakMap } from "@/components/features/peaks/PeakMap";
 import { Badge } from "@/components/ui/Badge";
@@ -120,6 +121,7 @@ const PeakDetail = ({ peak }: { peak: PeakDetailResponse }) => {
       />
 
       <PeakActions peakId={peak.id} locale={locale} />
+      <FollowedClimbers peakId={peak.id} peakName={name} />
 
       {peak.alternativeNames.length > 0 ? (
         <AlternativeNames names={peak.alternativeNames} />

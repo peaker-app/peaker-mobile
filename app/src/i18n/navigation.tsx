@@ -2,17 +2,33 @@ import { useMemo, type ComponentProps } from "react";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router";
 import { queryClient } from "@/lib/queryClient";
 
-type LinkProps = Omit<ComponentProps<typeof RouterLink>, "to"> & { href: string };
+export type Href = string | { pathname: string; query?: Record<string, string> };
+
+export interface NavigateOptions {
+  scroll?: boolean;
+}
+
+export const toPath = (href: Href): string => {
+  if (typeof href === "string") {
+    return href;
+  }
+
+  const search = new URLSearchParams(href.query).toString();
+
+  return search ? `${href.pathname}?${search}` : href.pathname;
+};
+
+type LinkProps = Omit<ComponentProps<typeof RouterLink>, "to"> & { href: Href };
 
 export const Link = ({ href, ...props }: LinkProps) => (
-  <RouterLink to={href} {...props} />
+  <RouterLink to={toPath(href)} {...props} />
 );
 
 export const usePathname = (): string => useLocation().pathname;
 
 export interface Router {
-  push: (href: string) => void;
-  replace: (href: string) => void;
+  push: (href: Href, options?: NavigateOptions) => void;
+  replace: (href: Href, options?: NavigateOptions) => void;
   back: () => void;
   refresh: () => void;
 }
@@ -22,8 +38,8 @@ export const useRouter = (): Router => {
 
   return useMemo(
     () => ({
-      push: (href: string) => void navigate(href),
-      replace: (href: string) => void navigate(href, { replace: true }),
+      push: (href: Href) => void navigate(toPath(href)),
+      replace: (href: Href) => void navigate(toPath(href), { replace: true }),
       back: () => void navigate(-1),
       refresh: () => void queryClient.invalidateQueries(),
     }),

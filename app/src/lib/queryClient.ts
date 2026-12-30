@@ -8,6 +8,8 @@ export const ownerScopes = [
   "collections",
 ] as const;
 
+export const ownerDependentKeys = [["social", "challenges"]] as const;
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -16,10 +18,14 @@ export const queryClient = new QueryClient({
       staleTime: 30_000,
       refetchOnWindowFocus: false,
     },
-    mutations: { retry: false },
+    mutations: { retry: false, networkMode: "always" },
   },
 });
 
 for (const scope of ownerScopes) {
   queryClient.setQueryDefaults([scope], { staleTime: 0 });
+}
+
+for (const key of ownerDependentKeys) {
+  queryClient.setQueryDefaults(key, { staleTime: 0 });
 }

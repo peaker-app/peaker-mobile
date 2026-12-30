@@ -1,10 +1,16 @@
+import { existsSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { moduleAliases } from "./aliases.ts";
 
+const firebaseConfig = new URL("./android/app/google-services.json", import.meta.url);
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  define: {
+    "import.meta.env.VITE_PUSH_ENABLED": JSON.stringify(String(existsSync(firebaseConfig))),
+  },
   resolve: {
     alias: moduleAliases,
   },

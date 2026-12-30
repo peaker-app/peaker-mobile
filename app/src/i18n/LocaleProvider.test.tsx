@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useTranslations } from "use-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -60,7 +60,7 @@ describe("LocaleProvider", () => {
     renderProvider();
     await screen.findByTestId("locale");
 
-    expect(document.documentElement).toHaveAttribute("dir", "ltr");
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("dir", "ltr"));
     expect(document.documentElement).toHaveAttribute("lang", "en");
   });
 
@@ -70,7 +70,7 @@ describe("LocaleProvider", () => {
     renderProvider();
     await screen.findByTestId("locale");
 
-    expect(document.documentElement).toHaveAttribute("dir", "rtl");
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("dir", "rtl"));
     expect(document.documentElement).toHaveAttribute("lang", "ar");
   });
 

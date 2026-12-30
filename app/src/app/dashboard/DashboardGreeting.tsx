@@ -16,11 +16,11 @@ export const DashboardGreeting = () => {
           ? t("titleNamed", { name: profile.data.displayName })
           : t("title")}
       </h1>
-      <p className="leading-relaxed text-muted-foreground text-start">
-        {profile.isError && isProfilePending(profile.error)
-          ? pending("body")
-          : t("body")}
-      </p>
+      {profile.isError && isProfilePending(profile.error) ? (
+        <p className="leading-relaxed text-muted-foreground text-start">
+          {pending("body")}
+        </p>
+      ) : null}
       <Button asChild className="self-start">
         <Link href="/dashboard/ascents/new">{t("logAscent")}</Link>
       </Button>

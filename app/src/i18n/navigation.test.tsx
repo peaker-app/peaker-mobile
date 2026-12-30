@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { queryClient } from "@/lib/queryClient";
-import { Link, usePathname, useRouter } from "./navigation";
+import { Link, toPath, usePathname, useRouter } from "./navigation";
 
 const Probe = () => {
   const router = useRouter();
@@ -38,6 +38,22 @@ const renderProbe = () =>
 const pathname = () => screen.getByTestId("pathname").textContent;
 
 describe("navigation shim", () => {
+  it("toPath_objectHref_buildsThePathWithItsQuery", () => {
+    expect(toPath({ pathname: "/login", query: { next: "/climbers/ana" } })).toBe("/login?next=%2Fclimbers%2Fana");
+    expect(toPath({ pathname: "/climbers" })).toBe("/climbers");
+    expect(toPath("/peaks")).toBe("/peaks");
+  });
+
+  it("link_objectHref_rendersAnAnchorWithTheQuery", () => {
+    render(
+      <MemoryRouter>
+        <Link href={{ pathname: "/login", query: { next: "/climbers/ana" } }}>sign in</Link>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("link", { name: "sign in" })).toHaveAttribute("href", "/login?next=%2Fclimbers%2Fana");
+  });
+
   it("link_hrefProp_rendersAnAnchorToThatPath", () => {
     renderProbe();
 

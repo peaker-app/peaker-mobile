@@ -55,6 +55,9 @@ export const PeaksScreen = () => {
         <Button asChild variant="ghost">
           <Link href="/peaks/most-climbed">{nav("mostClimbed")}</Link>
         </Button>
+        <Button asChild variant="ghost">
+          <Link href="/climbers">{nav("climbers")}</Link>
+        </Button>
       </div>
       <PeakSortSelect query={query} />
       <PeakResults query={query} results={results} />
