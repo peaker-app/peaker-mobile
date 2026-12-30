@@ -8,10 +8,7 @@ export const NotificationsScreen = () => {
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-xl leading-relaxed font-semibold text-start">{t("title")}</h1>
-        <p className="text-sm leading-relaxed text-muted-foreground text-start">{t("intro")}</p>
-      </header>
+      <h1 className="text-xl leading-relaxed font-semibold text-start">{t("title")}</h1>
       <PushPermissionCard />
       <NotificationsPage contactEmail={legalEntity.email} />
     </main>

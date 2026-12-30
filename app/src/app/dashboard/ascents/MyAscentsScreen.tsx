@@ -34,7 +34,6 @@ const MyAscentsEmpty = () => {
   return (
     <EmptyState
       title={t("title")}
-      description={t("body")}
       action={
         <Button asChild>
           <Link href="/dashboard/ascents/new">{t("action")}</Link>

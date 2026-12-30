@@ -24,7 +24,6 @@ const StatsSkeleton = () => (
 
 export const DashboardStats = () => {
   const t = useTranslations("dashboard");
-  const figures = useTranslations("stats");
   const toMessage = useProblemMessage();
 
   const stats = useQuery({
@@ -61,7 +60,7 @@ export const DashboardStats = () => {
       <h2 className="text-lg leading-relaxed font-semibold text-start">
         {t("stats.heading")}
       </h2>
-      <StatsGrid stats={stats.data} note={figures("eventualConsistency")} />
+      <StatsGrid stats={stats.data} />
     </section>
   );
 };

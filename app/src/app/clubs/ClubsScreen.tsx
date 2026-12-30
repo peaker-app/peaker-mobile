@@ -12,10 +12,7 @@ export const ClubsScreen = () => {
   return (
     <main className="flex flex-1 flex-col gap-4 p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-xl leading-relaxed font-semibold text-start">{t("title")}</h1>
-          <p className="leading-relaxed text-muted-foreground text-start">{t("intro")}</p>
-        </div>
+        <h1 className="text-xl leading-relaxed font-semibold text-start">{t("title")}</h1>
         <Button asChild>
           <Link href="/dashboard/clubs/new">{t("create")}</Link>
         </Button>

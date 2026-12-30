@@ -26,7 +26,6 @@ export const DashboardScreen = () => {
           <TabsTrigger value="activity">{nav("dashboard")}</TabsTrigger>
         </TabsList>
         <TabsContent value="feed" className="flex flex-col gap-4">
-          <p className="text-sm leading-relaxed text-muted-foreground text-start">{feed("intro")}</p>
           <FeedPage initialPage={null} />
         </TabsContent>
         <TabsContent value="activity" className="flex flex-col gap-6">

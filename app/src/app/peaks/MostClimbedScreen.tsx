@@ -39,7 +39,7 @@ const RankedPeaks = ({
   const peaks = usePeaksByIds(ranking.items.map((entry) => entry.peakId));
 
   if (ranking.items.length === 0) {
-    return <EmptyState title={t("empty")} description={t("emptyHint")} />;
+    return <EmptyState title={t("empty")} />;
   }
 
   return (

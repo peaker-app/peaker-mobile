@@ -114,7 +114,7 @@ describe("DashboardScreen", () => {
     renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
 
     expect(screen.getByRole("tab", { name: "Feed" })).toHaveAttribute("aria-selected", "true");
-    expect(await screen.findByText(/people you follow/i)).toBeInTheDocument();
+    expect(await screen.findByRole("tabpanel", { name: "Feed" })).toBeInTheDocument();
   });
 
   it("dashboardScreen_profileLoaded_greetsByName", async () => {
@@ -135,11 +135,11 @@ describe("DashboardScreen", () => {
     ).toBeInTheDocument();
   });
 
-  it("dashboardScreen_statsLoaded_showsTheFiguresAndTheConsistencyNote", async () => {
+  it("dashboardScreen_statsLoaded_showsTheFiguresWithoutANote", async () => {
     await renderActivity();
 
     expect(await screen.findByText("12")).toBeInTheDocument();
-    expect(screen.getByText("Updated in a few seconds.")).toBeInTheDocument();
+    expect(screen.queryByText(/few seconds/)).not.toBeInTheDocument();
   });
 
   it("dashboardScreen_statsNotFound_announcesTheProfileIsBeingPrepared", async () => {
