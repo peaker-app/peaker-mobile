@@ -228,6 +228,9 @@
       "path": "src/components/ui/RadioGroup.tsx"
     },
     {
+      "path": "src/components/ui/RadioGroup.test.tsx"
+    },
+    {
       "path": "src/components/ui/Select.tsx"
     },
     {
