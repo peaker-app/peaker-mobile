@@ -169,27 +169,27 @@
     {
       "path": "messages/en.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "604fb20c9548f81b4273ba7f6b3679ade2295e01ed1d1a9f000540a3744df7d6"
+      "sourceSha256": "74a61d3ad7edbecc1503d0e475b3fd6e8f1e37d8352f369ce632ed7e8403db38"
     },
     {
       "path": "messages/es.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "cf54a6fc81a604b0f84ec3d0d202908d86a8bd675f7c5fc5748cf92e93bb934c"
+      "sourceSha256": "ef2e3c8644d1c025c31a615882022e49b6e7cee56278c907fdf2487e2397e6f7"
     },
     {
       "path": "messages/zh.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "c7fbb326c028e2456e0d94b1b7e0f2959326f28915d258ddb33e64a05d6adda8"
+      "sourceSha256": "7fc7c2244e83873f7362729dd9ac088c3a25e5bd9300b3b36297569d95f4e820"
     },
     {
       "path": "messages/fr.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "8caf1bfd8ddb6aae9162a98057d4d6447bcf95ba9b2882395816fb345b0dce61"
+      "sourceSha256": "72a8af621a37f20ca963c88e209b8c5d6de57f93797b8f5c8d7f94606f407f1e"
     },
     {
       "path": "messages/ar.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "9a1286f43f1a8ff4ada000e752236eaba3a4f9b4cfde6608366221c41468414c"
+      "sourceSha256": "bb075f69d82aaa7db0f4f6b25f4e939d2bedbf4c3cbde693ade10d91c197c42f"
     },
     {
       "path": "scripts/check-messages.mjs"
@@ -306,7 +306,7 @@
     {
       "path": "src/components/features/auth/ConfirmEmailView.tsx",
       "divergence": "useSessionState viene del store de sesion (forma {status, session}); HeaderAuthActions es React Query sobre el BFF y no se vendoriza (MOBILE.md §6 B3). Por lo mismo, la rotacion tras confirmar es refreshSession de lib/auth/refresh (importado como rotateSession) en lugar de useRotateSession, y no entra en las dependencias del efecto porque es un import de modulo.",
-      "sourceSha256": "669939f3bc54a3a819dcd7179f129d7366d72fa272c2bf0bcb4d1cbc122bbf8c"
+      "sourceSha256": "fcc0d9ecf4761f602eab52a5e00fa5168cb7d028d674d656ad717d8a42ffdc3c"
     },
     {
       "path": "src/components/features/auth/ConfirmEmailView.test.tsx",
@@ -375,7 +375,7 @@
     {
       "path": "src/components/features/peaks/PeakActions.tsx",
       "divergence": "useSessionState viene del store de sesion (forma {status, session}); HeaderAuthActions es React Query sobre el BFF y no se vendoriza (MOBILE.md §3.1).",
-      "sourceSha256": "59bd6f800f40538fe309149d00066de270205a8c146535192ca37511c4a78123"
+      "sourceSha256": "50adaa8d7cd7f0ea9d64ddf9fa87cfea2b6c62cfe4c812ce2f3882365ced2045"
     },
     {
       "path": "src/components/features/peaks/LocationPicker.tsx",
@@ -439,7 +439,7 @@
     {
       "path": "src/components/features/ascents/AscentForm.tsx",
       "divergence": "beforeunload es inerte en un WebView: se sustituye por useUnsavedChanges, que publica el estado sucio al store que consulta el boton atras de Android (B7a).",
-      "sourceSha256": "107a3711b042b8c48a87de042617509a45cd2e09d3d50d7886ccb6f0adba4b9f"
+      "sourceSha256": "c522fffd72be14ec219d765a760574c7dafcbd77e4013e0fa3f1655a880823f6"
     },
     {
       "path": "src/components/features/ascents/RegisterAscentForm.tsx",
@@ -449,7 +449,7 @@
     {
       "path": "src/components/features/ascents/RegisterAscentForm.test.tsx",
       "divergence": "Sigue a RegisterAscentForm (B8a): un caso propio, registerAscent_queuedOffline_keepsTheMarkBecauseNothingReachedTheServer, fija que un alta encolada sin cobertura no apaga la marca de correo sin confirmar, porque el servidor no la ha aceptado todavia. El portal no tiene cola offline y no lo necesita.",
-      "sourceSha256": "81249429a95987a97917725810a91bce1542e4531b7e3277de0d9bc88a1ab9b0"
+      "sourceSha256": "83bf42dd40c42d079a46e3dc812d2b153fb73e73079b39746e7dc0998ff3ffec"
     },
     {
       "path": "src/components/features/ascents/EditAscentForm.tsx"
@@ -485,7 +485,7 @@
     {
       "path": "src/components/features/ascents/PhotoManager.test.tsx",
       "divergence": "Sigue a PhotoManager: mock de @/lib/native/camera, rotulo «Take a photo» en lugar de «Add photo» y dos casos nuevos de subida por el picker.",
-      "sourceSha256": "22330918869f0a563e393d327c030ad49f2693e686f5e97bf547fac3c1f5bb8f"
+      "sourceSha256": "8a9e3ade3c150b72ca2f4ff28a9f7d6cafb34ec2c45a0dbff91e1f1d4f8ae2b1"
     },
     {
       "path": "src/components/features/ascents/uploaderAndProgress.test.tsx",
@@ -562,7 +562,7 @@
     {
       "path": "src/components/features/settings/AccountCards.tsx",
       "divergence": "useSessionState viene del store de sesion (forma {status, session}) en lugar del hook del encabezado del portal, que en movil no existe. El resto es identico: el cierre de sesion vive en hooks/useSignOut.ts, que es donde queda anotada la divergencia de red.",
-      "sourceSha256": "189f38b41dd27f19721b0f6fea9cf7ff232be9e8724bc9c6309a3876ff3ad24d"
+      "sourceSha256": "4c9f1f9f7dda1180ea140b7c80a08dd1d27bb11769ff0fdd03937cdc3b6d16c1"
     },
     {
       "path": "src/components/features/settings/DeleteAccountDialog.tsx",
@@ -572,7 +572,7 @@
     {
       "path": "src/components/features/settings/accountCards.test.tsx",
       "divergence": "Sigue a AccountCards y DeleteAccountDialog: mock del store de sesion, de lib/auth/tokenStore y de useLocaleSetting en lugar del stub de fetch sobre el BFF, mas dos casos nuevos (el orden navegar-antes-de-revocar y el conmutador de idioma que B3 habia dejado sin llamador). Los tres casos de email_verified fijan el estado en el store, no en una respuesta del BFF.",
-      "sourceSha256": "600d0789bcb686d7d41dffb40ade88e8ec12815700fca1dec306a336d044d0de"
+      "sourceSha256": "1a4f663188ce395ba043e447f0d37ed04d687eca995dd2fe6bc1e9f057e407eb"
     },
     {
       "path": "src/lib/legal/entity.ts",

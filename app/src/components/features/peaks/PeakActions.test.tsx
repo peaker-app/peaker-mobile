@@ -64,7 +64,7 @@ describe("PeakActions", () => {
     renderWithProviders(<PeakActions peakId={peakId} locale="en" />);
 
     expect(
-      screen.getByText("You'll need an account to log an ascent."),
+      screen.getByText("You'll need an account to log ascents and save peaks."),
     ).toBeInTheDocument();
   });
 

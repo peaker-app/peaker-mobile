@@ -151,7 +151,6 @@ export const AscentForm = ({
       <FormField
         id="ascentDate"
         label={t("date.label")}
-        help={t("date.help")}
         error={fieldErrors.ascentDate}
       >
         {({ describedBy, invalid }) => (

@@ -13,7 +13,6 @@ export const ClimbersScreen = () => {
       <h1 className="text-xl leading-relaxed font-semibold text-start">
         {t("title")}
       </h1>
-      <p className="leading-relaxed text-muted-foreground text-start">{t("intro")}</p>
       <ClimberSearch initial={initial} />
     </main>
   );
