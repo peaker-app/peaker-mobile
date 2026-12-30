@@ -101,10 +101,9 @@ export const QueuedAscentDetail = ({ entry }: { entry: QueuedAscent }) => {
 
       <Link
         href={`/peaks/${entry.request.peakId}`}
-        dir="auto"
         className="text-start font-medium hover:underline"
       >
-        {entry.peak.name}
+        <bdi>{entry.peak.name}</bdi>
       </Link>
     </div>
   );

@@ -28,10 +28,9 @@ export const AscentHeadline = ({
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <h1
-        dir="auto"
         className="text-2xl leading-relaxed font-semibold text-start"
       >
-        {peakName}
+        <bdi>{peakName}</bdi>
       </h1>
       <p className="leading-relaxed text-muted-foreground text-start">
         {units("meters", { value: formatAltitude(locale, peakAltitudeMeters) })}

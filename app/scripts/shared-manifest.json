@@ -234,6 +234,9 @@
       "path": "src/components/ui/Select.tsx"
     },
     {
+      "path": "src/components/ui/Select.test.tsx"
+    },
+    {
       "path": "src/components/ui/Sheet.tsx"
     },
     {
@@ -241,6 +244,9 @@
     },
     {
       "path": "src/components/ui/Slider.tsx"
+    },
+    {
+      "path": "src/components/ui/Slider.test.tsx"
     },
     {
       "path": "src/components/ui/Textarea.tsx"
@@ -442,7 +448,7 @@
     {
       "path": "src/components/features/ascents/AscentForm.tsx",
       "divergence": "beforeunload es inerte en un WebView: se sustituye por useUnsavedChanges, que publica el estado sucio al store que consulta el boton atras de Android (B7a).",
-      "sourceSha256": "c522fffd72be14ec219d765a760574c7dafcbd77e4013e0fa3f1655a880823f6"
+      "sourceSha256": "ac75b727dff4bca14a47c9e11973157779b340359c5f1e07951375880db44417"
     },
     {
       "path": "src/components/features/ascents/RegisterAscentForm.tsx",
@@ -783,6 +789,9 @@
     },
     {
       "path": "src/components/ui/Tabs.tsx"
+    },
+    {
+      "path": "src/components/ui/Tabs.test.tsx"
     },
     {
       "path": "src/components/ui/Popover.tsx"

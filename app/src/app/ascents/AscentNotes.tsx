@@ -8,7 +8,7 @@ const NoteSection = ({ heading, body }: { heading: string; body: string }) => (
     </h2>
     <p
       dir="auto"
-      className="max-w-prose leading-relaxed whitespace-pre-wrap text-start"
+      className="w-fit max-w-prose leading-relaxed whitespace-pre-wrap text-start"
     >
       {body}
     </p>
