@@ -118,10 +118,9 @@ const AscentDetail = ({
 
       <Link
         href={`/peaks/${ascent.peakId}`}
-        dir="auto"
         className="text-start font-medium hover:underline"
       >
-        {ascent.peakName}
+        <bdi>{ascent.peakName}</bdi>
       </Link>
 
       <CommentThread ascentId={ascent.id} mode="member" />
