@@ -785,6 +785,9 @@
       "path": "src/components/ui/Tabs.tsx"
     },
     {
+      "path": "src/components/ui/Tabs.test.tsx"
+    },
+    {
       "path": "src/components/ui/Popover.tsx"
     },
     {
