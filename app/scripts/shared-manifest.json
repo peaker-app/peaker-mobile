@@ -170,27 +170,27 @@
     {
       "path": "messages/en.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "d0afaadcd5c6594d25ac51da084fef8e693dbfdc4b24934f79c9b8f68d97b6be"
+      "sourceSha256": "ad922f1927dbeae5e3015c2e3b71c606c5099e89de991401c5a0e31ce3fc80e5"
     },
     {
       "path": "messages/es.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "994fe73c34f8c0218909fcb027b030799ad2f989f68f4107e45360633c79009a"
+      "sourceSha256": "ddf0393a46db24640e64802437ea0b6bcadaac67737eb4ee93f1fc6358bdc28e"
     },
     {
       "path": "messages/zh.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "0e98e44da018d4b24471ebb9f5c9cf40b13af877a51ae5cc0bc230bb45658734"
+      "sourceSha256": "06244ff6e02f7cfc954d0851d8bc4f266cfbf63a8a60bd7d7536b58ef172157c"
     },
     {
       "path": "messages/fr.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "6f4a5dc7b02ad57b61c2d51759bb41a0de70cf98d88ff15555333b792bb349d3"
+      "sourceSha256": "52a8231d0f58ff11c9a4df12e5a2a7d0f2c0d493e54563a4c74277698746a41a"
     },
     {
       "path": "messages/ar.json",
       "divergence": "Claves propias de movil: auth.confirmEmail.manual.* y auth.resend.enterToken, para el pegado manual del token sin deep link (B3); takePhoto, chooseFromGallery y pickerDenied en ascentForm.photos y ascents.photos, mas ascents.detail.viewPublic (B5b); takePhoto, chooseFromGallery y pickerDenied en settings.profile.avatar, que el <input type=file> del portal no necesitaba (B6b). B7a anade peaks.nearby.servicesDisabled, ascentForm.leaveTitle, ascentForm.leaveConfirm y settings.account.danger.deleted. B8a anade el bloque offline.* completo: banner, list.pending, list.rejected y detail.* para la cola de ascensiones sin cobertura. B9 fusiona el origen de la fase social (P2a-P14) conservando todas estas claves. B14 anade takePhoto, chooseFromGallery y pickerDenied tambien a clubs.avatar, porque AvatarUploader lee sus claves del namespace del target. B16b anade el bloque push.* completo, porque la web no tiene notificaciones push.",
-      "sourceSha256": "ef1a6ef23f1e6cb12a125c63d8d9827d81421610b4d20154c4697913600a4cb7"
+      "sourceSha256": "c95788fd65a4254739e64a06b143ae36c1566fca33f7d7cc9f9fa7a35145600c"
     },
     {
       "path": "scripts/check-messages.mjs"
@@ -462,7 +462,7 @@
     {
       "path": "src/components/features/ascents/RegisterAscentForm.test.tsx",
       "divergence": "Sigue a RegisterAscentForm (B8a): un caso propio, registerAscent_queuedOffline_keepsTheMarkBecauseNothingReachedTheServer, fija que un alta encolada sin cobertura no apaga la marca de correo sin confirmar, porque el servidor no la ha aceptado todavia. El portal no tiene cola offline y no lo necesita.",
-      "sourceSha256": "070a1c2911396d54f20b7f838bed5c31dbbe8ecd32bc25a1275265319e06c723"
+      "sourceSha256": "81f20e11088598d9c70402b4d50a82b1b1999d9b6eec070ea563db82b2c5931f"
     },
     {
       "path": "src/components/features/ascents/EditAscentForm.tsx"
