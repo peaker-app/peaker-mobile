@@ -408,6 +408,9 @@
       "sourceSha256": "df9a8985a4c0d43040b1afeb6d7cd8c1e78affe64e8fa95c36f494002367ee3b"
     },
     {
+      "path": "src/components/features/ascents/dateOnlyRendering.test.tsx"
+    },
+    {
       "path": "src/components/features/ascents/AscentCard.tsx"
     },
     {

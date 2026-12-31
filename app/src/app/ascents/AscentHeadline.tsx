@@ -12,7 +12,7 @@ export const useReadableAscentDate = (ascentDate: string): string => {
   const format = useFormatter();
   const date = parseDateOnly(ascentDate);
 
-  return date ? format.dateTime(date, { dateStyle: "long" }) : ascentDate;
+  return date ? format.dateTime(date, { dateStyle: "long", timeZone: "UTC" }) : ascentDate;
 };
 
 export const AscentHeadline = ({
