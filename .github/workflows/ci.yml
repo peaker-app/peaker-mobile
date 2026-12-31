@@ -140,10 +140,20 @@ jobs:
       - name: Build for the simulator without signing
         working-directory: app/ios/App
         run: |
+          set -o pipefail
           xcodebuild \
             -project App.xcodeproj \
-            -target App \
+            -scheme App \
             -configuration Debug \
-            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/derived-data" \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Show the Xcode errors
+        if: failure()
+        run: |
+          log="$RUNNER_TEMP/xcodebuild.log"
+          if [ -f "$log" ]; then
+            grep -E 'error: ' "$log" | sort -u | head -10 | sed 's/^/::error::/' || true
+          fi
