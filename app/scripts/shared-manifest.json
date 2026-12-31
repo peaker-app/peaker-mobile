@@ -306,12 +306,12 @@
     {
       "path": "src/components/features/auth/LoginForm.tsx",
       "divergence": "No hay route handler en movil: fetch('/api/auth/login') pasa a signIn() de lib/auth/session capturando ApiError, mas una rama para el fallo de red que el BFF no tenia (MOBILE.md §6 B3).",
-      "sourceSha256": "e455a1971c515bf4b40ed567ba40fbe89215541329a18a7bbff9facb1d0cd1bf"
+      "sourceSha256": "796861d7eb4f4cd397d520b5fe278421252923f4de63bb8128e40920328e23da"
     },
     {
       "path": "src/components/features/auth/LoginForm.test.tsx",
       "divergence": "Sigue a LoginForm: mock de @/lib/auth/session en lugar de stub de fetch, mas un caso de fallo de red. B9: el destino por defecto pasa a / (memberHomePath), que IndexRedirect lleva a /dashboard con sesion.",
-      "sourceSha256": "cc711d6928f026d1d6d050ac3b2df38e438ff5e3ca726d21ef4545f78c061275"
+      "sourceSha256": "90ccee8b76d1b811d954597aa6cc4403df8104e4555c52e0d37271969b5cab1f"
     },
     {
       "path": "src/components/features/auth/ConfirmEmailView.tsx",
@@ -493,12 +493,12 @@
     {
       "path": "src/components/features/ascents/PhotoManager.tsx",
       "divergence": "Misma sustitucion que PhotoUploader en la zona de subida de SC-14; el resto, incluido el borrado sin optimismo y router.refresh(), no cambia.",
-      "sourceSha256": "3b78f8a5c4d81d2a2fcb4dbb1f517fedad803d23dcc249c578f75dae4395d6b5"
+      "sourceSha256": "c33ad02dba41874938967ed15affd2c2af2bbd62a1bc40335779bafeae55caa8"
     },
     {
       "path": "src/components/features/ascents/PhotoManager.test.tsx",
       "divergence": "Sigue a PhotoManager: mock de @/lib/native/camera, rotulo «Take a photo» en lugar de «Add photo» y dos casos nuevos de subida por el picker.",
-      "sourceSha256": "8a9e3ade3c150b72ca2f4ff28a9f7d6cafb34ec2c45a0dbff91e1f1d4f8ae2b1"
+      "sourceSha256": "cf834f95ce60ae78930393ee10f1cf0bf8ce329277bbc42b5694f666cc3d063b"
     },
     {
       "path": "src/components/features/ascents/uploaderAndProgress.test.tsx",
