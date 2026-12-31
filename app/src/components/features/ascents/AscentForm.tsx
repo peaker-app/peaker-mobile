@@ -50,7 +50,7 @@ export interface AscentFormProps {
   fieldErrors?: Partial<
     Record<"peak" | "ascentDate" | "companions" | "taggedCompanions" | "routeNotes", string>
   >;
-  formError?: { title: string; body: string; retry?: () => void; resendHref?: string };
+  formError?: { title: string; body: string; retryable?: boolean; resendHref?: string };
   progress?: SubmitProgressState;
   submitting: boolean;
   onSubmit: (values: AscentFormValues) => void;
@@ -115,8 +115,8 @@ export const AscentForm = ({
                   </Link>
                 </Button>
               ) : null}
-              {formError.retry ? (
-                <Button variant="outline" size="sm" onClick={formError.retry}>
+              {formError.retryable ? (
+                <Button type="submit" variant="outline" size="sm">
                   {t("emailNotConfirmed.retry")}
                 </Button>
               ) : null}

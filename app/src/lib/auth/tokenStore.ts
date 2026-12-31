@@ -1,7 +1,7 @@
 import { secureStore } from "@/lib/native/secureStorage";
 import { silencePush } from "@/lib/push/silence";
 import type { AuthTokensResponse } from "@/types/api";
-import { markAnonymous, markAuthenticated } from "./sessionStore";
+import { markAuthenticated, markSessionEnded } from "./sessionStore";
 
 export const refreshTokenKey = "peaker.refreshToken";
 
@@ -32,7 +32,7 @@ export const persistTokens = async (
 
 export const clearTokens = async (): Promise<void> => {
   accessToken = undefined;
-  markAnonymous();
+  markSessionEnded();
   void silencePush();
 
   try {

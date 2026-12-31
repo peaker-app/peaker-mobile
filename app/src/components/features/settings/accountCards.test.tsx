@@ -14,6 +14,7 @@ const setLocale = vi.fn();
 const toastError = vi.fn();
 const revokeSession = vi.fn().mockResolvedValue(undefined);
 const revokeEverySession = vi.fn().mockResolvedValue(undefined);
+const discardOwnQueue = vi.fn().mockResolvedValue(undefined);
 const clearTokens = vi.fn().mockResolvedValue(undefined);
 
 let sessionState = {
@@ -45,6 +46,10 @@ vi.mock("@/lib/auth/session", () => ({
   useSessionState: () => sessionState,
   signOut: () => revokeSession(),
   revokeEverySession: () => revokeEverySession(),
+}));
+
+vi.mock("@/lib/offline/ownQueue", () => ({
+  discardOwnQueue: () => discardOwnQueue(),
 }));
 
 vi.mock("@/lib/auth/tokenStore", () => ({
@@ -296,6 +301,30 @@ describe("DeleteAccountDialog", () => {
         method: "DELETE",
         body: JSON.stringify({ password: "secret1234" }),
       }),
+    );
+  });
+
+  it("deleteAccountDialog_success_discardsTheOfflineQueueItLeavesBehind", async () => {
+    apiFetch.mockResolvedValue(undefined);
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+    render(<DeleteAccountDialog confirmationName="Rubén" />, {
+      wrapper: Wrapper,
+    });
+
+    const dialog = await openDialog(user);
+    await user.type(within(dialog).getByLabelText("Confirmation"), "Rubén");
+    await user.type(
+      within(dialog).getByLabelText("Enter your password to confirm."),
+      "secret1234",
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "Close my account" }),
+    );
+
+    await waitFor(() => expect(clearTokens).toHaveBeenCalledOnce());
+    expect(discardOwnQueue).toHaveBeenCalledOnce();
+    expect(discardOwnQueue.mock.invocationCallOrder[0]).toBeLessThan(
+      clearTokens.mock.invocationCallOrder[0] ?? 0,
     );
   });
 

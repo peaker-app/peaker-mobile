@@ -27,6 +27,16 @@ vi.mock("@/lib/ascents/submitAscent", () => ({
   submitAscent: (options: unknown) => submitAscent(options),
 }));
 
+const sessionUser = vi.fn((): string | undefined => "u-1");
+
+vi.mock("@/lib/auth/sessionStore", () => ({
+  getSessionState: () => {
+    const userId = sessionUser();
+
+    return { session: userId ? { userId, email: "ana@peaker.app" } : undefined };
+  },
+}));
+
 const { submitOrQueue } = await import("./submitOrQueue");
 const { queuedAscents, useOfflineQueue } = await import("./queue");
 
@@ -54,6 +64,7 @@ const submit = (photos: PhotoCandidate[] = []) =>
 
 beforeEach(() => {
   vi.resetAllMocks();
+  sessionUser.mockReturnValue("u-1");
   writeFile.mockResolvedValue(undefined);
   useOfflineQueue.setState({ entries: [] });
 });
@@ -80,6 +91,35 @@ describe("submitOrQueue", () => {
     ];
 
     expect(sent.clientAscentId).toEqual(expect.any(String));
+  });
+
+  it("submitOrQueue_requestWithItsOwnKey_keepsItAcrossRetries", async () => {
+    submitAscent.mockRejectedValue(new TypeError("Failed to fetch"));
+
+    const outcome = await submitOrQueue({
+      request: { ...request, clientAscentId: "form-key" },
+      photos: [],
+      peak,
+    });
+
+    expect(outcome).toMatchObject({ clientAscentId: "form-key" });
+    expect(queuedAscents().at(0)?.request.clientAscentId).toBe("form-key");
+  });
+
+  it("submitOrQueue_withoutNetwork_recordsWhoLoggedIt", async () => {
+    submitAscent.mockRejectedValue(new TypeError("Failed to fetch"));
+
+    await submit();
+
+    expect(queuedAscents().at(0)?.ownerId).toBe("u-1");
+  });
+
+  it("submitOrQueue_withoutASession_doesNotQueueAnOwnerlessAscent", async () => {
+    sessionUser.mockReturnValue(undefined);
+    submitAscent.mockRejectedValue(new TypeError("Failed to fetch"));
+
+    await expect(submit()).rejects.toBeInstanceOf(TypeError);
+    expect(queuedAscents()).toHaveLength(0);
   });
 
   it("submitOrQueue_withoutNetwork_queuesTheAscent", async () => {

@@ -22,6 +22,18 @@ vi.mock("@capacitor/filesystem", () => ({
   },
 }));
 
+const sessionUser = vi.fn(() => "u-1");
+
+vi.mock("@/lib/auth/sessionStore", async () => ({
+  ...(await vi.importActual<typeof import("@/lib/auth/sessionStore")>(
+    "@/lib/auth/sessionStore",
+  )),
+  useSessionState: () => ({
+    status: "authenticated",
+    session: { userId: sessionUser(), email: "ana@peaker.app" },
+  }),
+}));
+
 vi.mock("@/i18n/navigation", async () => {
   const actual =
     await vi.importActual<typeof import("@/i18n/navigation")>(
@@ -57,6 +69,7 @@ const request: RegisterAscentRequest = {
 };
 
 const entry = (overrides: Record<string, unknown> = {}) => ({
+  ownerId: "u-1",
   clientAscentId: "key-1",
   request,
   peak: { name: "Aneto", altitudeMeters: 3404 },
@@ -70,11 +83,21 @@ const entry = (overrides: Record<string, unknown> = {}) => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
+  sessionUser.mockReturnValue("u-1");
   useOfflineQueue.setState({ entries: [] });
 });
 
 describe("QueuedAscentsList", () => {
   it("queuedList_emptyQueue_rendersNothing", () => {
+    const { container } = renderWithProviders(<QueuedAscentsList />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("queuedList_entryOfAnotherAccount_isNotListed", () => {
+    sessionUser.mockReturnValue("u-2");
+    enqueueAscent(entry());
+
     const { container } = renderWithProviders(<QueuedAscentsList />);
 
     expect(container).toBeEmptyDOMElement();

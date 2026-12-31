@@ -4,6 +4,7 @@ import { App } from "@/app/App";
 import { connectAppFocus } from "@/lib/native/appFocus";
 import { startOfflineSync } from "@/lib/offline/connectivity";
 import { useOfflineQueue } from "@/lib/offline/queue";
+import { forgetCacheWhenSessionEnds } from "@/lib/offline/sessionCache";
 import { useEmailConfirmation } from "@/stores/emailConfirmation";
 import { usePreferences } from "@/stores/preferences";
 import { usePushPreference } from "@/stores/pushPreference";
@@ -16,6 +17,7 @@ if (!container) {
 }
 
 connectAppFocus();
+forgetCacheWhenSessionEnds();
 void usePreferences.hydrate();
 void usePushPreference.hydrate();
 void useEmailConfirmation.hydrate();
