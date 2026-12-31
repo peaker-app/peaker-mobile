@@ -568,8 +568,8 @@
     },
     {
       "path": "src/hooks/useSignOut.ts",
-      "divergence": "No hay route handler en movil: fetch('/api/auth/logout') y fetch('/api/auth/logout/all') pasan a signOut() y signOutEverywhere() de lib/auth/session, que revocan contra el gateway y borran el almacen seguro. Navega antes de revocar, por el mismo motivo que la decision 9 de B3. El portal recarga el documento con useFreshNavigation al entrar, salir y borrar la cuenta; aqui se conserva el router, que no precarga paginas del servidor.",
-      "sourceSha256": "623752b168f2d261dc9af9ee41dfe41cb7ec62e50316593349eb1d63ef69c44b"
+      "divergence": "No hay route handler en movil: fetch('/api/auth/logout') y fetch('/api/auth/logout/all') pasan a signOut() y revokeEverySession() de lib/auth/session, que renuevan el access token si ha caducado y revocan contra el gateway. signOut navega antes de revocar, por el mismo motivo que la decision 9 de B3; el cierre en todos los dispositivos revoca primero, y si falla avisa y conserva la sesion. El portal recarga el documento con useFreshNavigation al entrar, salir y borrar la cuenta; aqui se conserva el router, que no precarga paginas del servidor.",
+      "sourceSha256": "1d2e65986fe1d9063f45cde54a17b782f6f599711dd509e5576353791e1a6fca"
     },
     {
       "path": "src/components/features/settings/AccountCards.tsx",
@@ -584,7 +584,7 @@
     {
       "path": "src/components/features/settings/accountCards.test.tsx",
       "divergence": "Sigue a AccountCards y DeleteAccountDialog: mock del store de sesion, de lib/auth/tokenStore y de useLocaleSetting en lugar del stub de fetch sobre el BFF, mas dos casos nuevos (el orden navegar-antes-de-revocar y el conmutador de idioma que B3 habia dejado sin llamador). Los tres casos de email_verified fijan el estado en el store, no en una respuesta del BFF.",
-      "sourceSha256": "6ce29973ade4cc48e72b8123add1deb040839e4231580e89a03484f56f56cb80"
+      "sourceSha256": "49bd999be76540a40b0e065956ca04a444b2108b1b340821e61e764d1d6f6856"
     },
     {
       "path": "src/lib/legal/entity.ts",
