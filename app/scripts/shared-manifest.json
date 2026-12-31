@@ -308,12 +308,12 @@
     {
       "path": "src/components/features/auth/LoginForm.tsx",
       "divergence": "No hay route handler en movil: fetch('/api/auth/login') pasa a signIn() de lib/auth/session capturando ApiError, mas una rama para el fallo de red que el BFF no tenia (MOBILE.md §6 B3).",
-      "sourceSha256": "e8ce727b01c3d9415e773e0e2ffde3e6a0b8bd2e6f1cfb1432d290450439c64e"
+      "sourceSha256": "e455a1971c515bf4b40ed567ba40fbe89215541329a18a7bbff9facb1d0cd1bf"
     },
     {
       "path": "src/components/features/auth/LoginForm.test.tsx",
       "divergence": "Sigue a LoginForm: mock de @/lib/auth/session en lugar de stub de fetch, mas un caso de fallo de red. B9: el destino por defecto pasa a / (memberHomePath), que IndexRedirect lleva a /dashboard con sesion.",
-      "sourceSha256": "41146b67d070a6fbef7aa9c931a56447a24b3051e070f4deb3b03adaadf02fab"
+      "sourceSha256": "cc711d6928f026d1d6d050ac3b2df38e438ff5e3ca726d21ef4545f78c061275"
     },
     {
       "path": "src/components/features/auth/ConfirmEmailView.tsx",
@@ -568,8 +568,8 @@
     },
     {
       "path": "src/hooks/useSignOut.ts",
-      "divergence": "No hay route handler en movil: fetch('/api/auth/logout') y fetch('/api/auth/logout/all') pasan a signOut() y signOutEverywhere() de lib/auth/session, que revocan contra el gateway y borran el almacen seguro. Navega antes de revocar, por el mismo motivo que la decision 9 de B3.",
-      "sourceSha256": "3c519fa12f4c20c7262556a76b32a7b88812bacda03fad159ed2597b0ae566d7"
+      "divergence": "No hay route handler en movil: fetch('/api/auth/logout') y fetch('/api/auth/logout/all') pasan a signOut() y signOutEverywhere() de lib/auth/session, que revocan contra el gateway y borran el almacen seguro. Navega antes de revocar, por el mismo motivo que la decision 9 de B3. El portal recarga el documento con useFreshNavigation al entrar, salir y borrar la cuenta; aqui se conserva el router, que no precarga paginas del servidor.",
+      "sourceSha256": "623752b168f2d261dc9af9ee41dfe41cb7ec62e50316593349eb1d63ef69c44b"
     },
     {
       "path": "src/components/features/settings/AccountCards.tsx",
@@ -579,12 +579,12 @@
     {
       "path": "src/components/features/settings/DeleteAccountDialog.tsx",
       "divergence": "Una linea: fetch('/api/auth/logout') pasa a clearTokens(). La cuenta ya esta borrada y su refresh token revocado, asi que llamar a logout sobraria. router.replace('/?deleted=1') se deja tal cual: SC-01 esta excluida de paridad y la ruta indice de movil redirige a /peaks.",
-      "sourceSha256": "e4c9b73551483fb1c312d0eff2f2cfd5da695e12e4180f74a68a182ed77b0f95"
+      "sourceSha256": "188274de2aa404e43a1553f6fbe7c77634c69ac2fd9f12d901235f3d58d5f584"
     },
     {
       "path": "src/components/features/settings/accountCards.test.tsx",
       "divergence": "Sigue a AccountCards y DeleteAccountDialog: mock del store de sesion, de lib/auth/tokenStore y de useLocaleSetting en lugar del stub de fetch sobre el BFF, mas dos casos nuevos (el orden navegar-antes-de-revocar y el conmutador de idioma que B3 habia dejado sin llamador). Los tres casos de email_verified fijan el estado en el store, no en una respuesta del BFF.",
-      "sourceSha256": "1a4f663188ce395ba043e447f0d37ed04d687eca995dd2fe6bc1e9f057e407eb"
+      "sourceSha256": "6ce29973ade4cc48e72b8123add1deb040839e4231580e89a03484f56f56cb80"
     },
     {
       "path": "src/lib/legal/entity.ts",
