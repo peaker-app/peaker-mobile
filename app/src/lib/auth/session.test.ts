@@ -4,12 +4,23 @@ import {
   gatewayOrigin,
   headerOf,
   jsonResponse,
+  jwt,
   loadAuth,
   requestOf,
   tokens,
 } from "@/test/authHarness";
 
 const credentials = { identifier: "ana@peaker.app", password: "secret" };
+
+const expiredTokens = (refreshToken: string) =>
+  tokens({
+    accessToken: jwt({
+      sub: "u-1",
+      email: "ana@peaker.app",
+      exp: Math.floor(Date.now() / 1000) - 60,
+    }),
+    refreshToken,
+  });
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -113,6 +124,64 @@ describe("signOut", () => {
 
     await session.signOut();
 
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe("signOut con el access token caducado", () => {
+  it("signOut_expiredAccessToken_renewsItAndRevokesTheRotatedToken", async () => {
+    const { session, tokenStore } = await loadAuth();
+    await tokenStore.persistTokens(expiredTokens("stale"));
+    const renewed = tokens({ refreshToken: "rotated" });
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(jsonResponse(renewed))
+      .mockResolvedValueOnce(emptyResponse(204));
+
+    await session.signOut();
+
+    const { url, init } = requestOf(fetchSpy.mock.calls[1] as unknown[]);
+    expect(url).toBe(`${gatewayOrigin}/api/auth/logout`);
+    expect(headerOf(init, "Authorization")).toBe(`Bearer ${renewed.accessToken}`);
+    expect(init.body).toBe(JSON.stringify({ refreshToken: "rotated" }));
+  });
+});
+
+describe("revokeEverySession", () => {
+  it("revokeEverySession_expiredAccessToken_renewsItBeforeRevoking", async () => {
+    const { session, tokenStore } = await loadAuth();
+    await tokenStore.persistTokens(expiredTokens("stale"));
+    const renewed = tokens({ refreshToken: "rotated" });
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(jsonResponse(renewed))
+      .mockResolvedValueOnce(emptyResponse(204));
+
+    await session.revokeEverySession();
+
+    const { url, init } = requestOf(fetchSpy.mock.calls[1] as unknown[]);
+    expect(url).toBe(`${gatewayOrigin}/api/auth/logout/all`);
+    expect(headerOf(init, "Authorization")).toBe(`Bearer ${renewed.accessToken}`);
+  });
+
+  it("revokeEverySession_gatewayRefuses_throwsAndKeepsTheSession", async () => {
+    const { session, sessionStore, tokenStore } = await loadAuth();
+    await tokenStore.persistTokens(tokens());
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(emptyResponse(503));
+
+    await expect(session.revokeEverySession()).rejects.toMatchObject({
+      problem: { status: 503 },
+    });
+    expect(sessionStore.getSessionState().status).toBe("authenticated");
+  });
+
+  it("revokeEverySession_withoutASession_doesNotClaimSuccess", async () => {
+    const { session } = await loadAuth();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+    await expect(session.revokeEverySession()).rejects.toMatchObject({
+      problem: { status: 401 },
+    });
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

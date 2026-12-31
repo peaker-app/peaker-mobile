@@ -4,7 +4,7 @@ import { endpoints } from "@/lib/api/endpoints";
 import { gatewayUrl } from "@/lib/api/gateway";
 import { releasePushDevice } from "@/lib/push/devices";
 import type { AuthTokensResponse, LoginRequest } from "@/types/api";
-import { refreshSession } from "./refresh";
+import { ensureFreshAccessToken, refreshSession } from "./refresh";
 import {
   getSessionState,
   markAnonymous,
@@ -52,6 +52,7 @@ const revoke = (refreshToken: string, accessToken: string): Promise<Response> =>
 
 export const signOut = async (): Promise<void> => {
   await releasePushDevice();
+  await ensureFreshAccessToken();
 
   const refreshToken = await readRefreshToken();
   const accessToken = getAccessToken();
@@ -63,22 +64,26 @@ export const signOut = async (): Promise<void> => {
   await clearTokens();
 };
 
-const revokeEverySession = (accessToken: string): Promise<Response> =>
-  fetch(`${gatewayUrl()}/api/${endpoints.auth.logoutAll}`, {
-    method: "POST",
-    headers: { ...authHeaders(), Authorization: `Bearer ${accessToken}` },
-  });
-
-export const signOutEverywhere = async (): Promise<void> => {
-  await releasePushDevice();
+export const revokeEverySession = async (): Promise<void> => {
+  await ensureFreshAccessToken();
 
   const accessToken = getAccessToken();
 
-  if (accessToken) {
-    await revokeEverySession(accessToken).catch(() => undefined);
+  if (!accessToken) {
+    throw new ApiError({ status: 401 });
   }
 
-  await clearTokens();
+  const response = await fetch(
+    `${gatewayUrl()}/api/${endpoints.auth.logoutAll}`,
+    {
+      method: "POST",
+      headers: { ...authHeaders(), Authorization: `Bearer ${accessToken}` },
+    },
+  );
+
+  if (!response.ok) {
+    throw new ApiError(await readProblem(response));
+  }
 };
 
 export const restoreSession = async (): Promise<SessionState> => {

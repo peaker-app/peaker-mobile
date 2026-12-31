@@ -11,6 +11,7 @@ const apiFetch = vi.fn();
 const replace = vi.fn();
 const refresh = vi.fn();
 const setLocale = vi.fn();
+const toastError = vi.fn();
 const revokeSession = vi.fn().mockResolvedValue(undefined);
 const revokeEverySession = vi.fn().mockResolvedValue(undefined);
 const clearTokens = vi.fn().mockResolvedValue(undefined);
@@ -36,10 +37,14 @@ vi.mock("@/i18n/LocaleProvider", () => ({
   useLocaleSetting: () => ({ locale: "en", setLocale }),
 }));
 
+vi.mock("sonner", () => ({
+  toast: { error: (message: string) => toastError(message) },
+}));
+
 vi.mock("@/lib/auth/session", () => ({
   useSessionState: () => sessionState,
   signOut: () => revokeSession(),
-  signOutEverywhere: () => revokeEverySession(),
+  revokeEverySession: () => revokeEverySession(),
 }));
 
 vi.mock("@/lib/auth/tokenStore", () => ({
@@ -195,8 +200,23 @@ describe("AccountCards", () => {
     );
 
     await waitFor(() => expect(revokeEverySession).toHaveBeenCalledOnce());
-    expect(revokeSession).not.toHaveBeenCalled();
+    await waitFor(() => expect(revokeSession).toHaveBeenCalledOnce());
     expect(replace).toHaveBeenCalledWith("/");
+  });
+
+  it("accountCards_signOutOnAllDevices_failure_saysSoAndKeepsTheSession", async () => {
+    revokeEverySession.mockRejectedValueOnce(new ApiError({ status: 503 }));
+    render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+    const everywhere = screen.getByRole("button", {
+      name: "Sign out on all devices",
+    });
+
+    await userEvent.click(everywhere);
+
+    await waitFor(() => expect(toastError).toHaveBeenCalledOnce());
+    expect(revokeSession).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
+    expect(everywhere).toBeEnabled();
   });
 
   it("accountCards_offersTheLanguageSwitcherThatB3LeftWithoutACaller", async () => {
