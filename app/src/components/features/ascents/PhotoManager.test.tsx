@@ -123,6 +123,27 @@ describe("PhotoManager", () => {
     expect(picker.chooseFromGallery).toHaveBeenCalledWith(1);
   });
 
+  it("photoManager_oneOfSeveralFails_refreshesToShowTheUploadedOnes", async () => {
+    const { picker } = await import("@/lib/native/camera");
+    const { apiUpload } = await import("@/lib/api/client");
+    vi.mocked(picker.chooseFromGallery).mockResolvedValueOnce({
+      status: "picked",
+      files: [
+        new File(["a"], "a.jpg", { type: "image/jpeg" }),
+        new File(["b"], "b.jpg", { type: "image/jpeg" }),
+      ],
+    });
+    vi.mocked(apiUpload)
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    renderManager([]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Choose from gallery" }));
+
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    expect(apiUpload).toHaveBeenCalledTimes(2);
+  });
+
   it("photoManager_deleteButtons_nameThePhotoTheyRemove", () => {
     renderManager([photo("a", 0), photo("b", 1)]);
 
