@@ -125,8 +125,9 @@ describe("syncQueuedAscents", () => {
 
     await syncQueuedAscents();
 
-    expect(invalidateQueries).toHaveBeenCalledTimes(4);
+    expect(invalidateQueries).toHaveBeenCalledTimes(5);
     expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ["ascents"] });
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ["social", "feed"] });
   });
 
   it("sync_stillOffline_keepsTheEntryAndStopsTheDrain", async () => {

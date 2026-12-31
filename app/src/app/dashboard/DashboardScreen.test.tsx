@@ -1,7 +1,7 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { jsonResponse } from "@/test/authHarness";
+import { jsonResponse, jwt } from "@/test/authHarness";
 import { renderWithProviders } from "@/test/renderWithProviders";
 import type {
   AscentSummaryResponse,
@@ -18,6 +18,7 @@ vi.mock("@capacitor/preferences", () => ({
 }));
 
 const { DashboardScreen } = await import("./DashboardScreen");
+const { markAnonymous, markAuthenticated } = await import("@/lib/auth/sessionStore");
 const { useEmailConfirmation } = await import("@/stores/emailConfirmation");
 
 const profile: ProfileResponse = {
@@ -64,7 +65,7 @@ const recent = (
 const fetchMock = vi.spyOn(globalThis, "fetch");
 
 const routeTo = (
-  responses: Partial<{ profile: Response; stats: Response; ascents: Response; peaks: Response }>,
+  responses: Partial<{ profile: Response; stats: Response; ascents: Response; peaks: Response; feed: Response }>,
 ) => {
   fetchMock.mockImplementation((input) => {
     const url = String(input);
@@ -74,7 +75,7 @@ const routeTo = (
     }
 
     if (url.includes("/social/feed")) {
-      return Promise.resolve(jsonResponse({ items: [], nextCursor: null }));
+      return Promise.resolve(responses.feed ?? jsonResponse({ items: [], nextCursor: null }));
     }
 
     if (url.includes("/peaks?")) {
@@ -115,6 +116,29 @@ describe("DashboardScreen", () => {
 
     expect(screen.getByRole("tab", { name: "Feed" })).toHaveAttribute("aria-selected", "true");
     expect(await screen.findByRole("tabpanel", { name: "Feed" })).toBeInTheDocument();
+  });
+
+  it("dashboardScreen_feedWithMyOwnAscent_doesNotLetMeKudoIt", async () => {
+    const feedEntry = (ascentId: string, userId: string) => ({
+      ...ascent,
+      ascentId,
+      userId,
+      registeredAtUtc: "2026-12-22T10:00:00Z",
+      kudosCount: 0,
+      commentCount: 0,
+      hasKudoed: false,
+    });
+    routeTo({
+      feed: jsonResponse({ items: [feedEntry("mine", "u-1"), feedEntry("theirs", "u-2")], nextCursor: null }),
+      ascents: jsonResponse([{ id: "mine" }, { id: "theirs" }]),
+    });
+    markAuthenticated(jwt({ sub: "u-1", email: "ana@peaker.app" }));
+    renderWithProviders(<DashboardScreen />, { route: "/dashboard" });
+
+    const [mine, theirs] = await screen.findAllByRole("article");
+    expect(within(mine!).getByRole("button", { name: "Give kudos to this ascent" })).toBeDisabled();
+    expect(within(theirs!).getByRole("button", { name: "Give kudos to this ascent" })).toBeEnabled();
+    markAnonymous();
   });
 
   it("dashboardScreen_profileLoaded_greetsByName", async () => {
