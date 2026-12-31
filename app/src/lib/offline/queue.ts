@@ -10,6 +10,7 @@ export interface QueuedPeak {
 }
 
 export interface QueuedAscent {
+  ownerId: string;
   clientAscentId: string;
   request: RegisterAscentRequest;
   peak: QueuedPeak;
@@ -76,6 +77,16 @@ export const discardQueuedAscent = async (
 
   dropQueuedAscent(clientAscentId);
 };
+
+export const forgetQueuedPhoto = (
+  clientAscentId: string,
+  path: string,
+): void =>
+  patch(clientAscentId, {
+    photos: (findQueuedAscent(clientAscentId)?.photos ?? []).filter(
+      (photo) => photo.path !== path,
+    ),
+  });
 
 export const markAttempted = (clientAscentId: string): void =>
   patch(clientAscentId, {

@@ -19,7 +19,7 @@ import { useProblemMessage } from "@/hooks/useProblemToast";
 import { Link } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import { isRetryable } from "@/lib/api/problem";
-import { useOfflineQueue } from "@/lib/offline/queue";
+import { useOwnQueuedAscents } from "@/lib/offline/ownQueue";
 import type { AscentResponse } from "@/types/api";
 import { QueuedAscentDetail } from "./QueuedAscentDetail";
 import { useOwnAscent } from "./useOwnAscent";
@@ -132,8 +132,8 @@ export const AscentDetailScreen = () => {
   const { id = "" } = useParams();
   const [params] = useSearchParams();
   const toMessage = useProblemMessage();
-  const queued = useOfflineQueue((state) =>
-    state.entries.find((entry) => entry.clientAscentId === id),
+  const queued = useOwnQueuedAscents().find(
+    (entry) => entry.clientAscentId === id,
   );
   const ascent = useOwnAscent(id, { enabled: queued === undefined });
 

@@ -18,6 +18,7 @@ const anonymous: SessionState = { status: "anonymous", session: undefined };
 
 let state: SessionState = { status: "unknown", session: undefined };
 const listeners = new Set<() => void>();
+const endListeners = new Set<() => void>();
 
 const publish = (next: SessionState): void => {
   state = next;
@@ -37,7 +38,23 @@ export const subscribeSession = (listener: () => void): (() => void) => {
   };
 };
 
+export const subscribeSessionEnd = (listener: () => void): (() => void) => {
+  endListeners.add(listener);
+
+  return () => {
+    endListeners.delete(listener);
+  };
+};
+
 export const markAnonymous = (): void => publish(anonymous);
+
+export const markSessionEnded = (): void => {
+  markAnonymous();
+
+  for (const listener of endListeners) {
+    listener();
+  }
+};
 
 export const markAuthenticated = (accessToken: string): void => {
   const claims = decodeAccessToken(accessToken);

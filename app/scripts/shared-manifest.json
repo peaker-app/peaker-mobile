@@ -156,9 +156,7 @@
       "path": "src/hooks/useFieldMessage.test.tsx"
     },
     {
-      "path": "src/types/api.ts",
-      "divergence": "B8a: RegisterAscentRequest gana clientAscentId opcional, la clave de deduplicacion que acepta POST /api/ascents (DESIGN.md §7.3), y UpdateAscentRequest la excluye ademas de peakId. El portal no la envia, asi que no se le anade la linea para no meter un cuarto repositorio en el bloque. B9: companionIds de P12 convive con clientAscentId en RegisterAscentRequest.",
-      "sourceSha256": "17f3225d26cba64cc73a527c674e9512e948321b2b38eb6923eea50aedbb956f"
+      "path": "src/types/api.ts"
     },
     {
       "path": "src/i18n/config.ts"
@@ -451,17 +449,17 @@
     {
       "path": "src/components/features/ascents/AscentForm.tsx",
       "divergence": "beforeunload es inerte en un WebView: se sustituye por useUnsavedChanges, que publica el estado sucio al store que consulta el boton atras de Android (B7a).",
-      "sourceSha256": "ac75b727dff4bca14a47c9e11973157779b340359c5f1e07951375880db44417"
+      "sourceSha256": "bba78e06a47a47c3f232f1fcb051d68853a6155d02e7075038bbb2de3b2257da"
     },
     {
       "path": "src/components/features/ascents/RegisterAscentForm.tsx",
       "divergence": "B8a: llama a submitOrQueue en vez de a submitAscent, para que un alta sin cobertura se encole en vez de perderse, y navega al clientAscentId cuando la respuesta llega encolada. submitAscent.ts sigue byte-identico y la cola lo reutiliza.",
-      "sourceSha256": "90928297cdaddf28e25af0a0e90813f04725736521378478309bdb53c8af135f"
+      "sourceSha256": "acbe28add311cfd9773ba3d7b765fd91324b380f398f9135127a77501d2c7050"
     },
     {
       "path": "src/components/features/ascents/RegisterAscentForm.test.tsx",
       "divergence": "Sigue a RegisterAscentForm (B8a): un caso propio, registerAscent_queuedOffline_keepsTheMarkBecauseNothingReachedTheServer, fija que un alta encolada sin cobertura no apaga la marca de correo sin confirmar, porque el servidor no la ha aceptado todavia. El portal no tiene cola offline y no lo necesita.",
-      "sourceSha256": "4f6d05e106dcee34ff4236d63d27d602ba57052eb61af1326f77ff97f7a112ee"
+      "sourceSha256": "070a1c2911396d54f20b7f838bed5c31dbbe8ecd32bc25a1275265319e06c723"
     },
     {
       "path": "src/components/features/ascents/EditAscentForm.tsx"
@@ -578,7 +576,7 @@
     },
     {
       "path": "src/components/features/settings/DeleteAccountDialog.tsx",
-      "divergence": "Una linea: fetch('/api/auth/logout') pasa a clearTokens(). La cuenta ya esta borrada y su refresh token revocado, asi que llamar a logout sobraria. router.replace('/?deleted=1') se deja tal cual: SC-01 esta excluida de paridad y la ruta indice de movil redirige a /peaks.",
+      "divergence": "fetch('/api/auth/logout') pasa a clearTokens(), precedido de discardOwnQueue(), que borra lo que la cuenta dejo en la cola offline. La cuenta ya esta borrada y su refresh token revocado, asi que llamar a logout sobraria. router.replace('/?deleted=1') se deja tal cual: SC-01 esta excluida de paridad y la ruta indice de movil redirige a /peaks.",
       "sourceSha256": "188274de2aa404e43a1553f6fbe7c77634c69ac2fd9f12d901235f3d58d5f584"
     },
     {

@@ -23,6 +23,7 @@ import { apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { clearTokens } from "@/lib/auth/tokenStore";
 import { cn } from "@/lib/cn";
+import { discardOwnQueue } from "@/lib/offline/ownQueue";
 
 export interface DeleteAccountDialogProps {
   confirmationName: string;
@@ -55,6 +56,7 @@ export const DeleteAccountDialog = ({
         body: JSON.stringify({ password }),
       });
       router.replace("/?deleted=1");
+      await discardOwnQueue();
       await clearTokens();
       queryClient.clear();
     } catch (error) {

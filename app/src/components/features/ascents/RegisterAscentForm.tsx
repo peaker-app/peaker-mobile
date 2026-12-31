@@ -64,15 +64,16 @@ export const RegisterAscentForm = ({
     undefined,
   );
   const [submitting, setSubmitting] = useState(false);
+  const [clientAscentId] = useState(() => crypto.randomUUID());
 
   const initial: AscentFormValues = {
     ...emptyAscentForm(),
     peak: preselectedPeak,
   };
 
-  const applyProblem = (error: unknown, retry: () => void) => {
+  const applyProblem = (error: unknown) => {
     if (!(error instanceof ApiError)) {
-      setFormError({ title: errors("unknown"), body: "", retry });
+      setFormError({ title: errors("unknown"), body: "", retryable: true });
       return;
     }
 
@@ -83,19 +84,19 @@ export const RegisterAscentForm = ({
       setFormError({
         title: t("emailNotConfirmed.title"),
         body: t("emailNotConfirmed.body"),
-        retry,
+        retryable: true,
         resendHref: "/confirm-email/pending",
       });
       return;
     }
 
     if (hasCode(problem, "Ascent.PeakCatalogUnavailable")) {
-      setFormError({ title: t("catalogueUnavailable.title"), body: "", retry });
+      setFormError({ title: t("catalogueUnavailable.title"), body: "", retryable: true });
       return;
     }
 
     if (hasCode(problem, "Ascent.RelationshipDirectoryUnavailable")) {
-      setFormError({ title: errors("Ascent.RelationshipDirectoryUnavailable"), body: "", retry });
+      setFormError({ title: errors("Ascent.RelationshipDirectoryUnavailable"), body: "", retryable: true });
       return;
     }
 
@@ -109,7 +110,7 @@ export const RegisterAscentForm = ({
     setFormError({
       title: errors(`status.${problem.status}`),
       body: "",
-      retry,
+      retryable: true,
     });
   };
 
@@ -135,6 +136,7 @@ export const RegisterAscentForm = ({
           trail: values.conditions.trail,
           visibility: values.visibility,
           companionIds: companionIdsToSend(values.visibility, values.taggedCompanions),
+          clientAscentId,
         },
         photos: values.photos,
         onProgress: setProgress,
@@ -149,7 +151,7 @@ export const RegisterAscentForm = ({
       router.replace(destinationOf(outcome));
     } catch (error) {
       setProgress(undefined);
-      applyProblem(error, () => void save(values));
+      applyProblem(error);
     } finally {
       setSubmitting(false);
     }

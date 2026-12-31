@@ -21,6 +21,16 @@ vi.mock("@/lib/ascents/submitAscent", () => ({
   submitAscent: (options: unknown) => submitAscent(options),
 }));
 
+vi.mock("@/lib/auth/sessionStore", async () => ({
+  ...(await vi.importActual<typeof import("@/lib/auth/sessionStore")>(
+    "@/lib/auth/sessionStore",
+  )),
+  getSessionState: () => ({
+    status: "authenticated",
+    session: { userId: "u-1", email: "ana@peaker.app" },
+  }),
+}));
+
 const { RegisterAscentForm } = await import("./RegisterAscentForm");
 const { useEmailConfirmation } = await import("@/stores/emailConfirmation");
 
@@ -264,6 +274,42 @@ describe("RegisterAscentForm", () => {
       ).toBeInTheDocument(),
     );
     expect(screen.getByText("Selected: Aneto")).toBeInTheDocument();
+  });
+
+  it("registerAscent_retryAfterALostResponse_reusesTheKeySoItIsNotDuplicated", async () => {
+    submitAscent.mockRejectedValue(new ApiError({ status: 503 }));
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await save();
+    await userEvent.click(await screen.findByRole("button", { name: "Try again" }));
+
+    await waitFor(() => expect(submitAscent).toHaveBeenCalledTimes(2));
+    const [first, second] = submitAscent.mock.calls.map(
+      ([options]) =>
+        (options as { request: { clientAscentId?: string } }).request
+          .clientAscentId,
+    );
+
+    expect(first).toEqual(expect.any(String));
+    expect(second).toBe(first);
+  });
+
+  it("registerAscent_retryAfterEditing_sendsOnceWithWhatTheFormShows", async () => {
+    submitAscent
+      .mockRejectedValueOnce(new ApiError({ status: 503 }))
+      .mockResolvedValueOnce({ ascentId: "ascent-1", failedPhotos: 0 });
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await save();
+    const retry = await screen.findByRole("button", { name: "Try again" });
+    await userEvent.type(screen.getByLabelText(/route notes/i), "Normal route");
+    await userEvent.click(retry);
+
+    await waitFor(() => expect(replace).toHaveBeenCalledOnce());
+    expect(submitAscent).toHaveBeenCalledTimes(2);
+    expect(submitAscent.mock.calls[1]?.[0]).toMatchObject({
+      request: { routeNotes: "Normal route" },
+    });
   });
 
   it("registerAscent_dateInFuture_isShownOnItsField", async () => {

@@ -21,6 +21,7 @@ const {
   dropQueuedAscent,
   enqueueAscent,
   findQueuedAscent,
+  forgetQueuedPhoto,
   markAttempted,
   markRejected,
   queuedAscents,
@@ -39,6 +40,7 @@ const request: RegisterAscentRequest = {
 };
 
 const queued = (clientAscentId: string) => ({
+  ownerId: "u-1",
   clientAscentId,
   request: { ...request, clientAscentId },
   peak: { name: "Aneto", altitudeMeters: 3404 },
@@ -80,6 +82,15 @@ describe("offline queue", () => {
     expect(queuedAscents().map((entry) => entry.clientAscentId)).toEqual([
       "second",
     ]);
+  });
+
+  it("queue_forgetQueuedPhoto_removesOnlyThatPhoto", () => {
+    const photo = (path: string) => ({ path, name: path, type: "image/jpeg" });
+    enqueueAscent({ ...queued("first"), photos: [photo("a"), photo("b")] });
+
+    forgetQueuedPhoto("first", "a");
+
+    expect(findQueuedAscent("first")?.photos).toEqual([photo("b")]);
   });
 
   it("queue_markAttempted_countsEveryReplay", () => {

@@ -3,7 +3,8 @@ import { Badge } from "@/components/ui/Badge";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { formatAltitude } from "@/lib/format";
-import { useOfflineQueue, type QueuedAscent } from "@/lib/offline/queue";
+import { useOwnQueuedAscents } from "@/lib/offline/ownQueue";
+import type { QueuedAscent } from "@/lib/offline/queue";
 
 const QueuedRow = ({ entry }: { entry: QueuedAscent }) => {
   const t = useTranslations("offline.list");
@@ -40,7 +41,7 @@ const QueuedRow = ({ entry }: { entry: QueuedAscent }) => {
 };
 
 export const QueuedAscentsList = () => {
-  const entries = useOfflineQueue((state) => state.entries);
+  const entries = useOwnQueuedAscents();
 
   return entries.length === 0 ? null : (
     <ul className="flex flex-col gap-3">
