@@ -3,6 +3,7 @@ import { UnconfirmedEmailBanner } from "@/components/features/dashboard/Unconfir
 import { FeedPage } from "@/components/features/feed/FeedPage";
 import { NotificationBell } from "@/components/layout/NotificationBell";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
+import { useSessionState } from "@/lib/auth/sessionStore";
 import { DashboardGreeting } from "./DashboardGreeting";
 import { DashboardStats } from "./DashboardStats";
 import { RecentAscents } from "./RecentAscents";
@@ -11,6 +12,7 @@ import { SocialShortcuts } from "./SocialShortcuts";
 export const DashboardScreen = () => {
   const nav = useTranslations("nav");
   const feed = useTranslations("feed");
+  const { session } = useSessionState();
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-6">
@@ -26,7 +28,7 @@ export const DashboardScreen = () => {
           <TabsTrigger value="activity">{nav("dashboard")}</TabsTrigger>
         </TabsList>
         <TabsContent value="feed" className="flex flex-col gap-4">
-          <FeedPage initialPage={null} />
+          <FeedPage initialPage={null} viewerId={session?.userId} />
         </TabsContent>
         <TabsContent value="activity" className="flex flex-col gap-6">
           <DashboardStats />

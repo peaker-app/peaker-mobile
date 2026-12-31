@@ -2,6 +2,7 @@ import { ApiError } from "@/lib/api/client";
 import { isRetryable, problemCodes } from "@/lib/api/problem";
 import { submitAscent } from "@/lib/ascents/submitAscent";
 import { getSessionState } from "@/lib/auth/sessionStore";
+import { feedQueryKey } from "@/lib/feed/feedPage";
 import { ownerScopes, queryClient } from "@/lib/queryClient";
 import { deletePhotos, readPhotos } from "./photoStore";
 import {
@@ -17,8 +18,8 @@ type ReplayOutcome = "synced" | "rejected" | "unreachable";
 let inFlight: Promise<void> | undefined;
 
 const invalidateOwnerData = (): void => {
-  for (const scope of ownerScopes) {
-    void queryClient.invalidateQueries({ queryKey: [scope] });
+  for (const queryKey of [...ownerScopes.map((scope) => [scope]), feedQueryKey]) {
+    void queryClient.invalidateQueries({ queryKey });
   }
 };
 
