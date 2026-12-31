@@ -11,6 +11,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
+    env: { VITE_GATEWAY_URL: "http://localhost:8080" },
     include: ["src/**/*.test.{ts,tsx}"],
     coverage: {
       provider: "v8",
